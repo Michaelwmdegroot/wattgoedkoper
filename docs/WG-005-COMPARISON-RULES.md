@@ -1,6 +1,6 @@
 # WG-005 — vergelijkingsregels
 
-De lokale engine staat in `comparison/engine.mjs`, contractversie `wg-comparison/1`. De invoer bestaat uit één tot vijf afzonderlijke offertes, een expliciete referentietijd, eventueel vrijgegeven alternatieven en beperkte situatiegegevens. De engine doet geen netwerkverzoeken en slaat niets op.
+De lokale engine staat in `comparison/engine.mjs`, contractversie `wg-comparison/1.1`. De invoer bestaat uit één tot vijf afzonderlijke offertes, een expliciete referentietijd, eventueel vrijgegeven alternatieven en beperkte situatiegegevens. De engine doet geen netwerkverzoeken en slaat niets op.
 
 ## Geschiktheid per doel
 
@@ -17,3 +17,7 @@ De catalogusprojectie vereist een actuele, afzonderlijke G2-goedkeuring die bij 
 Het doel, de aansluiting, zonnepanelen en jaargegevens leiden tot gerichte vragen over tijdsprofielen en gebruik. Jaarverbruik levert geen definitieve capaciteit op. Bij onvoldoende informatie blijft het rapport beperkt. Een correctie wijzigt de offertewaarden in het bestaande tijdelijke browsermodel. Catalogusfeiten worden niet in offertevelden geschreven.
 
 De actuele prijsintegriteitscontrole heeft acht afwijkingen op 144 producten. `python3 comparison/map-price-guard.py` maakt uit de bestaande private native guarduitvoer een private uitsluitingslijst. De lijst staat buiten Git in `~/.codex/private-wg0042/comparison-guard-exclusions.json`. Voor een toekomstige vrijgave zijn actuele, herleidbare prijsbesluiten nodig. De huidige acht blijven uitgesloten.
+
+## WG-005.1
+
+De actuele regels, bewijsbindingen en synthetische geïntegreerde review staan in [het hersteloverzicht](WG-005.1-PRODUCTLEAD-REMEDIATION.md). Afwijkende prijsgrondslagen zijn uitsluitend waarnemingen. Gelijke garantiejaren volstaan niet voor gelijkwaardigheid. G2 blijft OPEN.

@@ -1,12 +1,25 @@
 import {quoteControls,updateQuote} from '../comparison/quote-controls.mjs';
-import {fromOffer,catalogAlternatives} from '../comparison/engine.mjs';
+import {fromOffer,catalogAlternatives,attachQuoteEvidence,offerBinding} from '../comparison/engine.mjs';
+import {testMode} from '../comparison/test-mode.mjs';
 import {fixture} from '../comparison/fixtures.mjs';
 import {comparisonView} from '../comparison/view.mjs';
 import {loadMarketReview,marketReview,setMarketQuery,testMarketDocument,marketAction} from '../intelligence/src/market-review.mjs';
 import {loadCatalog} from '../intelligence/src/catalog-loader.mjs';
 import {catalogView,detailView,compareView,brandsView} from '../intelligence/src/catalog-view.mjs';
-const catalogSnapshot=await loadCatalog().catch(()=>({release_id:null,configurations:[]}));
-const catalogItems=catalogSnapshot.configurations;
+const syntheticTest=new URLSearchParams(location.search).get('comparison-test')==='1';
+let analysisTime=new Date().toISOString(),testData=syntheticTest?testMode(analysisTime):null;
+let catalogSnapshot=testData?.snapshot||await loadCatalog().catch(()=>({release_id:null,configurations:[]}));
+let catalogItems=catalogSnapshot.configurations;
+function comparisonOffer(o,i){
+ const raw=fromOffer(o.document?.offer,i+1,o.compareMeta,o.productId||null);
+ return syntheticTest?attachQuoteEvidence(raw,o.confirmation,testData.contractFor(i+1),analysisTime,'synthetic-test'):raw;
+}
+function confirmOffer(o,i){
+ if(!o.productId)return;
+ const raw=fromOffer(o.document?.offer,i+1,o.compareMeta,o.productId);
+ o.confirmation={explicit:true,configuration_id:o.productId,binding:offerBinding(raw)};
+}
+
 let catalogFilters={};
 if(location.hash==='#market-review')await loadMarketReview();
 const PRODUCTS=[
@@ -41,7 +54,7 @@ function add(status='ready'){
  offers.push(entry);
  message='';
 }
-function reset(){revision++;processing?.abort();processing=null;cleanup();processingStatus='';offers=[];step=1;consent=false;contact={name:'',email:'',phone:''};dossier=null;reference=null;situation={};scenario=0;manual=false;active=0;message='';}
+function reset(){analysisTime=new Date().toISOString();if(syntheticTest){testData=testMode(analysisTime);catalogSnapshot=testData.snapshot;catalogItems=catalogSnapshot.configurations}revision++;processing?.abort();processing=null;cleanup();processingStatus='';offers=[];step=1;consent=false;contact={name:'',email:'',phone:''};dossier=null;reference=null;situation={};scenario=0;manual=false;active=0;message='';}
 function nav(){return `<header class="nav shell"><a class="brand" href="#home">wattgoedkoper<span>.</span></a><nav class="navlinks"><a href="#offer">Offertecheck</a><a href="#catalog">Thuisbatterijen</a><a href="#chooser">Keuzehulp</a><a href="/comparison/review.html">Vergelijkingsreview</a><a href="#how">Hoe het werkt</a></nav>${btn('Menu','menu','ghost')}${btn('Check gratis','start','primary')}</header>`}
 function home(){return `<main><section class="hero shell"><div><h1>BETAAL NIET TE VEEL VOOR JE BATTERIJ.</h1><p>Heb je een thuisbatterijofferte ontvangen? Ontdek wat je krijgt, wat je betaalt en hoe deze zich verhoudt tot passende alternatieven.</p>${btn('Check gratis mijn offerte','start','primary')}</div><div class="upload"><h2>Check je offerte</h2><div class="drop" data-drop><strong>⇧</strong><strong>Voeg je offerte toe</strong><span>PDF, JPG of PNG · synthetische demo</span>${btn('Kies demo-offerte','add','ghost')}</div>${btn('Handmatig invoeren','manual','ghost')}</div></section><section class="shell benefits"><div class="cards">${['Inzicht in je offerte','Vergelijk passende opties','Kies zelf je vervolgstap'].map((x,i)=>`<article><b>0${i+1}</b><h3>${x}</h3></article>`).join('')}</div></section><section class="lime"><div class="shell"><h2>Meer dan alleen de prijs.</h2><p>Fictieve voorbeeldanalyse</p><div class="metrics"><div>Capaciteit<strong>9 kWh</strong></div><div>Prijsbasis<strong>Te controleren</strong></div><div>Techniek<strong>Voorbeeld</strong></div></div></div></section></main>`}
 function table(){return `<div class="compare"><table><thead><tr><th>Kenmerk</th>${offers.map((_,i)=>`<th>Offerte ${i+1}</th>`).join('')}</tr></thead><tbody>${fields.map(f=>`<tr><th>${f}</th>${offers.map(o=>`<td>${esc(o.values[f]||'Onbekend')}<small>${o.status==='manual'?'Handmatig opgegeven':o.edited[f]?'Gecorrigeerd':o.values[f]==='Onbekend'?'Onbekend':'Demo-herkend'}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
@@ -75,7 +88,7 @@ function identificationView(o,i){
  return `<p>Catalogusversie: ${esc(o.document?.catalogRelease||catalogSnapshot.release_id||'Onbekend')}</p><label>Productidentificatie <select data-identify="${i}"><option value="">Niet bevestigd</option>${[...candidates,...catalogItems.filter(x=>!candidates.some(c=>c.id===x.identity.id)).map(x=>({id:x.identity.id,match:'Handmatige keuze'}))].map(c=>{const item=catalogItems.find(x=>x.identity.id===c.id);return item?`<option value="${esc(c.id)}" ${o.productId===c.id?'selected':''}>${esc(item.identity.brand)} · ${esc(item.identity.model_number)} · ${esc(c.match)}</option>`:''}).join('')}</select></label>${differences.map(d=>`<p role="status">${esc(d)}</p>`).join('')}`;
 }
 function documentReview(){
- return offers.map((o,i)=>o.document?`<section class="panel"><h2>Broncontrole offerte ${i+1}</h2>${identificationView(o,i)}${quoteControls(o.compareMeta,i)}${Object.entries(o.document.offer.fields).map(([k,f])=>`<div class="field"><label>${esc(labels[k]||k)} · ${esc(f.status)} <input data-doc="${i}" data-field-key="${k}" value="${esc(formatValue(k,effectiveValue(f)))}" placeholder="Onbekend"></label><small>Pagina ${f.page??'–'} · ${esc(f.original??'Geen bronwaarde')}</small>${f.candidates.length>1?`<small>Kandidaten: ${f.candidates.map(c=>esc(formatValue(k,c.value))).join(' / ')}</small>`:''}${effectiveValue(f)!==null?btn(f.confirmed?'Bevestigd':'Bevestig waarde','confirm-doc:'+i+':'+k,'ghost'):''}</div>`).join('')}</section>`:'').join('');
+ return offers.map((o,i)=>o.document?`<section class="panel"><h2>Broncontrole offerte ${i+1}</h2>${identificationView(o,i)}${quoteControls(o.compareMeta,i)}${o.productId?btn(o.confirmation&&o.confirmation.binding===offerBinding(fromOffer(o.document.offer,i+1,o.compareMeta,o.productId))?'Gegevens bevestigd':'Bevestig product en huidige gegevens','bind-offer:'+i,'ghost'):''}${Object.entries(o.document.offer.fields).map(([k,f])=>`<div class="field"><label>${esc(labels[k]||k)} · ${esc(f.status)} <input data-doc="${i}" data-field-key="${k}" value="${esc(formatValue(k,effectiveValue(f)))}" placeholder="Onbekend"></label><small>Pagina ${f.page??'–'} · ${esc(f.original??'Geen bronwaarde')}</small>${f.candidates.length>1?`<small>Kandidaten: ${f.candidates.map(c=>esc(formatValue(k,c.value))).join(' / ')}</small>`:''}${effectiveValue(f)!==null?btn(f.confirmed?'Bevestigd':'Bevestig waarde','confirm-doc:'+i+':'+k,'ghost'):''}</div>`).join('')}</section>`:'').join('');
 }
 function documentSummary(){
  if(!offers.some(o=>o.document))return '';
@@ -87,12 +100,15 @@ function situationForm(){
   'Elektrische auto':['Weet ik niet','Ja','Nee'],'Warmtepomp':['Weet ik niet','Ja','Nee']};
  const keys=['Aansluiting','Zonnepanelen','Jaarverbruik',...(situation.Zonnepanelen==='Ja'?['Opwek','Teruglevering']:[]),'Contract','Doel','Elektrische auto','Warmtepomp'];
  return keys.map(k=>choices[k]?`<div class="field"><label for="situation-${esc(k)}">${esc(k)}</label><select id="situation-${esc(k)}" data-group="situation" data-key="${esc(k)}"><option value="">Kies een antwoord</option>${choices[k].map(v=>`<option ${situation[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`:
-  input(k+' (kWh per jaar)',k,situation[k],'situation')).join('');
+  input(k+' (kWh per jaar)',k,situation[k],'situation')).join('')+
+  `<fieldset><legend>Optioneel · representatief tijdvak</legend><p>Gebruik gemeten of zelf opgegeven waarden voor hetzelfde tijdvak.</p>
+  ${[['Beschikbare laadenergie (kWh)','intervalAvailable'],['Energievraag (kWh)','intervalDemand'],['Duur (uren)','intervalHours']].map(([l,k])=>input(l,k,situation[k],'situation')).join('')}
+  <label><input type="checkbox" id="interval-confirm" ${situation.intervalConfirmed?'checked':''}> Waarden horen bij hetzelfde tijdvak</label></fieldset>`;
 }
 function comparisonSituation(){
  return {annual_kwh:situation.Jaarverbruik,solar:({Ja:'yes',Nee:'no'})[situation.Zonnepanelen],
   phase:({'1-fase':'1','3-fasen':'3'})[situation.Aansluiting],goal:({'Eigen verbruik':'self-use',Noodstroom:'backup',Dynamisch:'dynamic'})[situation.Doel],
-  export_kwh:situation.Teruglevering, generation_kwh:situation.Opwek,contract:situation.Contract};
+  export_kwh:situation.Teruglevering, generation_kwh:situation.Opwek,contract:situation.Contract,interval:situation.intervalConfirmed&&['intervalAvailable','intervalDemand','intervalHours'].every(k=>situation[k]!==undefined&&situation[k]!=='')?{confirmed:true,available_kwh:Number(situation.intervalAvailable),demand_kwh:Number(situation.intervalDemand),hours:Number(situation.intervalHours)}:null};
 }
 function offer(){let body='';
 if(step===1)body=`<h1>Jouw offertes</h1><div class="drop" data-drop>⇧ <p>Alleen synthetische voorbeelden</p>${btn('Voeg demo toe','add','ghost')}${btn('Gedeeltelijk','partial','ghost')}${btn('Onleesbaar','unreadable','ghost')}${btn('Handmatig','manual','ghost')}</div>${offers.map((o,i)=>`<div class="file">Offerte ${i+1} · ${o.status} ${btn('Verwijder','remove-'+i,'ghost')}</div>`).join('')}`;
@@ -103,8 +119,8 @@ if(step===5)body=`<h1>Gegevens controleren</h1><div class="actions">${offers.map
 if(step===6)body='<h1>Jouw dashboard</h1>'+ (offers.some(o=>['unreadable','partial','manual'].includes(o.status))?'<p class="notice">Beperkte analyse · ontbrekende gegevens blijven onbekend.</p>':'')+table()+demoComparison()+'<p><a href="/comparison/review.html">Bekijk uitgewerkte fictieve scenario’s</a></p>';
 if(step===7)body=report()+btn('Print / PDF','print','primary')+btn('Nieuwe analyse','reset','ghost');
 if(step===5&&offers.some(o=>o.document||o.origin==='document'))body='<h1>Gegevens controleren</h1>'+documentReview();
-if((step===6||step===7)&&offers.some(o=>o.document||o.origin==='document'))body=(step===7?`<h1>Basisrapport</h1><h2>Jouw situatie</h2><p>${Object.entries(situation).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ')||'Niet ingevuld'}</p>`:'<h1>Jouw dashboard</h1>')+documentSummary()+comparisonView(offers.map((o,i)=>fromOffer(o.document?.offer,i+1,o.compareMeta)),{now:new Date().toISOString(),hideTable:offers.some(o=>o.document),alternatives:catalogAlternatives(catalogSnapshot,null,new Date().toISOString()),situation:comparisonSituation()})+(step===7?btn('Print / PDF','print','primary')+btn('Nieuwe analyse','reset','ghost'): '<p>Controleer de bronwaarden en ontbrekende gegevens. Er wordt geen marktoordeel gegeven.</p>');
-return `<main class="shell route"><div class="eyebrow">Offertecheck · stap ${step} van 7</div><div class="panel journey-panel">${step===1?filePicker():''}${dossier&&step>=4?`<p role="status" class="notice success">Fictieve adviesaanvraag bevestigd · ${esc(dossier)} · Analyse in voorbereiding</p>`:''}${body}${message?`<p role="status" class="notice">${esc(message)}</p>`:''}<div class="actions">${step>1&&step<7?btn('Terug','back','ghost'):''}${step<7?btn('Verder','next','primary'):''}</div></div></main>`}
+if((step===6||step===7)&&offers.some(o=>o.document||o.origin==='document'))body=(step===7?`<h1>Basisrapport</h1><h2>Jouw situatie</h2><p>${Object.entries(situation).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ')||'Niet ingevuld'}</p>`:'<h1>Jouw dashboard</h1>')+documentSummary()+comparisonView(offers.map(comparisonOffer),{now:analysisTime,mode:syntheticTest?'synthetic-test':'market',hideTable:offers.some(o=>o.document),alternatives:catalogAlternatives(catalogSnapshot,testData?.approval||null,analysisTime,syntheticTest?'synthetic-test':'market'),situation:comparisonSituation()})+(step===7?btn('Print / PDF','print','primary')+btn('Nieuwe analyse','reset','ghost'): '<p>Controleer de bronwaarden en ontbrekende gegevens. Er wordt geen marktoordeel gegeven.</p>');
+return `<main class="shell route">${syntheticTest?'<p class="notice">Geïsoleerde synthetische acceptatietest · geen marktadvies.</p>':''}<div class="eyebrow">Offertecheck · stap ${step} van 7</div><div class="panel journey-panel">${step===1?filePicker():''}${dossier&&step>=4?`<p role="status" class="notice success">Fictieve adviesaanvraag bevestigd · ${esc(dossier)} · Analyse in voorbereiding</p>`:''}${body}${message?`<p role="status" class="notice">${esc(message)}</p>`:''}<div class="actions">${step>1&&step<7?btn('Terug','back','ghost'):''}${step<7?btn('Verder','next','primary'):''}</div></div></main>`}
 function currentRoute(){
  if(location.hash)return location.hash.slice(1);
  const parts=location.pathname.split('/').filter(Boolean).slice(1);
@@ -133,6 +149,7 @@ function chooser(){
 }
 function routeTo(r){if(location.hash==='#'+r)render();else location.hash=r}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-do]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();const a=el.dataset.do;message='';
+if(a.startsWith('bind-offer:')){const i=+a.slice(11);if(offers[i]){confirmOffer(offers[i],i);render()}return}
 if(a.startsWith('confirm-doc:')){const [,i,k]=a.split(':');const f=offers[+i]?.document?.offer.fields[k];if(f&&effectiveValue(f)!==null){f.confirmed=true;render()}return}
 if(a==='cancel-processing'){processing?.abort();return}
 if(a==='start'){reset();routeTo('offer')}
@@ -170,16 +187,17 @@ else routeTo(a);
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.group==='edit'&&offers[active]){offers[active].values[el.dataset.key]=el.value;offers[active].edited[el.dataset.key]=true}if(el.dataset.group==='situation')situation[el.dataset.key]=el.value;if(el.dataset.group==='contact')contact[el.dataset.key]=el.value;if(el.hasAttribute('data-search')){catalogFilters.query=el.value;query=el.value;const pos=el.selectionStart;render();const next=document.querySelector('[data-search]');next.focus();next.setSelectionRange(pos,pos)}});
 document.addEventListener('change',e=>{
  const el=e.target;
+ if(el.id==='interval-confirm'){situation.intervalConfirmed=el.checked;return}
  if(el.dataset.group==='situation'&&el.tagName==='SELECT'){situation[el.dataset.key]=el.value;if(el.dataset.key==='Zonnepanelen'){if(el.value!=='Ja'){delete situation.Opwek;delete situation.Teruglevering}render()}return}
- if(el.hasAttribute('data-quote')){const o=offers[+el.dataset.quote];if(o){o.compareMeta=updateQuote(o.compareMeta||{},el);if(el.dataset.meta==='validUntil'){o.compareMeta.priceConfirmed=false;const c=document.querySelector('[data-quote="'+el.dataset.quote+'"][data-meta="priceConfirmed"]');if(c)c.checked=false}if(['includes','excludes','scopeType'].includes(el.dataset.meta)){const c=document.querySelector('[data-quote="'+el.dataset.quote+'"][data-meta="scopeConfirmed"]');if(c)c.checked=false}}return}
+ if(el.hasAttribute('data-quote')){const o=offers[+el.dataset.quote];if(o){o.confirmation=null;const b=document.querySelector('[data-do="bind-offer:'+el.dataset.quote+'"]');if(b)b.textContent='Bevestig product en huidige gegevens';o.compareMeta=updateQuote(o.compareMeta||{},el,analysisTime);if(el.dataset.meta==='validUntil'){o.compareMeta.priceConfirmed=false;const c=document.querySelector('[data-quote="'+el.dataset.quote+'"][data-meta="priceConfirmed"]');if(c)c.checked=false}if(['includes','excludes','scopeType'].includes(el.dataset.meta)){const c=document.querySelector('[data-quote="'+el.dataset.quote+'"][data-meta="scopeConfirmed"]');if(c)c.checked=false}}return}
  if(el.id==='local-files'){const files=[...el.files];if(!location.hash||location.hash==='#home'){reset();routeTo('offer')}ingest(files);return}
  if(el.hasAttribute('data-doc')){
   const field=offers[+el.dataset.doc]?.document?.offer.fields[el.dataset.fieldKey];if(!field)return;
-  try{const o=offers[+el.dataset.doc];o.document.offer.fields[el.dataset.fieldKey]=correct(field,el.value);if(['totalIncl','totalExcl','vatRate'].includes(el.dataset.fieldKey)&&o.compareMeta)o.compareMeta.priceConfirmed=false;render()}
+  try{const o=offers[+el.dataset.doc];o.confirmation=null;o.document.offer.fields[el.dataset.fieldKey]=correct(field,el.value);if(['totalIncl','totalExcl','vatRate'].includes(el.dataset.fieldKey)&&o.compareMeta)o.compareMeta.priceConfirmed=false;render()}
   catch(error){el.setCustomValidity(error.message);el.reportValidity();el.addEventListener('input',()=>el.setCustomValidity(''),{once:true})}
   return;
  }
- if(el.hasAttribute('data-identify')){const o=offers[+el.dataset.identify];if(o)o.productId=el.value;render();return}
+ if(el.hasAttribute('data-identify')){const o=offers[+el.dataset.identify];if(o){o.productId=el.value;o.confirmation=null}render();return}
  if(el.id==='consent'){consent=el.checked;if(!consent){dossier=null;contact={name:'',email:'',phone:''}}render()}
  if(el.id==='brand'){brand=el.value;render()}
  if(el.dataset.filter){catalogFilters[el.dataset.filter]=el.value;render()}
