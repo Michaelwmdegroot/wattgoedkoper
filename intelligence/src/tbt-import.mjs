@@ -7,7 +7,7 @@ export function planImport(feed,previous=[]){
  for(const row of feed.rows){
   const reject=reason=>blocked.push({external_id:typeof row?.external_id==='string'&&/^\d{1,20}$/.test(row.external_id)?row.external_id:null,reason});
   if(!row||Object.keys(row).some(k=>!allowed.has(k))){reject('Niet-toegestane velden');continue}
-  if(typeof row.external_id!=='string'||!/^\d{1,20}$/.test(row.external_id??'')||!/^[-A-Z0-9]{3,80}$/.test(row.sku??'')||!/^[-a-z0-9]{3,96}$/.test(row.configuration_id??'')){reject('Identiteit ongeldig');continue}
+  if(typeof row.external_id!=='string'||!/^\d{1,20}$/.test(row.external_id??'')||!/^[-.A-Z0-9]{3,80}$/.test(row.sku??'')||!/^[-a-z0-9]{3,96}$/.test(row.configuration_id??'')){reject('Identiteit ongeldig');continue}
   if(seenIds.has(row.external_id)||seenSku.has(row.sku)){
    conflicts.push({external_id:row.external_id,reason:'Dubbele identiteit'});
    for(const a of accepted.filter(a=>a.external_id===row.external_id||a.sku===row.sku))conflicts.push({external_id:a.external_id,reason:'Dubbele identiteit'});

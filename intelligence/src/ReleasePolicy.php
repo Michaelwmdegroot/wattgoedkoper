@@ -32,6 +32,13 @@ trait ReleasePolicy {
         $date=strtotime($checked);$now=strtotime($at);
         if(!$date||!$now||$date>$now||($mode==='market'&&$now-$date>180*86400))throw new RuntimeException('Technische broncontrole niet actueel');
     }
+    private function requireEvidence(string $id,string $at,string $mode): array {
+        $e=$this->one('SELECT * FROM wi_evidence WHERE id=?',[$id]);
+        if(!$e)throw new RuntimeException('Onderbouwing ontbreekt');
+        $this->requireSource($e['source_id'],$mode);
+        $this->requireTechnicalDate($e['checked_at'],$at,$mode);
+        return $e;
+    }
     private function currentPrice(array $meta,string $category,string $at): bool {
         $now=strtotime($at);$checked=strtotime($meta['checked_at']??'');
         if(!$now||!$checked||$checked>$now||($meta['availability']??'')!=='available')return false;
@@ -73,7 +80,24 @@ trait ReleasePolicy {
             $item['aliases']=array_column($item['alias_records'],'alias');
             $item['listings']=array_values(array_filter($item['listings']??[],fn($l)=>in_array($l,$approved,true)));
             $item['skus']=array_column($item['listings'],'sku');
-            $item['warranties']=array_values(array_filter($item['warranties']??[],function($w)use($mode){try{$this->requireApproved('warranty',$w['id']);$this->requireSource($w['source_id'],$mode);return true;}catch(RuntimeException){return false;}}));
+            $item['components']=array_values(array_filter($item['components']??[],function($c)use($cid,$mode,$at){
+                try {
+                    $this->requireApproved('component',$c['id']);
+                    $this->requireApproved('compatibility',$c['compatibility_id']);
+                    $rule=$this->one('SELECT r.evidence_id,cc.quantity FROM wi_compatibility r JOIN wi_configuration_component cc ON cc.configuration_id=r.configuration_id AND cc.component_id=r.component_id WHERE r.id=? AND r.configuration_id=? AND r.component_id=?',[$c['compatibility_id'],$cid,$c['id']]);
+                    if(!$rule||$rule['evidence_id']!==$c['evidence_id']||(int)$rule['quantity']!==(int)$c['quantity'])return false;
+                    $this->requireEvidence($rule['evidence_id'],$at,$mode);return true;
+                }catch(RuntimeException){return false;}
+            }));
+            $item['warranties']=array_values(array_filter($item['warranties']??[],function($w)use($cid,$mode,$at){
+                try{
+                    $this->requireApproved('warranty',$w['id']);
+                    $row=$this->one('SELECT * FROM wi_warranty WHERE id=? AND configuration_id=?',[$w['id'],$cid]);
+                    if(!$row)return false;
+                    $e=$this->requireEvidence($row['evidence_id'],$at,$mode);
+                    return $e['source_id']===$w['source_id'];
+                }catch(RuntimeException){return false;}
+            }));
         }
         unset($item);
         return self::canonical($payload);

@@ -1279,6 +1279,186 @@
       }
     },
     {
+      "type": "brand",
+      "record": {
+        "id": "brand-7f0955835a4f6fa83cd9",
+        "name": "GoodWe"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-9b8d46d2f03c9d95840e",
+        "brand_id": "brand-7f0955835a4f6fa83cd9",
+        "category_id": "battery-market",
+        "name": "Lynx Home F G2"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-611e094e626e72d2e88d",
+        "source_type": "manufacturer",
+        "locator": "https://www.goodwe.com/Ftp/datesheet/Lynx-Home-F-G2.pdf",
+        "document_version": "unversioned",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-3723c16e2c7f561eb877",
+        "source_id": "source-611e094e626e72d2e88d",
+        "location_ref": "p2, batterijmodule",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-3d8e8a864cb1455a906a",
+        "family_id": "family-9b8d46d2f03c9d95840e",
+        "model_number": "LX F3.2-20",
+        "generation": "Lynx Home F G2",
+        "region": "CN-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-06edfdecae284f80d756",
+        "subject_type": "model",
+        "subject_id": "model-3d8e8a864cb1455a906a",
+        "field_name": "module_kwh",
+        "value_json": "3.2",
+        "quality": "verified",
+        "evidence_id": "evidence-3723c16e2c7f561eb877",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-e47ae0635b7498144cb5",
+        "name": "SolaX"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-7b74f51c3c31ab2950c6",
+        "brand_id": "brand-e47ae0635b7498144cb5",
+        "category_id": "battery-market",
+        "name": "T-BAT H"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-e874903595936fb1d0d2",
+        "source_type": "manufacturer",
+        "locator": "https://uk.solaxpower.com/products/t-bat-sys-hv-5-8.html",
+        "document_version": "unversioned",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-d993d1faeee12eb25adf",
+        "source_id": "source-e874903595936fb1d0d2",
+        "location_ref": "Product technical specifications",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-9cf13530f17c5b8ade9e",
+        "family_id": "family-7b74f51c3c31ab2950c6",
+        "model_number": "T-BAT H 5.8",
+        "generation": "T-BAT H",
+        "region": "UK-page"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-3f18dfbc4f37b3e62ead",
+        "subject_type": "model",
+        "subject_id": "model-9cf13530f17c5b8ade9e",
+        "field_name": "module_kwh",
+        "value_json": "5.8",
+        "quality": "verified",
+        "evidence_id": "evidence-d993d1faeee12eb25adf",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-9c7222c6fc00126a6d35",
+        "name": "Growatt"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-e9533a5419afbdb94472",
+        "brand_id": "brand-9c7222c6fc00126a6d35",
+        "category_id": "battery-market",
+        "name": "ARK XH"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-8af2a9aeb4e0539fcbda",
+        "source_type": "manufacturer",
+        "locator": "https://au.growatt.com/upload/file/20220829/b765faabaa3db69f873b67879d307f2b.pdf",
+        "document_version": "unversioned",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-fd9d0016dbda455514fb",
+        "source_id": "source-8af2a9aeb4e0539fcbda",
+        "location_ref": "p2, battery module",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-13000e40e44cade56864",
+        "family_id": "family-e9533a5419afbdb94472",
+        "model_number": "ARK 2.5H-A1",
+        "generation": "ARK XH",
+        "region": "AU-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-f550b0d1483abaf0c938",
+        "subject_type": "model",
+        "subject_id": "model-13000e40e44cade56864",
+        "field_name": "module_kwh",
+        "value_json": "2.56",
+        "quality": "verified",
+        "evidence_id": "evidence-fd9d0016dbda455514fb",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
       "type": "source",
       "record": {
         "id": "source-tbt-public-27d289ffa58f",

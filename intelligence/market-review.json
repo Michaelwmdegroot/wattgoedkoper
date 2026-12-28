@@ -454,6 +454,57 @@
       "review": "technical-source-observation",
       "values": {},
       "notes": "EU-seriepagina; exacte module en configuratie nog toetsen."
+    },
+    {
+      "brand": "GoodWe",
+      "model": "LX F3.2-20",
+      "kind": "battery-module",
+      "generation": "Lynx Home F G2",
+      "region": "CN-document",
+      "source": "https://www.goodwe.com/Ftp/datesheet/Lynx-Home-F-G2.pdf",
+      "source_version": "unversioned",
+      "location": "p2, batterijmodule",
+      "checked_at": "2026-12-28",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "module_kwh": 3.2
+      },
+      "notes": "Chinese datasheet, Nederlandse toepasbaarheid onbevestigd."
+    },
+    {
+      "brand": "SolaX",
+      "model": "T-BAT H 5.8",
+      "kind": "battery-module",
+      "generation": "T-BAT H",
+      "region": "UK-page",
+      "source": "https://uk.solaxpower.com/products/t-bat-sys-hv-5-8.html",
+      "source_version": "unversioned",
+      "location": "Product technical specifications",
+      "checked_at": "2026-12-28",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "module_kwh": 5.8
+      },
+      "notes": "Britse productpagina, geen bevestiging van NL-configuratie."
+    },
+    {
+      "brand": "Growatt",
+      "model": "ARK 2.5H-A1",
+      "kind": "battery-module",
+      "generation": "ARK XH",
+      "region": "AU-document",
+      "source": "https://au.growatt.com/upload/file/20220829/b765faabaa3db69f873b67879d307f2b.pdf",
+      "source_version": "unversioned",
+      "location": "p2, battery module",
+      "checked_at": "2026-12-28",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "module_kwh": 2.56
+      },
+      "notes": "Document onderscheidt EU- en General-uitvoering; EU-model apart verifiëren."
     }
   ]
 }

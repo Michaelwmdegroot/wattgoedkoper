@@ -13,6 +13,10 @@ file_put_contents($d."/login.txt",$password);
 php intelligence/bin/demo.php "$private_dir/intelligence.sqlite" "$private_dir/manifest.json" > "$private_dir/snapshot.json"
 export WG_INTEL_SNAPSHOT="$private_dir/snapshot.json"
 php intelligence/bin/stage-market.php
+export WG_TBT_PRIVATE_DIR="${WG_TBT_PRIVATE_DIR:-$HOME/.codex/private-wg0042}"
+if [ -f "$WG_TBT_PRIVATE_DIR/import-bundle.json" ]; then
+ php intelligence/bin/stage-private-tbt.php
+fi
 node engine/serve.mjs &
 node_pid=$!
 cleanup() {
@@ -21,5 +25,6 @@ cleanup() {
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM
+printf 'TBT-bronreview indien beschikbaar: http://127.0.0.1:8081/intelligence/tbt-review/\n'
 printf 'Lokale review: http://127.0.0.1:8082/admin/intelligence\nGebruiker: demo\nWachtwoord: lees %s/login.txt\nConsumentenreview: node engine/serve.mjs op poort 8081\n' "$private_dir"
 php -S 127.0.0.1:8082 intelligence/dev-router.php

@@ -58,6 +58,10 @@ test('duplicate SKU across external IDs blocks both records',()=>{
  const f=structuredClone(feed);f.rows.push({...f.rows[0],external_id:'999'});
  assert.equal(planImport(f).accepted.length,0);
 });
+test('Exact SKU with decimal point is accepted without fuzzy rewriting',()=>{
+ const f=structuredClone(feed);f.rows=[{...f.rows[0],sku:'DEMO-18.6-10-3'}];
+ assert.equal(planImport(f).accepted[0].sku,'DEMO-18.6-10-3');
+});
 import {identifyPages} from '../src/identify.mjs';
 test('explicit wrong brand is a conflict, never a confirmed match',()=>{
  const items=[{identity:{id:'a',brand:'Demo 1',model_number:'Demo Q1'},aliases:['Demo Q1']}];

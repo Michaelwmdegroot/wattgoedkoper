@@ -45,6 +45,17 @@ $s=json_decode($p->currentExport('release',$at),true);
 expect(count($s['configurations'][0]['skus'])===2,'Multiple SKU');
 expect($s['configurations'][0]['prices'][0]['installations_excluded']===['meerwerk'],'Scope');
 expect(count($s['configurations'][0]['warranties'])===1,'Warranty');
+$p->review('withdraw-compat','compatibility','compat','withdrawn','test','2026-12-28T12:01:00Z');
+$s=json_decode($p->currentExport('release','2026-12-28T12:02:00Z'),true);
+expect(!$s['configurations'][0]['components'],'Withdrawn compatibility suppressed');
+$p->review('restore-compat','compatibility','compat','approved','test','2026-12-28T12:03:00Z');
+$p->review('withdraw-component','component','component','withdrawn','test','2026-12-28T12:04:00Z');
+$s=json_decode($p->currentExport('release','2026-12-28T12:05:00Z'),true);
+expect(!$s['configurations'][0]['components'],'Withdrawn component suppressed');
+$p->review('withdraw-warranty','warranty','warranty','withdrawn','test','2026-12-28T12:06:00Z');
+$s=json_decode($p->currentExport('release','2026-12-28T12:07:00Z'),true);
+expect(!$s['configurations'][0]['warranties'],'Withdrawn warranty suppressed');
+expect(count(json_decode($p->export('release'),true)['configurations'][0]['components'])===1,'Historic component unchanged');
 $s=json_decode($p->currentExport('release','2027-01-10T12:00:00Z'),true);
 expect(!$s['configurations'][0]['prices'],'Stale price removed');
 $revision=$db->query("SELECT * FROM wi_price WHERE id='price'")->fetch(PDO::FETCH_ASSOC);
@@ -64,4 +75,20 @@ expect(str_contains($p->export('release'),'799900'),'Historic snapshot unchanged
 $p->review('withdraw-source','source','source','withdrawn','test','2026-12-29T12:00:00Z');
 $s=json_decode($p->currentExport('release','2026-12-29T12:01:00Z'),true);
 expect(!$s['configurations'][0]['facts'],'Withdrawn source suppressed');
+// An isolated test-only market domain exercises evidence age, never real approvals.
+$market=$bundle;$market['version']='market-age-test';
+foreach($market['records'] as &$r){
+ if($r['type']==='configuration')$r['record']['data_mode']='market';
+ if($r['type']==='source'){$r['record']['source_type']='manufacturer';$r['record']['locator']='https://example.invalid/test';}
+}
+unset($r);
+$db2=new PDO('sqlite::memory:');
+foreach(['001_intelligence.sql','002_observations.sql'] as $f)$db2->exec(file_get_contents(__DIR__.'/../migrations/'.$f));
+$p2=new Platform($db2);$p2->importBundle($market,'test-only',$at);
+foreach(['brand'=>'brand','family'=>'family','model'=>'model','configuration'=>'config','component'=>'component','source'=>'source','compatibility'=>'compat','provider'=>'provider','scope'=>'scope','listing'=>'listing','fact'=>'fact','warranty'=>'warranty','price'=>'price'] as $type=>$id)$p2->review('market-'.$type,$type,$id,'approved','test-only',$at);
+foreach(['technical','commercial'] as $type)$p2->review('market-'.$type,$type,'listing','approved','test-only',$at);
+$p2->review('market-release','release','market-release','approved','test-only',$at);
+$p2->release('market-release',$manifest,'market-release',$at,'market');
+$aged=json_decode($p2->currentExport('market-release','2027-07-01T12:00:00Z'),true)['configurations'][0];
+expect(!$aged['components']&&!$aged['warranties']&&!$aged['facts'],'Expired technical evidence suppressed');
 echo "PASS import-to-release, revision, freshness, withdrawals, separation and rollback\n";

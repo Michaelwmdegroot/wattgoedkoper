@@ -170,7 +170,12 @@ final class Platform {
                     if (($approval['decision']??'')!=='approved' || isset($facts[$fact['field_name']])) throw new RuntimeException('Feit niet goedgekeurd of dubbel');
                     $facts[$fact['field_name']]=['value'=>$fact['value_json']===null?null:json_decode($fact['value_json'],true,512,JSON_THROW_ON_ERROR),'quality'=>$fact['quality'],'evidence_id'=>$fact['evidence_id'],'source_id'=>$fact['source_id'],'source_version'=>$fact['document_version'],'source_locator'=>$fact['locator'],'location'=>$fact['location_ref'],'checked_at'=>$fact['checked_at'],'fact_id'=>$factId];
                 }
-                $this->publicText($config);$this->publicText($facts);
+                $this->publicText($config);
+                // Source URLs are validated separately by publicLocator; only values are free text.
+                foreach($facts as $fact){
+                    unset($fact['source_locator']);
+                    $this->publicText($fact);
+                }
                 if (!$facts) throw new RuntimeException('Geen gecontroleerde feiten');
                 ksort($facts);
                 $components=[];
@@ -181,7 +186,7 @@ final class Platform {
                     $rule=$this->one('SELECT r.id,r.evidence_id,s.rights_status,s.document_status FROM wi_compatibility r JOIN wi_evidence e ON e.id=r.evidence_id JOIN wi_source s ON s.id=e.source_id WHERE r.configuration_id=? AND r.component_id=?',[$config['id'],$component['id']]);
                     $approval=$rule?$this->one("SELECT decision FROM wi_review WHERE subject_type='compatibility' AND subject_id=? ORDER BY decided_at DESC,id DESC LIMIT 1",[$rule['id']]):[];
                     if(($decision['decision']??'')!=='approved'||($approval['decision']??'')!=='approved'||$rule['rights_status']!=='approved'||$rule['document_status']!=='final')throw new RuntimeException('Componentcompatibiliteit niet bewezen');
-                    $this->requireSource($this->one('SELECT source_id FROM wi_evidence WHERE id=?',[$rule['evidence_id']])['source_id'],$mode);
+                    $this->requireEvidence($rule['evidence_id'],$at,$mode);
                     $components[]=$component+['compatibility_id'=>$rule['id'],'evidence_id'=>$rule['evidence_id']];
                 }
                 $aliases=[];$aliasRecords=[];
@@ -224,7 +229,7 @@ final class Platform {
                 foreach($entry['warranty_ids']??[] as $wid){
                     $w=$this->one('SELECT w.*,e.source_id FROM wi_warranty w JOIN wi_evidence e ON e.id=w.evidence_id WHERE w.id=?',[$wid]);
                     if(!$w||$w['configuration_id']!==$config['id'])throw new RuntimeException('Garantie ongeldig');
-                    $this->requireApproved('warranty',$wid);$this->requireSource($w['source_id'],$mode);
+                    $this->requireApproved('warranty',$wid);$this->requireEvidence($w['evidence_id'],$at,$mode);
                     $this->publicText(json_decode($w['terms_json'],true,512,JSON_THROW_ON_ERROR));
                     $warranties[]=['id'=>$wid,'terms'=>json_decode($w['terms_json'],true,512,JSON_THROW_ON_ERROR),'source_id'=>$w['source_id']];
                 }

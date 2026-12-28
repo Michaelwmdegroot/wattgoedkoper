@@ -15,6 +15,15 @@ createServer(async(req,res)=>{
  if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405).end();return}
  try{
   let path=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+  if(path==='/intelligence/private-tbt-review.json'){
+   if(process.env.WG_INTEL_REVIEW!=='1' || !process.env.WG_TBT_PRIVATE_DIR)throw Error();
+   if(req.headers.host!=='127.0.0.1:8081' || (req.headers.origin&&req.headers.origin!=='http://127.0.0.1:8081'))throw Error();
+   const file=await realpath(resolve(process.env.WG_TBT_PRIVATE_DIR,'review.json'));
+   if(file.startsWith(root+sep))throw Error();
+   const data=await readFile(file);
+   res.writeHead(200,{'Content-Type':'application/json'});res.end(req.method==='HEAD'?undefined:data);return;
+  }
+  if(path==='/intelligence/tbt-review/')path='/prototype/tbt-review.html';
   if(path==='/intelligence/catalog/current.json'){
    const data=process.env.WG_INTEL_REVIEW==='1' ? Buffer.from((await run('php',[resolve(root,'intelligence/bin/current-snapshot.php')],{timeout:5000,maxBuffer:8*1024*1024})).stdout) : await readFile(resolve(root,'intelligence/catalog/synthetic-v1.json'));
    res.writeHead(200,{'Content-Type':'application/json','X-Catalog-SHA256':createHash('sha256').update(data).digest('hex')});
