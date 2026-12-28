@@ -1,0 +1,810 @@
+{
+  "results": [
+    {
+      "name": "nl",
+      "pages": 1,
+      "ms": 57,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "en",
+      "pages": 1,
+      "ms": 33,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "nominal",
+      "pages": 1,
+      "ms": 33,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "watts",
+      "pages": 1,
+      "ms": 32,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "inverter",
+      "pages": 1,
+      "ms": 33,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "price",
+      "pages": 1,
+      "ms": 32,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "eur",
+      "pages": 1,
+      "ms": 34,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "decimal",
+      "pages": 1,
+      "ms": 32,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "discount",
+      "pages": 1,
+      "ms": 31,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "vat",
+      "pages": 1,
+      "ms": 30,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "subtotal",
+      "pages": 1,
+      "ms": 31,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "brand",
+      "pages": 1,
+      "ms": 30,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "alpha",
+      "pages": 1,
+      "ms": 30,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "sig",
+      "pages": 1,
+      "ms": 32,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "modules",
+      "pages": 1,
+      "ms": 30,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "conflict",
+      "pages": 1,
+      "ms": 31,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "missing",
+      "pages": 1,
+      "ms": 32,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "html",
+      "pages": 1,
+      "ms": 33,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "instructions",
+      "pages": 1,
+      "ms": 30,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "backup",
+      "pages": 1,
+      "ms": 30,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "install",
+      "pages": 1,
+      "ms": 33,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "warranty",
+      "pages": 1,
+      "ms": 33,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "ems",
+      "pages": 1,
+      "ms": 30,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "power",
+      "pages": 1,
+      "ms": 30,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-1",
+      "pages": 2,
+      "ms": 34,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-2",
+      "pages": 2,
+      "ms": 36,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-3",
+      "pages": 2,
+      "ms": 34,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-4",
+      "pages": 2,
+      "ms": 33,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-5",
+      "pages": 2,
+      "ms": 32,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-6",
+      "pages": 2,
+      "ms": 33,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-7",
+      "pages": 2,
+      "ms": 33,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-8",
+      "pages": 2,
+      "ms": 32,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-9",
+      "pages": 2,
+      "ms": 32,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-10",
+      "pages": 2,
+      "ms": 32,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-11",
+      "pages": 2,
+      "ms": 36,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "offer-12",
+      "pages": 2,
+      "ms": 35,
+      "ocrInitializationMs": 0,
+      "ocrPageMs": [],
+      "methods": [
+        "pdf-text",
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "nl-scan.pdf",
+      "pages": 1,
+      "ms": 304,
+      "ocrInitializationMs": 151,
+      "ocrPageMs": [
+        279
+      ],
+      "methods": [
+        "ocr"
+      ]
+    },
+    {
+      "name": "nl.jpg",
+      "pages": 1,
+      "ms": 213,
+      "ocrInitializationMs": 124,
+      "ocrPageMs": [
+        207
+      ],
+      "methods": [
+        "ocr"
+      ]
+    },
+    {
+      "name": "nl.png",
+      "pages": 1,
+      "ms": 206,
+      "ocrInitializationMs": 122,
+      "ocrPageMs": [
+        205
+      ],
+      "methods": [
+        "ocr"
+      ]
+    },
+    {
+      "name": "special-pdf-and-worker-lifecycle",
+      "special": {
+        "encrypted": {
+          "error": "Wachtwoordbeveiligde PDF"
+        },
+        "corrupt": {
+          "error": "Onleesbare PDF"
+        },
+        "over-pages": {
+          "error": "Meer dan 20 PDF-pagina’s"
+        },
+        "mixed": {
+          "partial": false,
+          "methods": [
+            "pdf-text",
+            "ocr"
+          ],
+          "pages": 2
+        },
+        "partial": {
+          "partial": true,
+          "methods": [
+            "pdf-text",
+            "ocr"
+          ],
+          "pages": 2
+        },
+        "budget": "Gezamenlijke paginalimiet bereikt"
+      },
+      "lifecycle": {
+        "results": [
+          {
+            "phase": "init",
+            "started": 1,
+            "terminated": 1,
+            "cancelled": true
+          },
+          {
+            "phase": "recognize",
+            "started": 1,
+            "terminated": 1,
+            "cancelled": true
+          }
+        ],
+        "recovered": [
+          "ocr"
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "correct": 174,
+    "incorrect": 0,
+    "expectedUnknown": 253,
+    "missed": 0,
+    "conflicts": 5
+  },
+  "byField": {
+    "pdf-text:usableCapacity": {
+      "correct": 2,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:nominalCapacity": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:inverterPower": {
+      "correct": 3,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:totalIncl": {
+      "correct": 3,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:discount": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:vatAmount": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:subtotal": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:manufacturer": {
+      "correct": 4,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:modules": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:backup": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:installation": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:warranty": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:ems": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "pdf-text:batteryPower": {
+      "correct": 1,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:manufacturer": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:model": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:nominalCapacity": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:usableCapacity": {
+      "correct": 8,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 4
+    },
+    "multi-pdf:moduleCapacity": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:modules": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:inverterPower": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:batteryPower": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:connection": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:backup": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:ems": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:expansion": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:installation": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:commissioning": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:meter": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:wiring": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:materials": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:exclusions": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:extras": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:warranty": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:performanceWarranty": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:installationWarranty": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:warrantyTerms": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:maintenance": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:subscription": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:totalIncl": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:totalExcl": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:vatAmount": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:vatRate": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:discount": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:subtotal": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:payment": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:date": {
+      "correct": 12,
+      "incorrect": 0,
+      "expectedUnknown": 0,
+      "missed": 0,
+      "conflicts": 0
+    },
+    "multi-pdf:validity": {
+      "correct": 0,
+      "incorrect": 0,
+      "expectedUnknown": 12,
+      "missed": 0,
+      "conflicts": 0
+    }
+  },
+  "httpRequests": 182,
+  "localBlobReads": 0,
+  "externalRequests": 0
+}

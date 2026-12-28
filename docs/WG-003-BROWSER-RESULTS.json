@@ -1,0 +1,202 @@
+{
+  "results": [
+    {
+      "name": "nl",
+      "ms": 55,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "en",
+      "ms": 31,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "nominal",
+      "ms": 33,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "watts",
+      "ms": 32,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "inverter",
+      "ms": 31,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "price",
+      "ms": 32,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "eur",
+      "ms": 38,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "decimal",
+      "ms": 31,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "discount",
+      "ms": 30,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "vat",
+      "ms": 30,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "subtotal",
+      "ms": 29,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "brand",
+      "ms": 30,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "alpha",
+      "ms": 29,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "sig",
+      "ms": 29,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "modules",
+      "ms": 31,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "conflict",
+      "ms": 35,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "missing",
+      "ms": 33,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "html",
+      "ms": 33,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "instructions",
+      "ms": 39,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "backup",
+      "ms": 38,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "install",
+      "ms": 38,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "warranty",
+      "ms": 41,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "ems",
+      "ms": 39,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "power",
+      "ms": 37,
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "name": "nl-scan.pdf",
+      "ms": 308,
+      "methods": [
+        "ocr"
+      ]
+    },
+    {
+      "name": "nl.jpg",
+      "ms": 237,
+      "methods": [
+        "ocr"
+      ]
+    },
+    {
+      "name": "nl.png",
+      "ms": 221,
+      "methods": [
+        "ocr"
+      ]
+    }
+  ],
+  "counts": {
+    "correct": 22,
+    "incorrect": 0,
+    "expectedUnknown": 1,
+    "missed": 0,
+    "conflicts": 1
+  },
+  "requests": 81,
+  "externalRequests": 0
+}

@@ -1,0 +1,11 @@
+{
+  "name": "wg-smart-offer-engine",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pdfjs-dist": "4.10.38",
+    "tesseract.js": "6.0.1",
+    "@tesseract.js-data/nld": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0"
+  }
+}
