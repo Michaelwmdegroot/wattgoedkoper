@@ -77,6 +77,20 @@ def main():
           'observed_at':woo['checked_at'][:10],
           'payload_json':json.dumps({'brand':f['brand'],'source_version':version,'release_status':'unconfirmed','scope_note':'Concept; controleer bronrechten en configuratie'},ensure_ascii=False)}})
     if set(posts)!={r['id'] for r in rows}: raise SystemExit('Woo/feed identity mismatch')
+    runtime_path=d/'runtime-audit.json'
+    if runtime_path.exists():
+        runtime=json.loads(runtime_path.read_text())
+        live={r['id']:r for r in runtime['rows']}
+        if set(live)!={r['id'] for r in rows}:raise SystemExit('Runtime identity mismatch')
+        for r in rows:
+            v=live[r['id']]
+            if (v['sku'] or None)!=r['sku'] or cents(v['gross'])!=r['woo_minor']:raise SystemExit('Runtime price or SKU changed; refresh source export')
+            r['runtime']={'checked_at':runtime['checked_at'],'aura_release':v['aura_release'],
+                          'neo_owner_marker':v['neo_owner_marker'],'sale_from':v['sale_from'],'sale_to':v['sale_to'],
+                          'stock':v['stock'],'tax_aware_gross':True,'showroom_scope':v.get('showroom_scope')}
+            if v['aura_release'] is True:
+                r['actions']=[a for a in r['actions'] if a not in ('Releasefingerprint onafhankelijk herberekenen','Releasefingerprint niet geverifieerd','Technisch/commercieel/publicatiebesluit verifiëren')]
+                r['actions'].append('TBT runtime bevestigt actuele AURA-release en fingerprint; onafhankelijke compatibiliteit en rechten beoordelen')
     for row in rows:
         if row['sku'] and len(skus[row['sku']])>1: row['actions'].append('Dubbele SKU-mapping');row['status']='mapping-conflict'
     review={'schema':'wg-tbt-private-review/1','checked_at':woo['checked_at'],'feed_checked_at':feed['checked_at'],

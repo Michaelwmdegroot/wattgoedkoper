@@ -11,6 +11,7 @@ try{
   page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8081/'))remote.push(r.url())});
   await page.goto('http://127.0.0.1:8081/intelligence/tbt-review/');
   await page.getByText('111 bronwaarnemingen',{exact:false}).waitFor();
+  await page.getByText('66 gestructureerde concepten',{exact:false}).waitFor();
   if(process.env.WG_PRIVATE_REVIEW_SHOTS&&[390,1440].includes(width)){
    const dir=await realpath(process.env.WG_PRIVATE_REVIEW_SHOTS);
    const root=await realpath(process.cwd());
@@ -18,6 +19,8 @@ try{
    await page.screenshot({path:resolve(dir,'tbt-review-'+width+'.png')});
   }
   assert.equal(await page.locator('#candidates article').count(),3);
+  assert.equal(await page.locator('#candidates').getByText('TBT AURA-releasepredicate geslaagd, inclusief fingerprint.').count(),1);
+  assert.equal(await page.locator('#candidates').getByText('Gestructureerd concept · technische en commerciële beoordeling vereist').count(),2);
   assert.equal(await page.locator('#rows details').count(),111);
   await page.locator('#brand').selectOption({label:'AlphaESS'});
   assert.equal(await page.locator('#rows details').count(),33);

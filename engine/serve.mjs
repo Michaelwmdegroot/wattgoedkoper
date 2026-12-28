@@ -15,10 +15,10 @@ createServer(async(req,res)=>{
  if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405).end();return}
  try{
   let path=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
-  if(path==='/intelligence/private-tbt-review.json'){
+  if(['/intelligence/private-tbt-review.json','/intelligence/private-tbt-manifest.json'].includes(path)){
    if(process.env.WG_INTEL_REVIEW!=='1' || !process.env.WG_TBT_PRIVATE_DIR)throw Error();
    if(req.headers.host!=='127.0.0.1:8081' || (req.headers.origin&&req.headers.origin!=='http://127.0.0.1:8081'))throw Error();
-   const file=await realpath(resolve(process.env.WG_TBT_PRIVATE_DIR,'review.json'));
+   const file=await realpath(resolve(process.env.WG_TBT_PRIVATE_DIR,path.includes('manifest')?'proposed-manifest.json':'review.json'));
    if(file.startsWith(root+sep))throw Error();
    const data=await readFile(file);
    res.writeHead(200,{'Content-Type':'application/json'});res.end(req.method==='HEAD'?undefined:data);return;
