@@ -1,3 +1,5 @@
+import {fromOffer} from '../comparison/engine.mjs';
+import {comparisonView} from '../comparison/view.mjs';
 import {processFile,cleanup} from './process.mjs';
 import {RULES,LIMITS,correct,extract,effectiveValue,formatValue} from './model.mjs';
 const $=s=>document.querySelector(s);
@@ -19,7 +21,7 @@ function render(){
    label.append(inp,element('small',f.original?'Bron: '+f.original+' · pagina '+f.page:'Geen bronwaarde'));panel.append(label);
   }review.append(panel);
  });
- if(entries.length){report.append(element('h2','Basisrapport'),element('p',entries.length+' offerte(s) in deze analyse.'));
+ if(entries.length){const usable=entries.filter(e=>e.offer);if(usable.length){const section=element('div');section.innerHTML=comparisonView(usable.map((e,i)=>fromOffer(e.offer,i+1)),{now:new Date().toISOString()});report.append(section)}report.append(element('h2','Basisrapport'),element('p',entries.length+' offerte(s) in deze analyse.'));
   const missing=entries.reduce((n,e)=>n+Object.values(e.offer?.fields||{}).filter(f=>f.status==='unknown'&&!f.confirmed).length,0);
   const conflicts=entries.reduce((n,e)=>n+Object.values(e.offer?.fields||{}).filter(f=>f.status==='conflict'||f.status==='uncertain').length,0);
   report.append(element('p','Onbekende velden: '+missing+' · Conflicten of onzekere waarden: '+conflicts));

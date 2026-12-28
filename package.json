@@ -5,10 +5,12 @@
   "type": "module",
   "description": "Persoonlijk energieplan voor Nederlandse huishoudens",
   "scripts": {
-    "test": "node --test tests/model.test.mjs tests/playground.test.mjs tests/plan-studio.test.mjs tests/context-entry.test.mjs tests/guide-comparison.test.mjs tests/seo-p1-cluster.test.mjs tests/prototype.test.mjs",
-    "check": "node --check assets/model.mjs && node --check assets/playground-model.mjs && node --check assets/house-scene.mjs && node --check assets/plan-ui.mjs && node --check assets/app.mjs && node --check admin/admin.mjs && node --check assets/context-entry.mjs && node --check assets/guide-comparison.mjs && node --check assets/newsletter-choice.mjs",
+    "test": "node --test tests/model.test.mjs tests/playground.test.mjs tests/plan-studio.test.mjs tests/context-entry.test.mjs tests/guide-comparison.test.mjs tests/seo-p1-cluster.test.mjs tests/prototype.test.mjs comparison/engine.test.mjs",
+    "check": "node --check assets/model.mjs && node --check assets/playground-model.mjs && node --check assets/house-scene.mjs && node --check assets/plan-ui.mjs && node --check assets/app.mjs && node --check admin/admin.mjs && node --check assets/context-entry.mjs && node --check assets/guide-comparison.mjs && node --check assets/newsletter-choice.mjs && node --check comparison/engine.mjs && node --check comparison/view.mjs && node --check comparison/review.mjs && node --check comparison/concepts.mjs && node --check prototype/journey.mjs && node --check engine/ui.mjs",
     "dev": "php -S 127.0.0.1:8080 scripts/router.php",
-    "check:seo": "node scripts/seo-review.cjs"
+    "check:seo": "node scripts/seo-review.cjs",
+    "test:comparison": "node --test comparison/engine.test.mjs",
+    "test:comparison:browser": "node comparison/browser-test.mjs"
   },
   "engines": {
     "node": ">=22"
