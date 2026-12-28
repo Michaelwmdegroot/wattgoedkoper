@@ -1,0 +1,94 @@
+[
+  {
+    "browser": "chromium",
+    "width": 320,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "chromium",
+    "width": 375,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "chromium",
+    "width": 390,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "chromium",
+    "width": 768,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "chromium",
+    "width": 1024,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "chromium",
+    "width": 1440,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "chromium",
+    "status": "PASS",
+    "scenario": "real PDF and PNG OCR through local workers"
+  },
+  {
+    "browser": "chromium",
+    "status": "PASS",
+    "scenario": "isolated synthetic consent and withdrawal"
+  },
+  {
+    "browser": "webkit",
+    "width": 320,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "webkit",
+    "width": 375,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "webkit",
+    "width": 390,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "webkit",
+    "width": 768,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "webkit",
+    "width": 1024,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "webkit",
+    "width": 1440,
+    "status": "PASS",
+    "scenario": "manual, opt-out, report, reset, no external traffic/overflow"
+  },
+  {
+    "browser": "webkit",
+    "status": "PASS",
+    "scenario": "real PDF and PNG OCR through local workers"
+  },
+  {
+    "browser": "webkit",
+    "status": "PASS",
+    "scenario": "isolated synthetic consent and withdrawal"
+  }
+]

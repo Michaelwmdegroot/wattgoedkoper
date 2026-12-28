@@ -25,3 +25,7 @@ wattgoedkoper-private/
 engine/node_modules/
 
 !intelligence/migrations/*.sql
+
+# Reproducible, local release candidate only
+/dist-wg007/
+!release/migrations/*.sql
