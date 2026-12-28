@@ -48,13 +48,32 @@ export function money(text){
  const cents=Number(s.replace(/[.,]/g,'')+decimals.padEnd(2,'0'))*sign;
  return Number.isSafeInteger(cents)?cents:null;
 }
+function linesFor(page){
+ const lines=page.text.split(/\n/),out=[];
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i], hits=[];
+  for(const [key,rule] of Object.entries(RULES)){
+   const m=rule.exec(line);
+   if(m&&(!line.slice(0,m.index).trim()||/^\s*[:=]/.test(line.slice(m.index+m[0].length))))hits.push({key,index:m.index,end:m.index+m[0].length});
+  }
+  hits.sort((a,b)=>a.index-b.index||b.end-a.end);
+  const distinct=[];for(const h of hits)if(!distinct.length||h.index>=distinct.at(-1).end)distinct.push(h);
+  for(let j=0;j<distinct.length;j++){
+   const h=distinct[j];let raw=line.slice(h.end,distinct[j+1]?.index??line.length).trim();
+   if(/^[:=\s]*$/.test(raw)&&!distinct[j+1]&&i+1<lines.length&&!Object.values(RULES).some(r=>r.test(lines[i+1])))raw=lines[i+1].trim();
+   out.push({key:h.key,raw});
+  }
+ }
+ return out;
+}
 export function extract(pages){
  const result={version:VERSION,id:crypto.randomUUID(),fields:{}};
+ const rows=pages.map(page=>({page,lines:linesFor(page)}));
  for(const [key,rule] of Object.entries(RULES)){
   const candidates=[];
-  for(const page of pages)for(const line of page.text.split(/\n/)){
-   const match=rule.exec(line);if(!match)continue;
-   const raw=line.slice(match.index+match[0].length).replace(/^\s*[:=–-]?\s*/,'').trim().slice(0,160);
+  for(const {page,lines} of rows)for(const line of lines){
+   if(line.key!==key)continue;
+   const raw=line.raw.replace(/^\s*[:=]?\s*/,'').trim().slice(0,160);
    if(!raw)continue;
    if(/@|\b[A-Z]{2}\d{2}[A-Z0-9]{10,}\b|\b(?:\+31|06)[\s\d-]{8,}/i.test(raw))continue;
    let value=raw,unit=null;
@@ -63,16 +82,24 @@ export function extract(pages){
     for(const amount of amounts)candidates.push({value:amount,original:raw,unit:'EUR-cent',page:page.number,method:page.method,ocrConfidence:page.confidence??null});
     continue;
    }else if(/Capacity|Power/.test(key)){
-    const m=raw.match(/(\d+(?:[.,]\d+)?)\s*(kWh|Wh|kW|W)\b/i);
-    if(!m)continue;
-    const energy=/Capacity/.test(key);if(energy!==/wh$/i.test(m[2]))continue;
-    value=Number(m[1].replace(',','.'))*(/^(Wh|W)$/i.test(m[2])?0.001:1);unit=energy?'kWh':'kW';
+    const energy=/Capacity/.test(key);
+    for(const m of raw.matchAll(/(\d+(?:[.,]\d+)?)\s*(kWh|Wh|kW|W)\b/gi)){
+     if(energy!==/wh$/i.test(m[2]))continue;
+     const value=Number(m[1].replace(',','.'))*(/^(Wh|W)$/i.test(m[2])?0.001:1);
+     candidates.push({value,original:raw,unit:energy?'kWh':'kW',page:page.number,method:page.method,ocrConfidence:page.confidence??null});
+    }
+    continue;
+   }
+   if(['modules','vatRate','date'].includes(key)){
+    try{value=normalize(key,raw)}catch{value=null}
+    if(value===null){candidates.push({value:null,original:raw,unit:null,page:page.number,method:page.method,ocrConfidence:page.confidence??null});continue}
    }
    if(value!==null)candidates.push({value,original:raw,unit,page:page.number,method:page.method,ocrConfidence:page.confidence??null});
   }
   const unique=[...new Set(candidates.map(c=>c.value))];
   const first=candidates[0];
-  result.fields[key]={name:key,value:unique.length===1?first.value:null,original:first?.original??null,unit:first?.unit??null,status:unique.length>1?'conflict':first?'literal':'unknown',method:first?.method??null,page:first?.page??null,candidates,version:VERSION,confirmed:false,correction:null};
+  const lowOCR=candidates.some(c=>c.value===null||c.method==='ocr'&&(c.ocrConfidence===null||c.ocrConfidence<75));
+  result.fields[key]={name:key,value:unique.length===1&&!lowOCR?first.value:null,original:first?.original??null,unit:first?.unit??null,status:unique.length>1?'conflict':lowOCR?'uncertain':first?'literal':'unknown',method:first?.method??null,page:first?.page??null,candidates,version:VERSION,confirmed:false,correction:null};
  }
  const brands=brandCandidates(pages.map(p=>p.text).join('\n'));
  if(result.fields.manufacturer.status==='unknown'&&brands.length){
@@ -80,22 +107,58 @@ export function extract(pages){
   f.value=null;
  }
  const f=result.fields;
- if(f.moduleCapacity.status==='literal'&&f.modules.status==='literal'&&f.nominalCapacity.status==='unknown'){
-  const count=Number(f.modules.value),capacity=Number(f.moduleCapacity.value);
-  if(Number.isInteger(count)&&count>0&&count<=100&&capacity>0){
-   Object.assign(f.nominalCapacity,{value:count*capacity,unit:'kWh',status:'derived',method:'moduleCapacity × modules',page:f.moduleCapacity.page,candidates:[{inputs:['moduleCapacity','modules']}]});
-  }
- }
+ // Module capacity has no established nominal/usable basis. Keep totals unknown.
  return result;
 }
-export function correct(field,value){return {...field,correction:value,confirmed:true,status:'corrected'}}
+export function normalize(key,input){
+ const s=String(input??'').trim();
+ if(!s)return null;
+ if(['totalIncl','totalExcl','vatAmount','discount','subtotal'].includes(key)){
+  if(!/^-?(?:€\s*)?\d[\d.,\s]*(?:\s*EUR)?$/i.test(s))throw Error('Ongeldig bedrag');
+  const cents=money(s);if(cents===null||Math.abs(cents)>10000000000)throw Error('Ongeldig bedrag');return cents;
+ }
+ if(/Capacity|Power/.test(key)){
+  const m=s.match(/^(\d+(?:[.,]\d+)?)\s*(kWh|Wh|kW|W)?$/i);
+  if(!m)throw Error('Ongeldige technische waarde');
+  const energy=/Capacity/.test(key),unit=m[2]||(energy?'kWh':'kW');
+  if(energy!==/wh$/i.test(unit))throw Error('Onjuiste eenheid');
+  const n=Number(m[1].replace(',','.'))*(/^(Wh|W)$/i.test(unit)?0.001:1);
+  if(!Number.isFinite(n)||n<=0||n>100000)throw Error('Ongeldige technische waarde');return n;
+ }
+ if(key==='modules'){if(!/^\d+$/.test(s)||+s<1||+s>100)throw Error('Ongeldig moduleaantal');return +s}
+ if(key==='vatRate'){const n=Number(s.replace('%','').replace(',','.'));if(!Number.isFinite(n)||n<0||n>100)throw Error('Ongeldig percentage');return n}
+ if(key==='date'){
+  const d=s.replace(/^(\d{2})[-/](\d{2})[-/](\d{4})$/,'$3-$2-$1');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d)throw Error('Gebruik JJJJ-MM-DD');return d
+ }
+ return s.slice(0,160);
+}
+export function correct(field,input){
+ const correction=normalize(field.name,input);
+ return {...field,correction,confirmed:correction!==null,status:correction===null?'unknown':field.status==='manual'?'manual':'corrected'};
+}
+export function formatValue(key,value){
+ if(value===null||value===undefined)return '';
+ if(['totalIncl','totalExcl','vatAmount','discount','subtotal'].includes(key)&&typeof value==='number')return new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(value/100);
+ if(/Capacity|Power/.test(key)&&typeof value==='number')return new Intl.NumberFormat('nl-NL',{maximumFractionDigits:4}).format(value)+' '+(/Capacity/.test(key)?'kWh':'kW');
+ return String(value);
+}
 export function validateOffer(o){
  const scalar=v=>v===null||typeof v==='string'||typeof v==='number'&&Number.isFinite(v);
  const nullableString=v=>v===null||typeof v==='string';
+ const typed=(key,v)=>{
+  if(v===null)return true;
+  if(['totalIncl','totalExcl','vatAmount','discount','subtotal'].includes(key))return Number.isSafeInteger(v)&&Math.abs(v)<=10000000000;
+  if(/Capacity|Power/.test(key))return typeof v==='number'&&v>0&&v<=100000;
+  if(key==='modules')return Number.isInteger(v)&&v>0&&v<=100;
+  if(key==='vatRate')return typeof v==='number'&&v>=0&&v<=100;
+  if(key==='date')return typeof v==='string'&&(()=>{try{return normalize(key,v)===v}catch{return false}})();
+  return typeof v==='string'&&v.length<=160;
+ };
  return !!(o&&o.version===VERSION&&typeof o.id==='string'&&o.id.length&&o.fields&&
   Object.keys(RULES).every(k=>{
    const f=o.fields[k];
-   return f&&f.name===k&&f.version===VERSION&&scalar(f.value)&&scalar(f.correction)&&
+   return f&&f.name===k&&f.version===VERSION&&scalar(f.value)&&scalar(f.correction)&&typed(k,f.value)&&typed(k,f.correction)&&
     nullableString(f.original)&&nullableString(f.unit)&&nullableString(f.method)&&
     (f.page===null||Number.isInteger(f.page)&&f.page>0)&&Array.isArray(f.candidates)&&
     typeof f.confirmed==='boolean'&&['literal','unknown','conflict','corrected','manual','derived','uncertain'].includes(f.status);

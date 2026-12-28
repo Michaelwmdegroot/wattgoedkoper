@@ -14,7 +14,7 @@ export const cases=[
  ['brand','Merk: HYXI',{manufacturer:'HYXI'}],
  ['alpha','Manufacturer: AlphaESS',{manufacturer:'AlphaESS'}],
  ['sig','Brand: Sigenergy',{manufacturer:'Sigenergy'}],
- ['modules','Aantal modules: 2',{modules:'2'}],
+ ['modules','Aantal modules: 2',{modules:2}],
  ['conflict','Bruikbare capaciteit: 9 kWh\nBruikbare capaciteit: 12 kWh',{}],
  ['missing','Fictieve offerte zonder specificaties',{}],
  ['html','<script>alert(1)</script>\nMerk: Demo',{manufacturer:'Demo'}],

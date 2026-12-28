@@ -1,7 +1,7 @@
 # Extractieregels
 
-De deterministische regels in `engine/model.mjs` herkennen Nederlandse en Engelse veldlabels. Vermogens en capaciteiten hebben afzonderlijke eenheden. W en Wh worden naar kW en kWh omgerekend. Geld wordt als geheel aantal centen opgeslagen.
+De deterministische regels in engine/model.mjs herkennen Nederlandse en Engelse veldlabels. PDF-tekst wordt per pagina en waar mogelijk per regel gegroepeerd. Een label kan een waarde op de volgende regel krijgen. Complexe tabellen en vrije tekst kunnen handmatige controle vereisen.
 
-Meerdere verschillende waarden voor hetzelfde veld geven een conflict. Modulecapaciteit maal een positief geheel aantal modules kan een afgeleide nominale capaciteit opleveren. Merkaliassen leveren kandidaten en geen definitieve productidentificatie.
+Capaciteit staat in kWh en vermogen in kW. W en Wh worden omgerekend. Geld staat in gehele eurocenten. Meerdere verschillende waarden voor hetzelfde veld geven een conflict. Lage OCR-betrouwbaarheid maakt een kandidaat onzeker. Capaciteit per module maal het aantal modules bepaalt zonder aantoonbare capaciteitsbasis geen nominale capaciteit.
 
-De huidige parser verwacht doorgaans een label en waarde op dezelfde regel. Complexe tabellen, prijzen met meerdere bedragen op één regel, samengestelde productnamen en vrije tekst vereisen handmatige controle. Geen markt- of prijsoordeel wordt afgeleid.
+Merkaliassen leveren kandidaten en geen definitieve productidentificatie. Geen markt- of prijsoordeel wordt afgeleid. Raadpleeg de QA-rapportage voor fixturedekking.
