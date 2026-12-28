@@ -8,3 +8,6 @@
 - WG-008 gecontroleerde lancering.
 
 Het oorspronkelijke masterplan blijft ongewijzigd. Geen productiepublicatie, echte leads, merge of automatische start van WG-006.
+
+## WG-006 lokale ontwikkeling
+De rapport-, dossier- en conversielaag wordt lokaal aangeboden voor afzonderlijke acceptatie. Zie [WG-006 overdracht](WG-006-HANDOFF.md). G2 commerciële datavrijgave blijft OPEN. WG-007 start uitsluitend na afzonderlijke toestemming.

@@ -29,3 +29,14 @@ html body{font-family:Inter,Manrope,Arial,sans-serif}
 .route .panel label:has([data-market-file]), .route label:has([data-market-search]){display:block;min-width:0;max-width:100%}
 .route [data-market-file],.route [data-market-search]{display:block;max-width:100%;min-width:0;box-sizing:border-box}
 .route .panel:has([data-market-file]){overflow-wrap:anywhere;min-width:0}
+.wg-report{min-width:0}.wg-report .compare{max-width:100%;margin:12px 0}.wg-report td{overflow-wrap:anywhere}
+@media print{
+ body{background:white!important;color:#163300!important;font-size:10pt}
+ .nav,.footer,.actions,.journey-panel>.panel,.journey-panel>.btn,.notice,.eyebrow{display:none!important}
+ .route,.journey-panel,.wg-report,.comparison-result{display:block!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+ .wg-report .compare{overflow:visible!important}.wg-report table{table-layout:fixed;width:100%;font-size:8pt}
+ .wg-report th,.wg-report td{min-width:0!important;padding:3pt!important;overflow-wrap:anywhere}
+ .wg-report tr,.comparison-result article{break-inside:avoid}
+ .wg-report h2,.wg-report h3,.wg-report h4{break-after:avoid}
+ .wg-report details>summary{display:block}.wg-report details{display:block}
+}
