@@ -9,3 +9,7 @@ Werkelijk vrijgegeven marktdata: 0 configuraties en 0 actuele prijsobservaties. 
 Open: bronrechten en Nederlandse SKU-specifieke documentatie, actuele geautoriseerde TBT-export, productiebeveiligingsreview en aanvullende vierogencontrole. Fysieke mobiele hardware en langdurige maximale belasting blijven afzonderlijke productieacceptatiepunten.
 
 Geen merge, deployment, productiemigratie of start van WG-005.
+
+## Actuele status WG-004.1
+
+G2 blijft OPEN. Zie WG-004.1-G2-CLOSURE.md en WG-004.1-REAL-DATA-COVERAGE.md voor de nieuwe bronwaarnemingen en resterende beslissingen.

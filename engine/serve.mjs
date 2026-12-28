@@ -3,6 +3,9 @@ import {readFile,realpath} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+const run=promisify(execFile);
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const types={'.json':'application/json','.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.woff':'font/woff','.woff2':'font/woff2','.gz':'application/gzip','.wasm':'application/wasm','.svg':'image/svg+xml','.pdf':'application/pdf','.png':'image/png','.jpg':'image/jpeg'};
 createServer(async(req,res)=>{
@@ -13,14 +16,14 @@ createServer(async(req,res)=>{
  try{
   let path=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
   if(path==='/intelligence/catalog/current.json'){
-   const data=await readFile(process.env.WG_INTEL_SNAPSHOT||resolve(root,'intelligence/catalog/synthetic-v1.json'));
+   const data=process.env.WG_INTEL_REVIEW==='1' ? Buffer.from((await run('php',[resolve(root,'intelligence/bin/current-snapshot.php')],{timeout:5000,maxBuffer:8*1024*1024})).stdout) : await readFile(resolve(root,'intelligence/catalog/synthetic-v1.json'));
    res.writeHead(200,{'Content-Type':'application/json','X-Catalog-SHA256':createHash('sha256').update(data).digest('hex')});
    res.end(req.method==='HEAD'?undefined:data);return;
   }
   if(path==='/')path='/engine/';
   if(/^\/prototype\/(?:thuisbatterijen\/(?:merken\/|vergelijken\/|keuzehulp\/|[a-z0-9-]+\/[a-z0-9-]+\/)?|offertecheck\/)$/.test(path))path='/prototype/index.html';
   if(path.endsWith('/'))path+='index.html';
-  if(!/^\/docs\/visual-review\/wg-004\/[a-z0-9-]+\.png$/.test(path)&&!/^\/(engine\/|prototype\/|assets\/fonts\/)/.test(path)&&!/^\/intelligence\/(?:src\/[a-z-]+\.mjs|catalog\/synthetic-v1\.json)$/.test(path))throw Error();
+  if(!/^\/intelligence\/(?:market-review|research-tbt-feed|research-external-prices|market-sources)\.json$/.test(path)&&!/^\/docs\/visual-review\/wg-004(?:\.1)?\/[a-z0-9-]+\.png$/.test(path)&&!/^\/(engine\/|prototype\/|assets\/fonts\/)/.test(path)&&!/^\/intelligence\/(?:src\/[a-z-]+\.mjs|catalog\/synthetic-v1\.json)$/.test(path))throw Error();
   const file=await realpath(resolve(root,'.'+path));
   if(!file.startsWith(root+sep)||!types[extname(file)])throw Error();
   const data=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]});res.end(req.method==='HEAD'?undefined:data);

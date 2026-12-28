@@ -1,8 +1,10 @@
+import {loadMarketReview,marketReview,setMarketQuery,testMarketDocument,marketAction} from '../intelligence/src/market-review.mjs';
 import {loadCatalog} from '../intelligence/src/catalog-loader.mjs';
 import {catalogView,detailView,compareView,brandsView} from '../intelligence/src/catalog-view.mjs';
 const catalogSnapshot=await loadCatalog().catch(()=>({release_id:null,configurations:[]}));
 const catalogItems=catalogSnapshot.configurations;
 let catalogFilters={};
+if(location.hash==='#market-review')await loadMarketReview();
 const PRODUCTS=[
  {id:'hyxi-q9',brand:'HYXI',model:'AURA Q9 demo',capacity:'8,6 kWh',power:'5 kW',backup:'ATS demo',ems:'Onbekend',basis:'Geen prijsbasis',source:'Fictieve fixture'},
  {id:'alpha-demo',brand:'AlphaESS',model:'SMILE demo',capacity:'Onbekend',power:'Onbekend',backup:'Onbekend',ems:'Onbekend',basis:'Geen prijsbasis',source:'Broncontrole nodig'},
@@ -84,7 +86,7 @@ function currentRoute(){
  }
  return 'catalog';
 }
-function render(){const route=currentRoute();let content=route==='home'?home():route==='offer'?offer():route==='catalog'?catalogView(catalogItems,catalogFilters):route==='brands'?brandsView(catalogItems):route==='compare'?compareView(catalogItems,selected):route==='chooser'?chooser():route.startsWith('detail:')?detailView(catalogItems.find(c=>c.identity.id===route.slice(7)),catalogItems):route==='admin'?'<main class="shell route"><h1>Beheerpreview</h1><p>Synthetische werkvoorraad · 128 analyses</p></main>':'<main class="shell route"><h1>Hoe het werkt</h1><p>Voeg toe, controleer en vergelijk.</p></main>';root.innerHTML=nav()+content+'<footer class="footer"><div class="shell">WattGoedkoper · initiatief van NIVO Groep Holland B.V. · lokale demo</div></footer>';if(route==='home')root.querySelector('.upload')?.insertAdjacentHTML('beforeend',filePicker());document.querySelectorAll('[data-do="menu"]').forEach(x=>x.classList.add('menu'))}
+function render(){const referenceTime=new Date().toISOString();const route=currentRoute();let content=route==='market-review'?marketReview():route==='home'?home():route==='offer'?offer():route==='catalog'?catalogView(catalogItems,catalogFilters,referenceTime,catalogSnapshot.data_mode):route==='brands'?brandsView(catalogItems,catalogSnapshot.data_mode):route==='compare'?compareView(catalogItems,selected,referenceTime,catalogSnapshot.data_mode):route==='chooser'?chooser():route.startsWith('detail:')?detailView(catalogItems.find(c=>c.identity.id===route.slice(7)),catalogItems,referenceTime,catalogSnapshot.data_mode):route==='admin'?'<main class="shell route"><h1>Beheerpreview</h1><p>Synthetische werkvoorraad · 128 analyses</p></main>':'<main class="shell route"><h1>Hoe het werkt</h1><p>Voeg toe, controleer en vergelijk.</p></main>';root.innerHTML=nav()+content+'<footer class="footer"><div class="shell">WattGoedkoper · initiatief van NIVO Groep Holland B.V. · lokale demo</div></footer>';if(route==='home')root.querySelector('.upload')?.insertAdjacentHTML('beforeend',filePicker());document.querySelectorAll('[data-do="menu"]').forEach(x=>x.classList.add('menu'))}
 function catalog(){return `<main class="shell route"><h1>Thuisbatterijen</h1><div class="catalog-controls"><input aria-label="Zoeken" data-search value="${esc(query)}"><select aria-label="Merk" id="brand"><option value="">Alle merken</option>${PRODUCTS.map(p=>`<option ${brand===p.id?'selected':''} value="${p.id}">${p.brand}</option>`).join('')}</select>${btn('Vergelijk selectie','compare','ghost')}</div><div class="productgrid">${PRODUCTS.filter(p=>(!brand||p.id===brand)&&(`${p.brand} ${p.model}`).toLowerCase().includes(query.toLowerCase())).map(p=>`<article class="product"><div class="visual">⌁</div><h2>${p.model}</h2><p>${p.capacity}</p>${btn('Details','detail-'+p.id,'ghost')}${btn(selected.includes(p.id)?'Verwijder':'+ Vergelijk','pick-'+p.id,'primary')}</article>`).join('')||'<p>Geen resultaten</p>'}</div></main>`}
 function comparison(){return `<main class="shell route"><h1>Productvergelijking</h1><div class="compare"><table><thead><tr><th>Kenmerk</th>${PRODUCTS.filter(p=>selected.includes(p.id)).map(p=>`<th>${p.model}${btn('Verwijder','pick-'+p.id,'ghost')}</th>`).join('')}</tr></thead><tbody>${['capacity','power','backup','ems','basis','source'].map(k=>`<tr><th>${k}</th>${PRODUCTS.filter(p=>selected.includes(p.id)).map(p=>`<td>${p[k]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${btn('Catalogus','catalog','ghost')}</main>`}
 function detail(id){const p=PRODUCTS.find(x=>x.id===id);return p?`<main class="shell route"><h1>${p.model}</h1><div class="panel">${['capacity','power','backup','ems','basis','source'].map(k=>`<p>${k} · ${p[k]}</p>`).join('')}${btn('Vergelijk','pick-'+id,'primary')}${btn('Vergelijk selectie','compare','ghost')}</div></main>`:catalog()}
@@ -175,3 +177,10 @@ async function ingest(files){
  }}finally{if(current===revision){await cleanup();processing=null;processingStatus=signal.aborted?'Geannuleerd':'Verwerking afgerond';render()}}
 }
 render();
+
+window.addEventListener('hashchange',async()=>{if(currentRoute()==='market-review'){await loadMarketReview();render()}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-market-search]')){setMarketQuery(e.target.value);const pos=e.target.selectionStart;render();const el=document.querySelector('[data-market-search]');el?.focus();el?.setSelectionRange(pos,pos)}});
+
+document.addEventListener('change',async e=>{if(e.target.matches('[data-market-file]')){await testMarketDocument(e.target.files[0]);render()}});
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-market-action]');if(el){e.preventDefault();marketAction(el.dataset.marketAction,el.dataset.id);render();window.scrollTo(0,0)}});

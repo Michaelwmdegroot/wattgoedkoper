@@ -1,0 +1,459 @@
+{
+  "schema": "wi-market-review/1",
+  "status": "review-only",
+  "checked_at": "2026-12-28T10:46:23.240738+00:00",
+  "records": [
+    {
+      "brand": "AlphaESS",
+      "model": "SMILE-G3-BAT-3.8S",
+      "kind": "battery-module",
+      "generation": "SMILE-G3",
+      "region": "NL",
+      "source": "https://docs.alphaess.com/nl/products/residential/smile-g3-t/installation-manual/technical-data.html",
+      "source_version": "webpage-unversioned",
+      "location": "Datasheet van batterij SMILE-G3-BAT-3.8S",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "nominal_kwh": 3.84,
+        "usable_kwh": 3.65,
+        "chemistry": "LiFePO4"
+      },
+      "notes": "Modulegegevens, geen complete installatie."
+    },
+    {
+      "brand": "AlphaESS",
+      "model": "SMILE-G3-BAT-4.5S",
+      "kind": "battery-module",
+      "generation": "SMILE-G3",
+      "region": "NL",
+      "source": "https://docs.alphaess.com/nl/products/residential/smile-g3-t/installation-manual/technical-data.html",
+      "source_version": "webpage-unversioned",
+      "location": "Datasheet van batterij SMILE-G3-BAT-4.5S",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "nominal_kwh": 4.8,
+        "usable_kwh": 4.56,
+        "chemistry": "LiFePO4"
+      },
+      "notes": "Modulegegevens, geen complete installatie."
+    },
+    {
+      "brand": "AlphaESS",
+      "model": "SMILE-G3-BAT-9.3S",
+      "kind": "battery-module",
+      "generation": "SMILE-G3",
+      "region": "NL",
+      "source": "https://docs.alphaess.com/nl/products/residential/smile-g3-t/installation-manual/technical-data.html",
+      "source_version": "webpage-unversioned",
+      "location": "Datasheet van batterij SMILE-G3-BAT-9.3S",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "nominal_kwh": 9.6,
+        "usable_kwh": 9.3,
+        "chemistry": "LiFePO4"
+      },
+      "notes": "Modulegegevens, geen complete installatie."
+    },
+    {
+      "brand": "Sigenergy",
+      "model": "SigenStor BAT 5.0",
+      "kind": "battery-module",
+      "generation": "BAT 5.0/8.0",
+      "region": "EU-document",
+      "source": "https://www.sigenergy.com/uploads/en_download/1746004536456799.pdf",
+      "source_version": "PDF 1746004536456799",
+      "location": "p. 2, Product Specifications",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "nominal_kwh": 5.38,
+        "usable_kwh": 5.2,
+        "charge_kw": 2.5,
+        "chemistry": "LiFePO4"
+      },
+      "notes": "Geen Nederlandse systeemcompatibiliteit of omvormervermogen vastgesteld."
+    },
+    {
+      "brand": "Sigenergy",
+      "model": "SigenStor BAT 8.0",
+      "kind": "battery-module",
+      "generation": "BAT 5.0/8.0",
+      "region": "EU-document",
+      "source": "https://www.sigenergy.com/uploads/en_download/1746004536456799.pdf",
+      "source_version": "PDF 1746004536456799",
+      "location": "p. 2, Product Specifications",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "nominal_kwh": 8.06,
+        "usable_kwh": 7.8,
+        "charge_kw": 4,
+        "chemistry": "LiFePO4"
+      },
+      "notes": "Geen Nederlandse systeemcompatibiliteit of omvormervermogen vastgesteld."
+    },
+    {
+      "brand": "HYXI",
+      "model": "BAT-Q7",
+      "kind": "battery-module",
+      "generation": "AURA",
+      "region": "EU-document",
+      "source": "https://webfile.hyxipower.com/soft/20260916/UM_HYX-H%283-12%29K-HSA2_User-Manual_V1.2-20260904_EN.pdf",
+      "source_version": "V1.2 2026-09-04",
+      "location": "p. 86, 10.2 Battery Technical Parameters",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "nominal_kwh": 7.03,
+        "usable_kwh": 6.7,
+        "chemistry": "LiFePO4"
+      },
+      "notes": "Technische module, geen bewijs van commercieel aanbod. Garantiedekking afzonderlijk controleren."
+    },
+    {
+      "brand": "HYXI",
+      "model": "BAT-Q9",
+      "kind": "battery-module",
+      "generation": "AURA",
+      "region": "EU-document",
+      "source": "https://webfile.hyxipower.com/soft/20260916/UM_HYX-H%283-12%29K-HSA2_User-Manual_V1.2-20260904_EN.pdf",
+      "source_version": "V1.2 2026-09-04",
+      "location": "p. 86, 10.2 Battery Technical Parameters",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "nominal_kwh": 9.04,
+        "usable_kwh": 8.6,
+        "chemistry": "LiFePO4"
+      },
+      "notes": "Technische module, geen bewijs van commercieel aanbod. Garantiedekking afzonderlijk controleren."
+    },
+    {
+      "brand": "Huawei",
+      "model": "LUNA2000-7-S1",
+      "kind": "system",
+      "generation": "S1",
+      "region": "NL",
+      "source": "https://solar.huawei.com/nl/products/LUNA2000-7-14-21-S1/specs/",
+      "source_version": "webpage-unversioned",
+      "location": "Bruikbare energie; productassortiment",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "usable_kwh": 6.9
+      },
+      "notes": "Nominale energie en omvormer niet uit deze tabel afgeleid."
+    },
+    {
+      "brand": "Huawei",
+      "model": "LUNA2000-14-S1",
+      "kind": "system",
+      "generation": "S1",
+      "region": "NL",
+      "source": "https://solar.huawei.com/nl/products/LUNA2000-7-14-21-S1/specs/",
+      "source_version": "webpage-unversioned",
+      "location": "Bruikbare energie; productassortiment",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "usable_kwh": 13.8
+      },
+      "notes": "Nominale energie en omvormer niet uit deze tabel afgeleid."
+    },
+    {
+      "brand": "Huawei",
+      "model": "LUNA2000-21-S1",
+      "kind": "system",
+      "generation": "S1",
+      "region": "NL",
+      "source": "https://solar.huawei.com/nl/products/LUNA2000-7-14-21-S1/specs/",
+      "source_version": "webpage-unversioned",
+      "location": "Bruikbare energie; productassortiment",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "usable_kwh": 20.7
+      },
+      "notes": "Nominale energie en omvormer niet uit deze tabel afgeleid."
+    },
+    {
+      "brand": "Huawei",
+      "model": "LUNA2000-5-S0",
+      "kind": "system",
+      "generation": "S0",
+      "region": "EU-document",
+      "source": "https://solar.huawei.com/download?p=%2F-%2Fmedia%2FSolar%2Fattachment%2Fpdf%2Feu%2Fdatasheet%2FLUNA2000-5_10_15-S0.pdf",
+      "source_version": "PDF S0",
+      "location": "p. 2, model table",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "module_kwh": 5
+      },
+      "notes": "Compatibiliteit per omvormer afzonderlijk beoordelen."
+    },
+    {
+      "brand": "Tesla",
+      "model": "Powerwall 3",
+      "kind": "system",
+      "generation": "3",
+      "region": "NL",
+      "source": "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/Datasheet/nl-nl/Powerwall-3-Datasheet-NL.pdf",
+      "source_version": "NL datasheet",
+      "location": "Specificaties Powerwall 3",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "usable_kwh": 13.5,
+        "phase": 1
+      },
+      "notes": "AC bruikbaar onder datasheetvoorwaarden. Niet gelijkstellen aan 3P."
+    },
+    {
+      "brand": "Enphase",
+      "model": "IQ Battery 5P with FlexPhase",
+      "kind": "system",
+      "generation": "5P FlexPhase",
+      "region": "EMEA",
+      "source": "https://enphase.com/nl-nl/media/22099",
+      "source_version": "EMEA datasheet",
+      "location": "Key specifications",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "usable_kwh": 5,
+        "chemistry": "Li-ion"
+      },
+      "notes": "3.84 kVA is schijnbaar vermogen, geen kW."
+    },
+    {
+      "brand": "Sungrow",
+      "model": "SBR096",
+      "kind": "system",
+      "generation": "SBR",
+      "region": "EU-document",
+      "source": "https://info-support.sungrowpower.com/application/pdf/2024/09/13/DS_20240907_SBR064_096_128_160_192_224_256_Datasheet_V5_EN.pdf",
+      "source_version": "V5 2024-09-07",
+      "location": "System data",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "usable_kwh": 9.6,
+        "module_kwh": 3.2,
+        "modules": 3
+      },
+      "notes": "Geen omvormer of installatie geselecteerd."
+    },
+    {
+      "brand": "Sungrow",
+      "model": "SBR128",
+      "kind": "system",
+      "generation": "SBR",
+      "region": "EU-document",
+      "source": "https://info-support.sungrowpower.com/application/pdf/2024/09/13/DS_20240907_SBR064_096_128_160_192_224_256_Datasheet_V5_EN.pdf",
+      "source_version": "V5 2024-09-07",
+      "location": "System data",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "usable_kwh": 12.8,
+        "module_kwh": 3.2,
+        "modules": 4
+      },
+      "notes": ""
+    },
+    {
+      "brand": "Sessy",
+      "model": "Sessy 5 kWh",
+      "kind": "system",
+      "generation": "versie afhankelijk",
+      "region": "NL",
+      "source": "https://www.sessy.nl/specificaties/",
+      "source_version": "webpage-unversioned",
+      "location": "Batterij / Vermogen",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "usable_kwh": 5,
+        "chemistry": "LFP",
+        "charge_kw": 2.2,
+        "discharge_kw": 1.7
+      },
+      "notes": "Afgeronde websitewaarde. Garantieversie en model controleren."
+    },
+    {
+      "brand": "Sessy",
+      "model": "Sessy 10 kWh",
+      "kind": "system",
+      "generation": "versie afhankelijk",
+      "region": "NL",
+      "source": "https://www.sessy.nl/specificaties/",
+      "source_version": "webpage-unversioned",
+      "location": "Batterij / Vermogen",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {
+        "usable_kwh": 10,
+        "chemistry": "LFP",
+        "charge_kw": 2.2,
+        "discharge_kw": 1.7
+      },
+      "notes": "Afgeronde websitewaarde. Garantieversie en model controleren."
+    },
+    {
+      "brand": "BYD",
+      "model": "Battery-Box Premium HVS 5.1",
+      "kind": "system",
+      "generation": "HVS",
+      "region": "EU-document",
+      "source": "https://site.bydbatterybox.com/uploads/downloads/BCU2.0_250918_BYD_Battery-Box_Premium_HVS%26HVM_Quick_Start_Guide_V1.0_Multi-Language-68cbb4afe5ca5.pdf",
+      "source_version": "V1.0 BCU2.0",
+      "location": "Model overview",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {},
+      "notes": "Modelnaam aangetroffen; capaciteit en compatibiliteit nog te toetsen."
+    },
+    {
+      "brand": "SolarEdge",
+      "model": "Home Battery 48V",
+      "kind": "source-candidate",
+      "generation": "unknown",
+      "region": "unconfirmed",
+      "source": "https://www.solaredge.com/nl/batterijen/thuisbatterij-48v",
+      "source_version": "unversioned",
+      "location": "Productpagina of document",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {},
+      "notes": "Noodstroom vereist geschikte 3-fase Home Hub en Backup Interface."
+    },
+    {
+      "brand": "GoodWe",
+      "model": "Lynx F G2",
+      "kind": "source-candidate",
+      "generation": "unknown",
+      "region": "unconfirmed",
+      "source": "https://en.goodwe.com/lynxf-g2-series",
+      "source_version": "unversioned",
+      "location": "Productpagina of document",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {},
+      "notes": "Seriepagina noemt 6,4–28,8 kWh per toren. Exacte configuratie nog beoordelen."
+    },
+    {
+      "brand": "Fox ESS",
+      "model": "ECS",
+      "kind": "source-candidate",
+      "generation": "unknown",
+      "region": "unconfirmed",
+      "source": "https://en.fox-ess.com/ecs-batteries/",
+      "source_version": "unversioned",
+      "location": "Productpagina of document",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {},
+      "notes": "Meerdere ECS-modellen; regio en combinatie nog toetsen."
+    },
+    {
+      "brand": "Growatt",
+      "model": "ARK 5.1H-A1",
+      "kind": "source-candidate",
+      "generation": "unknown",
+      "region": "unconfirmed",
+      "source": "https://de.growatt.com/upload/file/ARK_HV_Batteriesystem_Benutzerhandbuch_DE_202304.pdf",
+      "source_version": "unversioned",
+      "location": "Productpagina of document",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {},
+      "notes": "Duitse handleiding noemt 5,12/4,6 kWh; NL toepasbaarheid open."
+    },
+    {
+      "brand": "Deye",
+      "model": "SE-G5.1 Pro-B",
+      "kind": "source-candidate",
+      "generation": "unknown",
+      "region": "unconfirmed",
+      "source": "https://www.deyeinverter.com/deyeinverter/2024/07/01/certificate_ul1973.pdf",
+      "source_version": "unversioned",
+      "location": "Productpagina of document",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {},
+      "notes": "Certificaat identificeert model; NL markt niet vastgesteld."
+    },
+    {
+      "brand": "Solis",
+      "model": "S6-EH3P5K-H-EU",
+      "kind": "source-candidate",
+      "generation": "unknown",
+      "region": "unconfirmed",
+      "source": "https://cmsdata.solisinverters.com/uploads/file/Solis_Manual_S6-EH3P%285-12%29K-H-EU%2821A%29_EUR_V1%2C1%2820260820%29.pdf",
+      "source_version": "unversioned",
+      "location": "Productpagina of document",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {},
+      "notes": "Omvormer, geen batterij; compatibiliteit afzonderlijk vereist."
+    },
+    {
+      "brand": "SolaX",
+      "model": "T-BAT H 5.8 V3",
+      "kind": "source-candidate",
+      "generation": "unknown",
+      "region": "unconfirmed",
+      "source": "https://uk.solaxpower.com/products/t-bat-sys-hv-5-8.html",
+      "source_version": "unversioned",
+      "location": "Productpagina of document",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {},
+      "notes": "UK-productpagina; Nederlandse uitvoering nog toetsen."
+    },
+    {
+      "brand": "EcoFlow",
+      "model": "PowerOcean",
+      "kind": "source-candidate",
+      "generation": "unknown",
+      "region": "unconfirmed",
+      "source": "https://energy.ecoflow.com/eu/products/powerocean",
+      "source_version": "unversioned",
+      "location": "Productpagina of document",
+      "checked_at": "2026-12-28T10:46:23.240738+00:00",
+      "rights": "unconfirmed",
+      "review": "technical-source-observation",
+      "values": {},
+      "notes": "EU-seriepagina; exacte module en configuratie nog toetsen."
+    }
+  ]
+}

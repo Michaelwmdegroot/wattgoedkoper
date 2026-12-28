@@ -34,35 +34,41 @@ try {
  $db->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
  $platform=new WattGoedkoper\Intelligence\Platform($db);
  if ($_SERVER['REQUEST_METHOD']==='GET') {
-  $tables=['families'=>'wi_family','categories'=>'wi_category','listings'=>'wi_listing','scopes'=>'wi_scope','compatibility'=>'wi_compatibility','warranties'=>'wi_warranty','brand'=>'wi_brand','models'=>'wi_model','configurations'=>'wi_configuration','components'=>'wi_component','aliases'=>'wi_alias','prices'=>'wi_price','providers'=>'wi_provider','sources'=>'wi_source','imports'=>'wi_import','reviews'=>'wi_review','facts'=>'wi_fact','releases'=>'wi_release','active'=>'wi_active','audit'=>'wi_audit'];
+  $tables=['observations'=>'wi_observation','families'=>'wi_family','categories'=>'wi_category','listings'=>'wi_listing','scopes'=>'wi_scope','compatibility'=>'wi_compatibility','warranties'=>'wi_warranty','brand'=>'wi_brand','models'=>'wi_model','configurations'=>'wi_configuration','components'=>'wi_component','aliases'=>'wi_alias','prices'=>'wi_price','providers'=>'wi_provider','sources'=>'wi_source','imports'=>'wi_import','reviews'=>'wi_review','facts'=>'wi_fact','releases'=>'wi_release','active'=>'wi_active','audit'=>'wi_audit'];
   $data=[];foreach($tables as $key=>$table)$data[$key]=$db->query("SELECT * FROM $table")->fetchAll(PDO::FETCH_ASSOC);
+  $data['default_manifest']=json_decode(file_get_contents(wg_private_dir().'/manifest.json'),true,512,JSON_THROW_ON_ERROR);
+  if(isset($_GET['manifest']))wg_json(['ok'=>true,'data'=>['default_manifest'=>$data['default_manifest']]]);
   wg_json(['ok'=>true,'data'=>$data]);
  }
  $input=wg_input($config);$action=$input['action']??'';
- if(!is_string($action)||!WattGoedkoper\Intelligence\Access::allows($role,$action))wg_fail(403,'ROLE_DENIED','Geen toegang tot deze actie.');$at=gmdate('Y-m-d\TH:i:s\Z');
- if ($action==='draft') {
+ if(!is_string($action)||!WattGoedkoper\Intelligence\Access::allows($role,$action))wg_fail(403,'ROLE_DENIED','Geen toegang tot deze actie.');$at=(new DateTimeImmutable('now',new DateTimeZone('UTC')))->format('Y-m-d\TH:i:s.u\Z');
+ if ($action==='import') {
+  if(!is_array($input['bundle']??null))throw new RuntimeException('Ongeldige import');
+  $platform->importBundle($input['bundle'],$config['admin_username'],$at);
+ } elseif ($action==='draft') {
   if(!is_array($input['record']??null))throw new RuntimeException('Ongeldig concept');
-  $platform->draft((string)($input['type']??''),$input['record'],$config['admin_username'],$at);
+  if(($input['type']??'')==='configuration_component')$platform->attachComponent($input['record'],$config['admin_username'],$at);
+  else $platform->draft((string)($input['type']??''),$input['record'],$config['admin_username'],$at);
  } elseif ($action==='review') {
   $type=$input['type']??'';$id=$input['id']??'';$decision=$input['decision']??'';$reason=trim((string)($input['reason']??''));
-  $tables=['fact'=>'wi_fact','price'=>'wi_price','alias'=>'wi_alias','brand'=>'wi_brand','family'=>'wi_family','model'=>'wi_model','configuration'=>'wi_configuration','component'=>'wi_component','source'=>'wi_source','provider'=>'wi_provider','listing'=>'wi_listing','compatibility'=>'wi_compatibility','warranty'=>'wi_warranty','scope'=>'wi_scope'];
+  $tables=['technical'=>'wi_listing','commercial'=>'wi_listing','observation'=>'wi_observation','fact'=>'wi_fact','price'=>'wi_price','alias'=>'wi_alias','brand'=>'wi_brand','family'=>'wi_family','model'=>'wi_model','configuration'=>'wi_configuration','component'=>'wi_component','source'=>'wi_source','provider'=>'wi_provider','listing'=>'wi_listing','compatibility'=>'wi_compatibility','warranty'=>'wi_warranty','scope'=>'wi_scope'];
   if (!isset($tables[$type])||!is_string($id)||strlen($id)>96||$reason===''||strlen($reason)>300) throw new RuntimeException('Ongeldig besluit');
   $q=$db->prepare('SELECT id FROM '.$tables[$type].' WHERE id=?');$q->execute([$id]);if (!$q->fetchColumn())throw new RuntimeException('Onbekend record');
   $platform->review(bin2hex(random_bytes(16)),$type,$id,$decision,$config['admin_username'].' · '.$reason,$at);
  } elseif ($action==='release') {
   $id='local-'.bin2hex(random_bytes(8));$review='review-'.bin2hex(random_bytes(8));
   $platform->review($review,'release',$id,'approved',$config['admin_username'],$at);
-  $manifest=json_decode(file_get_contents(wg_private_dir().'/manifest.json'),true,512,JSON_THROW_ON_ERROR);
-  $platform->release($id,$manifest,$review,$at);
+  $manifest=$input['manifest']??null;$mode=$input['mode']??'synthetic';
+  if(!is_array($manifest)||!array_is_list($manifest)||count($manifest)>500)throw new RuntimeException('Ongeldig manifest');
+  $platform->release($id,$manifest,$review,$at,$mode);
   $db->prepare("UPDATE wi_active SET release_id=? WHERE id='catalog'")->execute([$id]);
  } elseif ($action==='rollback') {
-  $id=$input['id']??'';$platform->export($id);
+  $id=$input['id']??'';$platform->currentExport($id,$at);
   $db->prepare("UPDATE wi_active SET release_id=? WHERE id='catalog'")->execute([$id]);
   $platform->review(bin2hex(random_bytes(16)),'release',$id,'approved',$config['admin_username'].' rollback',$at);
  } else throw new RuntimeException('Onbekende actie');
  $snapshot=$platform->export($db->query("SELECT release_id FROM wi_active WHERE id='catalog'")->fetchColumn());
- $tmp=wg_private_dir().'/snapshot.tmp';
- if(file_put_contents($tmp,$snapshot)===false||!rename($tmp,wg_private_dir().'/snapshot.json'))throw new RuntimeException('Snapshot niet beschikbaar');
+ // The consumer endpoint projects the active immutable release against current decisions on every read.
  wg_json(['ok'=>true]);
 } catch (WgHttpError $e) {wg_json(['ok'=>false,'error'=>['message'=>$e->getMessage()]],$e->status);}
 catch (Throwable $e) {wg_json(['ok'=>false,'error'=>['message'=>'Actie geweigerd. Controleer het besluit en de referenties.']],422);}

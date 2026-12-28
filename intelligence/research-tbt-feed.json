@@ -1,0 +1,1008 @@
+{
+  "schema": "wi-public-feed-observation/1",
+  "source": "https://www.thuisbatterijteam.nl/openai-product-feed.csv",
+  "observed_at": "2026-12-28T10:44:23.259780+00:00",
+  "status": "review-only-no-sku-tax-scope-release-evidence",
+  "rows": [
+    {
+      "item_id": "tbt-wc-15",
+      "title": "AlphaESS 3.8 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "4107.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-16",
+      "title": "AlphaESS 7.7 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "5983.45 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-17",
+      "title": "AlphaESS 7.7 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "5317.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-18",
+      "title": "AlphaESS 10.1 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "6648.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-19",
+      "title": "AlphaESS 11.55 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "6769.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-20",
+      "title": "AlphaESS 11.55 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "7132.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-21",
+      "title": "AlphaESS 15.4 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "8342.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-22",
+      "title": "AlphaESS 15.4 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "7979.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-23",
+      "title": "AlphaESS 19.25 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "9552.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-24",
+      "title": "AlphaESS 20.2 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "10157.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-25",
+      "title": "AlphaESS 23.1 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "10883.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-26",
+      "title": "AlphaESS 30.8 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "13182.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-27",
+      "title": "AlphaESS 38.5 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "15602.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-28",
+      "title": "AlphaESS 46.2 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "18022.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-29",
+      "title": "Sigenergy 6 kWh Thuisbatterij met 4 kW Omvormer (1-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "5936.26 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-30",
+      "title": "Sigenergy 6 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "5997.97 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-31",
+      "title": "Sigenergy 9 kWh Thuisbatterij met 8 kW Omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "8128.78 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-32",
+      "title": "Sigenergy 12 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "8421.60 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-33",
+      "title": "Sigenergy 18 kWh Thuisbatterij met 8 kW Omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "12093.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-34",
+      "title": "Sigenergy 18 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "12168.97 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-35",
+      "title": "Sigenergy 18 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "12538.02 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-36",
+      "title": "Sigenergy 27 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "15657.40 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-37",
+      "title": "Sigenergy 27 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "16026.45 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-38",
+      "title": "Sigenergy 36 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "20440.53 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-39",
+      "title": "Sigenergy 45 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "24371.82 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-40",
+      "title": "Sigenergy 54 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "27212.90 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-88",
+      "title": "AlphaESS 9.3 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "5269.55 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-89",
+      "title": "AlphaESS 27.9 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "9625.55 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-90",
+      "title": "AlphaESS 18.6 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "7387.05 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-91",
+      "title": "AlphaESS 37.2 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "11858.00 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-92",
+      "title": "AlphaESS 9.3 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "5935.05 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-93",
+      "title": "AlphaESS 18.6 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "8052.55 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-94",
+      "title": "AlphaESS 27.9 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "10170.05 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-95",
+      "title": "AlphaESS 37.2 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "12402.50 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-96",
+      "title": "AlphaESS 46.5 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "14883.00 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-97",
+      "title": "AlphaESS 55.8 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "17484.50 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3186",
+      "title": "AlphaESS 18.6 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "9262.55 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3188",
+      "title": "AlphaESS 27.9 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "11367.95 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3189",
+      "title": "AlphaESS 37.2 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "13600.40 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3190",
+      "title": "AlphaESS 37.2 kWh Thuisbatterij met 20 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "14205.40 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3191",
+      "title": "AlphaESS 46.5 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "16080.90 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3192",
+      "title": "AlphaESS 46.5 kWh Thuisbatterij met 20 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "16685.90 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3194",
+      "title": "AlphaESS 55.8 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "18682.40 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3195",
+      "title": "AlphaESS 55.8 kWh Thuisbatterij met 20 kW Omvormer (3-fase)",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "19287.40 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3252",
+      "title": "AlphaESS SMILE-G3-EVCT11 laadpaal 11 kW",
+      "brand": "AlphaESS",
+      "availability": "in_stock",
+      "price": "1778.70 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3314",
+      "title": "Sigenergy SigenStor NEO 6.0 – 6 kWh – 4,6 kW omvormer (1-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "6157.69 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3315",
+      "title": "Sigenergy SigenStor NEO 8.0 – 8 kWh – 6 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "7137.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3316",
+      "title": "Sigenergy SigenStor NEO 6.0 – 12 kWh – 6 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "8710.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3317",
+      "title": "Sigenergy SigenStor NEO 6.0 – 12 kWh – 8 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "8952.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3318",
+      "title": "Sigenergy SigenStor NEO 8.0 – 16 kWh – 10 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "9557.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3319",
+      "title": "Sigenergy SigenStor NEO 8.0 – 16 kWh – 12 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "9678.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3320",
+      "title": "Sigenergy SigenStor NEO 8.0 – 16 kWh – 8 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "9436.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3321",
+      "title": "Sigenergy SigenStor NEO 6.0 – 18 kWh – 10 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "11009.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3322",
+      "title": "Sigenergy SigenStor NEO 6.0 – 18 kWh – 12 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "11251.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3323",
+      "title": "Sigenergy SigenStor NEO 6.0 – 18 kWh – 8 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "10888.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3324",
+      "title": "Sigenergy SigenStor NEO 8.0 – 24 kWh – 10 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "12945.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3325",
+      "title": "Sigenergy SigenStor NEO 8.0 – 24 kWh – 12 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "13066.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3326",
+      "title": "Sigenergy SigenStor NEO 8.0 – 24 kWh – 8 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "12824.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3327",
+      "title": "Sigenergy SigenStor NEO 6.0 – 24 kWh – 10 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "12945.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3328",
+      "title": "Sigenergy SigenStor NEO 6.0 – 24 kWh – 12 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "13066.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3329",
+      "title": "Sigenergy SigenStor NEO 6.0 – 30 kWh – 10 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "14760.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3330",
+      "title": "Sigenergy SigenStor NEO 6.0 – 30 kWh – 12 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "15002.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3331",
+      "title": "Sigenergy SigenStor NEO 8.0 – 32 kWh – 10 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "13792.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3332",
+      "title": "Sigenergy SigenStor NEO 8.0 – 32 kWh – 12 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "14034.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3333",
+      "title": "Sigenergy SigenStor NEO 6.0 – 36 kWh – 10 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "16817.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3334",
+      "title": "Sigenergy SigenStor NEO 6.0 – 36 kWh – 12 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "16938.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3335",
+      "title": "Sigenergy SigenStor NEO 8.0 – 40 kWh – 10 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "15970.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3336",
+      "title": "Sigenergy SigenStor NEO 8.0 – 40 kWh – 12 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "16212.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3337",
+      "title": "Sigenergy SigenStor NEO 8.0 – 48 kWh – 10 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "18148.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3338",
+      "title": "Sigenergy SigenStor NEO 8.0 – 48 kWh – 12 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "18269.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3339",
+      "title": "Sigenergy SigenStor NEO 6.0 – 6 kWh – 6 kW omvormer (3-fase)",
+      "brand": "Sigenergy",
+      "availability": "in_stock",
+      "price": "6812.30 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3260",
+      "title": "HYXI AURA 9 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "7824.21 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3261",
+      "title": "HYXI AURA 18 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "9725.73 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3262",
+      "title": "HYXI AURA 27 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "11962.81 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3263",
+      "title": "HYXI AURA 36 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "14535.46 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3264",
+      "title": "HYXI AURA 45 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "17108.11 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3265",
+      "title": "HYXI AURA 54 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "19680.76 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3272",
+      "title": "HYXI AURA 9 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "8047.92 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3287",
+      "title": "HYXI AURA 18 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "9949.44 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3288",
+      "title": "HYXI AURA 27 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "12298.38 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3289",
+      "title": "HYXI AURA 36 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "14759.17 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3290",
+      "title": "HYXI AURA 45 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "17331.82 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3291",
+      "title": "HYXI AURA 54 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "19904.46 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3292",
+      "title": "HYXI AURA 9 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "8271.62 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3273",
+      "title": "HYXI AURA 18 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "10173.15 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3293",
+      "title": "HYXI AURA 27 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "12522.08 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3294",
+      "title": "HYXI AURA 36 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "14982.87 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3295",
+      "title": "HYXI AURA 45 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "17555.53 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3296",
+      "title": "HYXI AURA 54 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "20128.18 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3266",
+      "title": "HYXI AURA 9 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "8383.47 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3267",
+      "title": "HYXI AURA 18 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "10285.00 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3268",
+      "title": "HYXI AURA 27 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "12745.79 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3269",
+      "title": "HYXI AURA 36 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "15318.44 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3270",
+      "title": "HYXI AURA 45 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "17891.10 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3271",
+      "title": "HYXI AURA 54 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "20351.89 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3297",
+      "title": "HYXI AURA 9 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "8719.04 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3298",
+      "title": "HYXI AURA 18 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "10620.56 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3274",
+      "title": "HYXI AURA 27 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "12969.51 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3275",
+      "title": "HYXI AURA 36 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "15542.15 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3299",
+      "title": "HYXI AURA 45 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "18114.80 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3300",
+      "title": "HYXI AURA 54 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "20687.44 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3276",
+      "title": "HYXI AURA 36 kWh Thuisbatterij met 15 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "15989.57 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3277",
+      "title": "HYXI AURA 45 kWh Thuisbatterij met 15 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "18450.36 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3278",
+      "title": "HYXI AURA 45 kWh Thuisbatterij met 20 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "18785.93 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3279",
+      "title": "HYXI AURA 54 kWh Thuisbatterij met 20 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "21246.72 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3309",
+      "title": "HYXI AURA 9 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "10061.30 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3310",
+      "title": "HYXI AURA 18 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "11962.81 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3311",
+      "title": "HYXI AURA 27 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "14423.61 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3312",
+      "title": "HYXI AURA 36 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "16996.25 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3313",
+      "title": "HYXI AURA 45 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "19568.91 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    },
+    {
+      "item_id": "tbt-wc-3280",
+      "title": "HYXI AURA 54 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+      "brand": "HYXI",
+      "availability": "unknown",
+      "price": "22141.55 EUR",
+      "sale_price": "",
+      "is_ads_eligible": "true"
+    }
+  ],
+  "checksum": "27d289ffa58fc65e73aefd376e52a31193961f436114de6daa29d21e9e3b75d1"
+}

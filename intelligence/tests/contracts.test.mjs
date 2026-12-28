@@ -27,7 +27,7 @@ test('aliases and OCR remain candidates and preserve ambiguity',()=>{
 import {priceState,grossMinor,comparable} from '../src/price-policy.mjs';
 import {filterCatalog} from '../src/catalog.mjs';
 test('price basis, validity and freshness are explicit',()=>{
- const p={amount_minor:800000,currency:'EUR',tax_basis:'incl',review:'approved',release:'released',source_rights:'approved',category:'tbt',checked_at:'2026-12-20',observed_at:'2026-12-19',scope:'standard',region:'NL'};
+ const p={amount_minor:800000,currency:'EUR',tax_basis:'incl',review:'approved',release:'released',source_rights:'approved',category:'tbt',availability:'available',checked_at:'2026-12-20',observed_at:'2026-12-19',scope:'standard',region:'NL'};
  assert.equal(priceState(p,'2026-12-28'),'stale');
  assert.equal(priceState({...p,checked_at:'2026-12-25'},'2026-12-28'),'current');
  assert.equal(priceState({...p,tax_basis:'unknown'},'2026-12-28'),'unconfirmed');
@@ -72,4 +72,41 @@ test('TBT feed needs exact independent release mapping and preserves gross cents
  assert.equal(r.feed.rows[0].price_minor,649500);
  assert.equal(planImport(r.feed).accepted[0].tax_basis,'incl');
  assert.equal(adaptPublicFeed([row],[{...mapping,release:'hold'}],'v1').blocked.length,1);
+});
+test('reference time is shared by filtering and price presentation',()=>{
+ const p={amount_minor:799900,currency:'EUR',tax_basis:'incl',scope:'material',region:'NL',review:'approved',release:'released',source_rights:'approved',category:'tbt',availability:'available',checked_at:'2026-12-27',observed_at:'2026-12-27'};
+ const c={identity:{id:'c',brand:'Fixture',model_number:'Q'},facts:{},prices:[p]};
+ const f={maxPrice:9000,scope:'material',tax:'incl'};
+ assert.equal(filterCatalog([c],f,'2026-12-28T00:00:00Z').length,1);
+ assert.equal(filterCatalog([c],f,'2027-01-10T00:00:00Z').length,0);
+ assert.equal(priceState(p,'2027-01-10T00:00:00Z'),'stale');
+ assert.equal(priceState({...p,availability:'out_of_stock'},'2026-12-28'),'withdrawn');
+ assert.equal(priceState({...p,availability:'unknown'},'2026-12-28'),'unconfirmed');
+ assert.equal(priceState({...p,withdrawn:true},'2026-12-28'),'withdrawn');
+});
+test('all approved configuration SKUs work without a price',()=>{
+ const c={identity:{id:'config',brand:'Fixture',model_number:'Q9'},skus:['SKU-ONE','SKU-TWO'],aliases:['Q nine'],prices:[]};
+ assert.equal(identifyPages([{text:'Brand: Fixture\nSKU: SKU-TWO'}],[c])[0].id,'config');
+ const conflict=identifyPages([{text:'Brand: Other\nSKU: SKU-TWO'}],[c]);
+ assert.equal(conflict[0].match,'brand-conflict');
+});
+test('out-of-stock and held source rows are never current',()=>{
+ const mapping={item_id:'tbt-wc-123',review:'approved',sku:'DEMO-Q9-1',configuration_id:'demo-q9-one',publication:'published',technical_review:'approved',commercial_review:'approved',release:'released',tax_basis:'incl',scope:'material',checked_at:'2026-12-28'};
+ const r=adaptPublicFeed([{item_id:mapping.item_id,price:'100.00 EUR',availability:'out_of_stock'}],[mapping],'v1');
+ assert.equal(r.feed.rows[0].availability,'unavailable');
+ assert.equal(planImport(r.feed).accepted[0].availability,'unavailable');
+ assert.equal(adaptPublicFeed([{item_id:mapping.item_id,price:'100.00 EUR'}],[{...mapping,release:'hold'}],'v1').blocked.length,1);
+});
+import {tbtDraftBundle} from '../src/tbt-bundle.mjs';
+test('TBT drafts require exact mapping and only complete imports signal missing offers',()=>{
+ const f=structuredClone(feed),r=f.rows[0];r.availability='available';f.rows=[r];
+ const map={external_id:r.external_id,sku:r.sku,configuration_id:r.configuration_id,listing_id:'listing',provider_id:'provider',scope_id:'scope',price_id:'price',evidence_id:'evidence'};
+ const opts={sourceUrl:'https://example.org/feed',checkedAt:'2026-12-28',previous:[{...r,external_id:'999'}]};
+ assert.equal(tbtDraftBundle(f,[map],opts).withdrawalCandidates.length,0);
+ const result=tbtDraftBundle(f,[map],{...opts,complete:true});
+ assert.deepEqual(result.withdrawalCandidates,['999']);
+ const broken=structuredClone(f);broken.rows.push({external_id:'broken'});
+ assert.deepEqual(tbtDraftBundle(broken,[map],{...opts,complete:true}).withdrawalCandidates,[]);
+ assert.ok(result.bundle.records.some(x=>x.type==='price'));
+ assert.equal(tbtDraftBundle(f,[],opts).bundle.records.some(x=>x.type==='price'),false);
 });

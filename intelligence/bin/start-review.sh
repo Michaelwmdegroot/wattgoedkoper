@@ -12,6 +12,7 @@ file_put_contents($d."/login.txt",$password);
 '
 php intelligence/bin/demo.php "$private_dir/intelligence.sqlite" "$private_dir/manifest.json" > "$private_dir/snapshot.json"
 export WG_INTEL_SNAPSHOT="$private_dir/snapshot.json"
+php intelligence/bin/stage-market.php
 node engine/serve.mjs &
 node_pid=$!
 cleanup() {

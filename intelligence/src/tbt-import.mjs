@@ -15,7 +15,7 @@ export function planImport(feed,previous=[]){
   }
   seenIds.add(row.external_id);seenSku.add(row.sku);
   if(row.publication!=='published'||row.technical_review!=='approved'||row.commercial_review!=='approved'||row.release!=='released'){reject('HOLD of ontbrekende vrijgave');continue}
-  if(!Number.isSafeInteger(row.price_minor)||row.price_minor<=0||row.currency!=='EUR'||!['incl','excl'].includes(row.tax_basis)||!['material','standard-installation','custom'].includes(row.scope)||!['available','backorder','unknown'].includes(row.availability)||!date(row.checked_at)||typeof row.source_version!=='string'||!/^[-a-zA-Z0-9._]{1,80}$/.test(row.source_version)){reject('Prijsbasis onvolledig');continue}
+  if(!Number.isSafeInteger(row.price_minor)||row.price_minor<=0||row.currency!=='EUR'||!['incl','excl'].includes(row.tax_basis)||!['material','standard-installation','custom'].includes(row.scope)||!['available','backorder','unknown','unavailable','withdrawn','hold'].includes(row.availability)||!date(row.checked_at)||typeof row.source_version!=='string'||!/^[-a-zA-Z0-9._]{1,80}$/.test(row.source_version)){reject('Prijsbasis onvolledig');continue}
   const old=previous.find(p=>p.external_id===row.external_id);
   if(old&&(old.sku!==row.sku||old.configuration_id!==row.configuration_id)){conflicts.push({external_id:row.external_id,reason:'Mapping gewijzigd'});continue}
   accepted.push({...row,change:!old?'new':old.price_minor!==row.price_minor||old.tax_basis!==row.tax_basis||old.scope!==row.scope?'price-changed':'unchanged'});
@@ -38,7 +38,7 @@ export function adaptPublicFeed(rows,mappings,version){
   if(!price||m.publication!=='published'||m.technical_review!=='approved'||m.commercial_review!=='approved'||m.release!=='released'){
    blocked.push({reason:'Prijs of vrijgave ontbreekt'});continue;
   }
-  mapped.push({external_id:id[1],sku:m.sku,configuration_id:m.configuration_id,price_minor:Number(BigInt(price[1])*100n+BigInt(price[2])),currency:'EUR',tax_basis:m.tax_basis,scope:m.scope,availability:({in_stock:'available',backorder:'backorder'})[row.availability]||'unknown',publication:m.publication,technical_review:m.technical_review,commercial_review:m.commercial_review,release:m.release,source_version:version,checked_at:m.checked_at});
+  mapped.push({external_id:id[1],sku:m.sku,configuration_id:m.configuration_id,price_minor:Number(BigInt(price[1])*100n+BigInt(price[2])),currency:'EUR',tax_basis:m.tax_basis,scope:m.scope,availability:({in_stock:'available',backorder:'backorder',out_of_stock:'unavailable'})[row.availability]||'unknown',publication:m.publication,technical_review:m.technical_review,commercial_review:m.commercial_review,release:m.release,source_version:version,checked_at:m.checked_at});
  }
  return {feed:{schema:'wi-tbt-public/1',version,rows:mapped},blocked};
 }

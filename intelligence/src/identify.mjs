@@ -5,15 +5,15 @@ export function identify(query,entries){
  const q=fold(query);if(q.length<3||q.length>96)return [];
  const results=[];
  for(const entry of entries){
-  if(!entry||!['approved'].includes(entry.review)||!entry.id)continue;
-  const terms=[entry.model_number,entry.sku,...(entry.aliases||[])].filter(x=>typeof x==='string');
-  if(terms.some(t=>fold(t)===q))results.push({id:entry.id,match:'exact',requires_confirmation:true});
+  if(!entry||!['approved','candidate'].includes(entry.review)||!entry.id)continue;
+  const terms=[entry.model_number,entry.sku,...(entry.skus||[]),...(entry.aliases||[])].filter(x=>typeof x==='string');
+  if(terms.some(t=>fold(t)===q))results.push({id:entry.id,match:entry.review==='candidate'?'source-candidate':'exact',requires_confirmation:true});
   else if(q.length>=5&&terms.some(t=>ocrFold(t)===ocrFold(query)))results.push({id:entry.id,match:'ocr-candidate',requires_confirmation:true});
  }
  return results;
 }
-export function identifyPages(pages,items){
- const entries=items.map(c=>({id:c.identity.id,brand:c.identity.brand,model_number:c.identity.model_number,sku:c.prices?.[0]?.sku,aliases:c.aliases,review:'approved'}));
+export function identifyPages(pages,items,{candidateOnly=false}={}){
+ const entries=items.map(c=>({id:c.identity.id,brand:c.identity.brand,model_number:c.identity.model_number,skus:[...new Set([...(c.skus||[]),...(c.listings||[]).map(l=>l.sku),...(c.prices||[]).map(p=>p.sku)].filter(Boolean))],aliases:c.aliases,review:candidateOnly?'candidate':'approved'}));
  const found=new Map(),brands=[];
  const lines=pages.flatMap(p=>p.text.split(/\n/));
  for(const line of lines){

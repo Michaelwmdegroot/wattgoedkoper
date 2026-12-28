@@ -104,6 +104,6 @@ async function processDocument(file,onStatus,signal,maxPages,catalog){
   check();onStatus('Gegevens herkennen');
   const offer=extract(pages);if(!validateOffer(offer))throw Error('Ongeldig resultaat');
   onStatus(partial?'Gedeeltelijk verwerkt':'Analyse beschikbaar');
-  return {offer,partial,catalogRelease:catalog?.release_id??null,identification:catalog?identifyPages(pages,catalog.configurations):[],metrics:{pages:pages.length,ms:Math.round(performance.now()-start),ocrInitializationMs:pages.some(p=>p.method==='ocr')?initializationMs:0,ocrPageMs:pageTimes,methods:pages.map(p=>p.method)}};
+  return {offer,partial,catalogRelease:catalog?.release_id??null,identification:catalog?identifyPages(pages,catalog.configurations,{candidateOnly:catalog.review_only===true}):[],metrics:{pages:pages.length,ms:Math.round(performance.now()-start),ocrInitializationMs:pages.some(p=>p.method==='ocr')?initializationMs:0,ocrPageMs:pageTimes,methods:pages.map(p=>p.method)}};
  }finally{signal?.removeEventListener('abort',cancelPDF);if(task)await task.destroy().catch(()=>{});if(bytes.byteLength)bytes.fill(0)}
 }

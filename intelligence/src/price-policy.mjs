@@ -3,7 +3,8 @@ const day=86400000;
 export function priceState(p,now,policy=POLICY){
  if(!p||!Number.isSafeInteger(p.amount_minor)||p.amount_minor<=0||p.currency!=='EUR'||!['incl','excl'].includes(p.tax_basis))return 'unconfirmed';
  if(p.review!=='approved'||p.release!=='released'||p.source_rights!=='approved')return 'unconfirmed';
- if(p.withdrawn||p.availability==='unavailable')return 'withdrawn';
+ if(p.withdrawn||['unavailable','out_of_stock','withdrawn','hold'].includes(p.availability))return 'withdrawn';
+ if(p.availability!=='available')return 'unconfirmed';
  const time=Date.parse(now),checked=Date.parse(p.checked_at),observed=Date.parse(p.observed_at);
  if(![time,checked,observed].every(Number.isFinite)||checked>time||observed>checked)return 'unconfirmed';
  const expires=p.valid_until?Date.parse(p.valid_until):Infinity;

@@ -1,5 +1,5 @@
 import {priceState} from './price-policy.mjs';
-export function filterCatalog(items,filters={},now='2026-12-28T00:00:00Z'){
+export function filterCatalog(items,filters={},now=new Date().toISOString()){
  const q=(filters.query||'').trim().toLowerCase();
  return items.filter(c=>{
   const id=c.identity||{},f=c.facts||{};

@@ -9,3 +9,7 @@ node intelligence/bin/import.mjs --dry-run intelligence/fixtures/tbt-public.json
 CSV gebruikt dezelfde kolommen als het versieerbare wi-tbt-public/1 contract, met prijs in gehele centen. --stage werkt uitsluitend in de tijdelijke lokale reviewcontext. Een stage schrijft een idempotent reviewrecord en wijzigt geen actieve release. Ontbrekende, dubbele en gewijzigde records worden gemeld. Historische importbesluiten blijven bewaard.
 
 OPEN: geautoriseerde actuele gesanitiseerde export en per-SKU mapping met bewijs ontbreken. Er zijn geen TBT-, WooCommerce-, Odoo- of productiegegevens gewijzigd.
+
+## WG-004.1
+
+De gedocumenteerde publieke CSV was op 28 december 2026 bereikbaar. De gesanitiseerde momentopname bevat 111 relevante rijen. Exacte SKU, btw-basis, installatiescope en afzonderlijke vrijgave ontbreken. De gegevens zijn uitsluitend conceptwaarnemingen. Zie WG-004.1-IMPORT-ACCEPTANCE.md voor de vereiste geautoriseerde export en het mappingcontract. Geen bronwrites.
