@@ -18,3 +18,9 @@ test('prototype enforces synthetic-only five-file boundary and no production tra
 test('prototype contains opt-in, visible opt-out, reset and print paths', () => {
   for (const token of ['data-field="consent"', 'data-action="optout"', "a==='reset'", "a==='print'"]) assert.match(source, new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
+
+test('prototype validates demo file types and distinguishes partial/unreadable fixtures', () => {
+  assert.match(source, /pdf.*jpg.*jpeg.*png/);
+  assert.match(source, /onleesbaar/);
+  assert.match(source, /gedeeltelijk/);
+});
