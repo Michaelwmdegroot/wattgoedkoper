@@ -53,12 +53,13 @@ function details(r,expanded=false){
 }
 try{
  const res=await fetch('/intelligence/private-tbt-review.json',{cache:'no-store'});if(!res.ok)throw Error();
- const data=await res.json();$('status').textContent='Gecontroleerd '+data.checked_at+' · '+data.rows.length+' bronwaarnemingen · 0 vrijgegeven';
+ const data=await res.json();let statusText='Gecontroleerd '+data.checked_at+' · '+data.rows.length+' bronwaarnemingen · 0 vrijgegeven';
  const manifest=await fetch('/intelligence/private-tbt-manifest.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
- if(manifest){proposals=new Map(manifest.entries.map(e=>[e.woo_id,e]));$('status').textContent+=' · '+proposals.size+' gestructureerde concepten';}
+ if(manifest){proposals=new Map(manifest.entries.map(e=>[e.woo_id,e]));statusText+=' · '+proposals.size+' gestructureerde concepten';}
  const evidence=await fetch('/intelligence/targeted-source-review.json').then(r=>r.ok?r.json():null).catch(()=>null);
  sourceReview=evidence?.candidates||{};
  for(const id of data.candidates){const r=data.rows.find(x=>x.id===id);if(r)$('candidates').append(details(r,true))}
+ $('status').textContent=statusText;
  const candidates=()=>[...$('candidates').querySelectorAll('[data-candidate-id]')];
  const update=()=>{
   let count=0;

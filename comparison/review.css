@@ -1,0 +1,19 @@
+.controls,.edit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;align-items:end}
+.controls label,.edit-grid label{display:grid;gap:6px;min-width:0;font-weight:600}
+.controls select,.edit-grid input,.edit-grid select{width:100%;min-width:0;padding:10px;border:1px solid #9aaa94;border-radius:10px;background:white;font:inherit}
+.comparison-result{margin:18px 0;overflow-wrap:anywhere;min-width:0}
+.comparison-result article{padding:14px 0;border-bottom:1px solid #e8ebe6}
+.comparison-result .compare{max-width:100%;margin:0;overflow:auto}
+.comparison-result table{width:max-content;min-width:100%}
+@media print{.controls,#edit,.brand{display:none!important}.comparison-result .compare{overflow:visible}.comparison-result table{width:100%;font-size:10px}}
+.quote-controls{min-width:0;border:1px solid #d5ded0;border-radius:16px;padding:14px;margin:18px 0;overflow-wrap:anywhere}
+.quote-controls label{display:block;margin:8px 0}
+.quote-controls select,.quote-controls input[type=number]{max-width:100%;padding:8px;border:1px solid #9aaa94;border-radius:8px}
+.concept-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:16px 0}
+.concept-choices label{display:block;overflow-wrap:anywhere;padding:10px;border:1px solid #d5ded0;border-radius:12px}
+#comparison{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#comparison .compare{max-width:100%;margin:0;overflow:auto}
+.comparison-result summary{cursor:pointer;font-weight:650;color:#315b1d}
+.comparison-result details{margin:8px 0}
+.comparison-result .offer-detail{padding:10px 0}
+.comparison-result dt{font-weight:650}.comparison-result dd{margin:0 0 8px}
