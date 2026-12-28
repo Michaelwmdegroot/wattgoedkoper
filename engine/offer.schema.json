@@ -2,41 +2,237 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "WG offer 1.0",
   "type": "object",
-  "required": ["version", "id", "fields"],
+  "required": [
+    "version",
+    "id",
+    "fields"
+  ],
   "properties": {
-    "version": {"const": "wg-offer/1.0"},
-    "id": {"type": "string"},
+    "version": {
+      "const": "wg-offer/1.0"
+    },
+    "id": {
+      "type": "string"
+    },
     "fields": {
       "type": "object",
-      "additionalProperties": {"$ref": "#/$defs/field"}
+      "additionalProperties": {
+        "$ref": "#/$defs/field"
+      }
     }
   },
   "$defs": {
     "field": {
       "type": "object",
-      "required": ["name", "value", "original", "unit", "status", "method", "page", "candidates", "version", "confirmed", "correction"],
+      "required": [
+        "name",
+        "value",
+        "original",
+        "unit",
+        "status",
+        "method",
+        "page",
+        "candidates",
+        "version",
+        "confirmed",
+        "correction",
+        "edited"
+      ],
       "properties": {
-        "name": {"type": "string"},
-        "value": {"type": ["string", "number", "null"]},
-        "original": {"type": ["string", "null"]},
-        "unit": {"type": ["string", "null"]},
-        "status": {"enum": ["literal", "derived", "corrected", "manual", "unknown", "conflict", "uncertain"]},
-        "method": {"type": ["string", "null"]},
-        "page": {"type": ["integer", "null"]},
-        "candidates": {"type": "array"},
-        "version": {"const": "wg-offer/1.0"},
-        "confirmed": {"type": "boolean"},
-        "correction": {"type": ["string", "number", "null"]}
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "literal",
+            "derived",
+            "corrected",
+            "manual",
+            "unknown",
+            "conflict",
+            "uncertain"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "candidates": {
+          "type": "array"
+        },
+        "version": {
+          "const": "wg-offer/1.0"
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "correction": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "edited": {
+          "type": "boolean"
+        }
       },
       "allOf": [
-        {"if": {"properties": {"name": {"enum": ["totalIncl","totalExcl","vatAmount","discount","subtotal"]}}},
-         "then": {"properties": {"value": {"type":["integer","null"],"minimum":-10000000000,"maximum":10000000000},"correction":{"type":["integer","null"],"minimum":-10000000000,"maximum":10000000000}}}},
-        {"if": {"properties": {"name": {"enum": ["nominalCapacity","usableCapacity","moduleCapacity","inverterPower","batteryPower"]}}},
-         "then": {"properties": {"value":{"type":["number","null"],"exclusiveMinimum":0,"maximum":100000},"correction":{"type":["number","null"],"exclusiveMinimum":0,"maximum":100000}}}},
-        {"if": {"properties": {"name": {"const":"modules"}}},
-         "then": {"properties": {"value":{"type":["integer","null"],"minimum":1,"maximum":100},"correction":{"type":["integer","null"],"minimum":1,"maximum":100}}}},
-        {"if": {"properties": {"name": {"const":"vatRate"}}},
-         "then": {"properties": {"value":{"type":["number","null"],"minimum":0,"maximum":100},"correction":{"type":["number","null"],"minimum":0,"maximum":100}}}}
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "enum": [
+                  "totalIncl",
+                  "totalExcl",
+                  "vatAmount",
+                  "discount",
+                  "subtotal"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": -10000000000,
+                "maximum": 10000000000
+              },
+              "correction": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": -10000000000,
+                "maximum": 10000000000
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "enum": [
+                  "nominalCapacity",
+                  "usableCapacity",
+                  "moduleCapacity",
+                  "inverterPower",
+                  "batteryPower"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0,
+                "maximum": 100000
+              },
+              "correction": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0,
+                "maximum": 100000
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "modules"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 100
+              },
+              "correction": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "vatRate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "correction": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        }
       ]
     }
   }

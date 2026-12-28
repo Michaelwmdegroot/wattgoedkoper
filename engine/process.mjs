@@ -18,7 +18,7 @@ async function ocr(){
  if(!worker){
   worker=new Worker(new URL('./ocr-host.js',import.meta.url));
   worker.onmessage=({data})=>{const job=pending.get(data.id);if(!job)return;pending.delete(data.id);data.error?job.reject(Error(data.error)):job.resolve(data.result)};
-  worker.onerror=()=>cleanup();
+  const currentWorker=worker;worker.onerror=()=>{if(worker===currentWorker)cleanup()};
   const start=performance.now();
   initializing=send('init').then(()=>{initializationMs=Math.round(performance.now()-start)});
  }
@@ -29,10 +29,12 @@ export async function cleanup(){
  for(const job of pending.values())job.reject(Error('Geannuleerd'));
  pending.clear();
 }
-async function recognize(canvas){
+async function recognize(canvas,signal){
+ if(signal?.aborted)throw Error('Geannuleerd');
  await ocr();
+ if(signal?.aborted)throw Error('Geannuleerd');
  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Rasterisatie mislukt')),'image/png'));
- if(!worker)throw Error('Geannuleerd');
+ if(signal?.aborted||!worker)throw Error('Geannuleerd');
  return send('recognize',blob);
 }
 export async function processFile(file,onStatus=()=>{},signal,maxPages=LIMITS.pages){
@@ -62,14 +64,14 @@ async function processDocument(file,onStatus,signal,maxPages){
  try{
   onStatus('Bestand gevalideerd');check();
   if(isPDF){
-   const lib=await pdf();lib.GlobalWorkerOptions.workerSrc=new URL('pdfjs-dist/build/pdf.worker.mjs',base).href;
+   const lib=await pdf();check();lib.GlobalWorkerOptions.workerSrc=new URL('pdfjs-dist/build/pdf.worker.mjs',base).href;
    task=lib.getDocument({data:bytes,isEvalSupported:false,disableFontFace:true,useSystemFonts:false});
    let doc;try{doc=await task.promise}catch(e){throw Error(e.name==='PasswordException'?'Wachtwoordbeveiligde PDF':'Onleesbare PDF')}
    if(doc.numPages>LIMITS.pages)throw Error('Meer dan 20 PDF-pagina’s');
    if(doc.numPages>maxPages)throw Error('Gezamenlijke paginalimiet bereikt');
    for(let n=1;n<=doc.numPages;n++){
     check();onStatus('Tekst uitlezen · pagina '+n);
-    const p=await doc.getPage(n);const content=await p.getTextContent();
+    const p=await doc.getPage(n);check();const content=await p.getTextContent();check();
     const lines=[];
     for(const item of content.items){
      if(!('str' in item))continue;
@@ -85,17 +87,18 @@ async function processDocument(file,onStatus,signal,maxPages){
     const v=p.getViewport({scale:1.5});const scale=Math.min(1,Math.sqrt(LIMITS.pixels/(v.width*v.height)));
     const canvas=document.createElement('canvas');canvas.width=Math.floor(v.width*scale);canvas.height=Math.floor(v.height*scale);
     await p.render({canvasContext:canvas.getContext('2d'),viewport:p.getViewport({scale:1.5*scale})}).promise;
-    try{const r=await recognize(canvas);pages.push({number:n,...r,method:'ocr'});pageTimes.push(Math.round(performance.now()-ocrStart));if(!r.text.trim())partial=true}finally{canvas.width=canvas.height=0;p.cleanup()}
+    try{const r=await recognize(canvas,signal);pages.push({number:n,...r,method:'ocr'});pageTimes.push(Math.round(performance.now()-ocrStart));if(!r.text.trim())partial=true}finally{canvas.width=canvas.height=0;p.cleanup()}
    }
   }else{
    if(maxPages<1)throw Error('Gezamenlijke paginalimiet bereikt');
    const size=dimensions(bytes,png);
    if(!size||!size[0]||!size[1]||size[0]*size[1]>20000000)throw Error('Ongeldige of te grote afbeelding');
    const image=await createImageBitmap(file,{imageOrientation:'from-image'});
+   if(signal?.aborted){image.close();throw Error('Geannuleerd')}
    const scale=Math.min(1,Math.sqrt(LIMITS.pixels/(image.width*image.height)));
    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.floor(image.width*scale));canvas.height=Math.max(1,Math.floor(image.height*scale));
    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
-   onStatus('OCR uitvoeren');const ocrStart=performance.now();try{const r=await recognize(canvas);pages.push({number:1,...r,method:'ocr'});pageTimes.push(Math.round(performance.now()-ocrStart));partial=!r.text.trim()}finally{canvas.width=canvas.height=0}
+   onStatus('OCR uitvoeren');const ocrStart=performance.now();try{const r=await recognize(canvas,signal);pages.push({number:1,...r,method:'ocr'});pageTimes.push(Math.round(performance.now()-ocrStart));partial=!r.text.trim()}finally{canvas.width=canvas.height=0}
   }
   check();onStatus('Gegevens herkennen');
   const offer=extract(pages);if(!validateOffer(offer))throw Error('Ongeldig resultaat');

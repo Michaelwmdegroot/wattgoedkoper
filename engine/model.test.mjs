@@ -29,3 +29,33 @@ test('aliases yield candidates only',()=>{
  assert.equal(extract([{number:1,method:'ocr',text:'HYXI'}]).fields.manufacturer.status,'uncertain');
  assert.equal(LIMITS.pages,20);
 });
+test('strict money grammar is shared by extraction and correction',()=>{
+ for(const bad of ['1.2.3','1 2 3','12,3456','1,23,456','1.000,000','12 34','1e3','1/2']){
+  assert.equal(money(bad),null,bad);
+  assert.throws(()=>normalize('totalIncl',bad),undefined,bad);
+  const f=extract([{number:1,method:'pdf-text',text:'Totaal incl btw: '+bad}]).fields.totalIncl;
+  assert.equal(f.value,null,bad);
+ }
+ for(const [s,n] of [['1,2',120],['1.2',120],['1 234,5',123450],['1.234',123400],['€ 7.999,00',799900],['-€ 500,00',-50000]])assert.equal(normalize('totalIncl',s),n,s);
+});
+test('explicit clearing never restores original values',async()=>{
+ const {effectiveValue}=await import('./model.mjs');
+ const original=extract([{number:1,method:'pdf-text',text:'Totaal incl btw: € 8.995,00'}]).fields.totalIncl;
+ const cleared=correct(original,'');
+ assert.equal(cleared.value,899500);assert.equal(cleared.correction,null);
+ assert.equal(effectiveValue(cleared),null);assert.equal(cleared.edited,true);
+ assert.equal(effectiveValue(correct(cleared,'€ 7.999,00')),799900);
+});
+test('free text and provenance exclude synthetic personal data',()=>{
+ const samples=['bij Jan Testpersoon, Teststraat 19, 1234 AB Teststad','Jan Testpersoon <jan@example.invalid>','+31 6 12345678','IBAN NL91ABNA0417164300','Teststraat 19','Jan Testpersoon'];
+ for(const text of samples){
+  const o=extract([{number:1,method:'pdf-text',text:'Installatie: '+text+'\nBetalingsvoorwaarden: '+text+'\nProductmodel: '+text}]);
+  for(const key of ['installation','payment','model']){
+   assert.equal(o.fields[key].value,null,text);
+   assert.ok(!JSON.stringify(o.fields[key]).includes(text),text);
+   assert.throws(()=>correct(o.fields[key],text),undefined,text);
+  }
+ }
+ const o=extract([{number:1,method:'pdf-text',text:'Installatie: inbegrepen\nTotaal incl btw: € 7.999,00'}]);
+ assert.equal(o.fields.installation.value,'inbegrepen');
+});

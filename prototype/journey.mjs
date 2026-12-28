@@ -22,7 +22,12 @@ function add(status='ready'){
  ];
  const profile=profiles[offers.length%profiles.length];
  const values=Object.fromEntries(fields.map((f,i)=>[f,['unreadable','manual'].includes(status)||status==='partial'&&i>2?'Onbekend':profile[i]]));
- offers.push({status,values,edited:{}});
+ const entry={status,values,edited:{}};
+ if(status==='manual'){
+  const offer=extract([]);for(const field of Object.values(offer.fields)){field.status='manual';field.method='manual'};
+  entry.document={offer,metrics:{pages:0},partial:false};
+ }
+ offers.push(entry);
  message='';
 }
 function reset(){revision++;processing?.abort();processing=null;cleanup();processingStatus='';offers=[];step=1;consent=false;contact={name:'',email:'',phone:''};dossier=null;reference=null;situation={};scenario=0;manual=false;active=0;message='';}
@@ -32,11 +37,11 @@ function table(){return `<div class="compare"><table><thead><tr><th>Kenmerk</th>
 function alternatives(){return scenario>=3||!offers.length||offers.some(o=>['unreadable','partial','manual'].includes(o.status)||!o.values['Totaalprijs']||o.values['Totaalprijs']==='Onbekend')?[]:PRODUCTS.slice(1,4)}
 function report(){return `<div class="report"><span class="tag">Synthetisch rapport</span><h2>Beoordelingsscenario</h2><p>${esc(scenarios[scenario])}</p><h2>Jouw situatie</h2><p>${Object.entries(situation).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ')||'Niet ingevuld'}</p><h2>Alle offertes en vergelijking</h2>${table()}<h2>Sterke punten</h2><p>${offers.some(o=>o.values['Capaciteit']!=='Onbekend')?'Capaciteit is voor ten minste één offerte beschikbaar.':'Er zijn nog onvoldoende gegevens om sterke punten vast te stellen.'}</p><h2>Aandachtspunten</h2><p>Controleer ontbrekende waarden, installatievoorwaarden en prijsbasis met de aanbieder.</p><h2>Indicatief advies</h2><p>${alternatives().length?'Vergelijk de technische voorwaarden van de demo-alternatieven.':'Onvoldoende informatie voor een verantwoord alternatief.'}</p>${alternatives().map(p=>`<p>${p.model} · ${p.source}</p>`).join('')}</div>`}
 function documentReview(){
- return offers.map((o,i)=>o.document?`<section class="panel"><h2>Broncontrole offerte ${i+1}</h2>${Object.entries(o.document.offer.fields).map(([k,f])=>`<div class="field"><label>${esc(labels[k]||k)} · ${esc(f.status)} <input data-doc="${i}" data-field-key="${k}" value="${esc(formatValue(k,f.correction??f.value))}" placeholder="Onbekend"></label><small>Pagina ${f.page??'–'} · ${esc(f.original??'Geen bronwaarde')}</small>${f.candidates.length>1?`<small>Kandidaten: ${f.candidates.map(c=>esc(formatValue(k,c.value))).join(' / ')}</small>`:''}${f.value!==null||f.correction!==null?btn(f.confirmed?'Bevestigd':'Bevestig waarde','confirm-doc:'+i+':'+k,'ghost'):''}</div>`).join('')}</section>`:'').join('');
+ return offers.map((o,i)=>o.document?`<section class="panel"><h2>Broncontrole offerte ${i+1}</h2>${Object.entries(o.document.offer.fields).map(([k,f])=>`<div class="field"><label>${esc(labels[k]||k)} · ${esc(f.status)} <input data-doc="${i}" data-field-key="${k}" value="${esc(formatValue(k,effectiveValue(f)))}" placeholder="Onbekend"></label><small>Pagina ${f.page??'–'} · ${esc(f.original??'Geen bronwaarde')}</small>${f.candidates.length>1?`<small>Kandidaten: ${f.candidates.map(c=>esc(formatValue(k,c.value))).join(' / ')}</small>`:''}${effectiveValue(f)!==null?btn(f.confirmed?'Bevestigd':'Bevestig waarde','confirm-doc:'+i+':'+k,'ghost'):''}</div>`).join('')}</section>`:'').join('');
 }
 function documentSummary(){
  if(!offers.some(o=>o.document))return '';
- return `<section class="compare"><h2>Gecontroleerde documentgegevens</h2><table><thead><tr><th>Veld</th>${offers.map((_,i)=>`<th>Offerte ${i+1}</th>`).join('')}</tr></thead><tbody>${Object.keys(RULES).map(k=>`<tr><th>${esc(labels[k]||k)}</th>${offers.map(o=>{const f=o.document?.offer.fields[k],manual=o.values[fields[fieldMap.indexOf(k)]];return `<td>${esc(f?formatValue(k,f.correction??f.value)||'Onbekend':manual||'Onbekend')}<small>${esc(f?.status??(o.status==='manual'?'Handmatig':'Demo'))}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></section>`;
+ return `<section class="compare"><h2>Gecontroleerde documentgegevens</h2><table><thead><tr><th>Veld</th>${offers.map((_,i)=>`<th>Offerte ${i+1}</th>`).join('')}</tr></thead><tbody>${Object.keys(RULES).map(k=>`<tr><th>${esc(labels[k]||k)}</th>${offers.map(o=>{const f=o.document?.offer.fields[k],manual=o.values[fields[fieldMap.indexOf(k)]];return `<td>${esc(f?formatValue(k,effectiveValue(f))||'Onbekend':manual||'Onbekend')}<small>${esc(f?({manual:'Handmatig opgegeven',corrected:'Gecorrigeerd',unknown:'Onbekend',literal:'Herkend',conflict:'Conflicterend',uncertain:'Onzeker'}[f.status]||f.status):(o.status==='manual'?'Handmatig opgegeven':'Demo'))}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></section>`;
 }
 function offer(){let body='';
 if(step===1)body=`<h1>Jouw offertes</h1><div class="drop" data-drop>⇧ <p>Alleen synthetische voorbeelden</p>${btn('Voeg demo toe','add','ghost')}${btn('Gedeeltelijk','partial','ghost')}${btn('Onleesbaar','unreadable','ghost')}${btn('Handmatig','manual','ghost')}</div>${offers.map((o,i)=>`<div class="file">Offerte ${i+1} · ${o.status} ${btn('Verwijder','remove-'+i,'ghost')}</div>`).join('')}`;
@@ -58,7 +63,7 @@ const answers=[['Weet ik niet','1-fase','3-fasen'],['Weet ik niet','Ja','Nee'],[
 function chooser(){return `<main class="shell route"><div class="panel narrow"><h1>${chooserStep<3?questions[chooserStep]:'Keuzehulp resultaat'}</h1>${chooserStep<3?answers[chooserStep].map(v=>btn(v,'choice-'+v,choices[chooserStep]===v?'primary':'ghost')).join('')+btn('Verder','choice-next','primary'):`<p>${Object.values(choices).includes('Weet ik niet')||Object.keys(choices).length<3?'Onvoldoende informatie voor capaciteitsadvies.':'Vergelijk aansluiting, capaciteit en installatievoorwaarden.'}</p>`+btn('Catalogus','catalog','primary')}</div></main>`}
 function routeTo(r){if(location.hash==='#'+r)render();else location.hash=r}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-do]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();const a=el.dataset.do;message='';
-if(a.startsWith('confirm-doc:')){const [,i,k]=a.split(':');const f=offers[+i]?.document?.offer.fields[k];if(f){f.confirmed=true;render()}return}
+if(a.startsWith('confirm-doc:')){const [,i,k]=a.split(':');const f=offers[+i]?.document?.offer.fields[k];if(f&&effectiveValue(f)!==null){f.confirmed=true;render()}return}
 if(a==='cancel-processing'){processing?.abort();return}
 if(a==='start'){reset();routeTo('offer')}
 else if(a==='manual'){
@@ -69,6 +74,7 @@ else if(a==='add'&&(!location.hash||location.hash==='#home')){reset();add();rout
 else if(['add','partial','unreadable'].includes(a)){add(a==='add'?'ready':a);render()}
 else if(a.startsWith('remove-')){offers.splice(+a.slice(7),1);active=0;render()}
 else if(a==='next'){
+ const invalid=document.querySelector('input:invalid');if(invalid){invalid.reportValidity();return}
  if(processing)message='Wacht tot de verwerking klaar is of annuleer.';
  else if(step===1&&!offers.length)message='Voeg een offerte toe of kies handmatig.';
  else if(step===3&&consent&&(!contact.name.trim()||!contact.email.includes('@')||!contact.phone.trim()))message='Vul de fictieve contactgegevens in.';
@@ -105,7 +111,7 @@ document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop]'))e.pr
 document.addEventListener('drop',e=>{if(!e.target.closest('[data-drop]'))return;e.preventDefault();const files=[...e.dataTransfer.files];if(!location.hash||location.hash==='#home'){reset();routeTo('offer')}ingest(files)});
 window.addEventListener('hashchange',render);
 import {processFile,cleanup} from '../engine/process.mjs';
-import {correct,formatValue,normalize,RULES,LIMITS} from '../engine/model.mjs';
+import {correct,formatValue,normalize,RULES,LIMITS,effectiveValue,extract} from '../engine/model.mjs';
 const fieldMap=['model','usableCapacity','inverterPower','connection','modules','backup','ems','installation','meter','warranty','subscription','totalIncl','vatRate','payment','validity'];
 const labels={manufacturer:'Fabrikant',model:'Productmodel',nominalCapacity:'Nominale capaciteit',usableCapacity:'Bruikbare capaciteit',moduleCapacity:'Capaciteit per module',modules:'Aantal modules',inverterPower:'Omvormervermogen',batteryPower:'Batterijvermogen',connection:'Aansluiting',backup:'Noodstroom',ems:'EMS',expansion:'Uitbreidbaarheid',installation:'Installatie',commissioning:'Inbedrijfstelling',meter:'Meterkast',wiring:'Bekabeling',materials:'Materialen',exclusions:'Uitsluitingen',extras:'Optioneel meerwerk',warranty:'Productgarantie',performanceWarranty:'Prestatiegarantie',installationWarranty:'Installatiegarantie',warrantyTerms:'Garantievoorwaarden',maintenance:'Onderhoud',subscription:'Abonnement',totalIncl:'Totaal incl. btw',totalExcl:'Totaal excl. btw',vatAmount:'Btw-bedrag',vatRate:'Btw-percentage',discount:'Korting',subtotal:'Subtotaal',payment:'Betalingsvoorwaarden',date:'Offertedatum',validity:'Geldigheid'};
 let processing=null,revision=0,processingStatus='';

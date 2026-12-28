@@ -1,5 +1,5 @@
 import {processFile,cleanup} from './process.mjs';
-import {RULES,LIMITS,correct,extract} from './model.mjs';
+import {RULES,LIMITS,correct,extract,effectiveValue,formatValue} from './model.mjs';
 const $=s=>document.querySelector(s);
 let entries=[],total=0,pages=0,controller=null,busy=false,epoch=0;
 const status=t=>{$('#status').textContent=t};
@@ -14,8 +14,8 @@ function render(){
   const panel=element('section');panel.className='panel';panel.append(element('h2','Controle offerte '+(i+1)));
   for(const [key,f] of Object.entries(entry.offer.fields)){
    const label=element('label',key+' · '+f.status);label.className='field';
-   const inp=element('input');inp.value=f.correction??f.value??'';inp.placeholder='Onbekend';
-   inp.onchange=()=>{entry.offer.fields[key]=correct(f,inp.value);render()};
+   const inp=element('input');inp.value=formatValue(key,effectiveValue(f));inp.placeholder='Onbekend';
+   inp.onchange=()=>{try{entry.offer.fields[key]=correct(f,inp.value);render()}catch(error){inp.setCustomValidity(error.message);inp.reportValidity();inp.oninput=()=>inp.setCustomValidity('')}};
    label.append(inp,element('small',f.original?'Bron: '+f.original+' · pagina '+f.page:'Geen bronwaarde'));panel.append(label);
   }review.append(panel);
  });
@@ -26,7 +26,7 @@ function render(){
   const wrap=element('div');wrap.className='compare';const table=element('table');
   for(const key of ['Veld',...Object.keys(RULES)]){
    const tr=element('tr');tr.append(element('th',key));
-   entries.forEach((e,i)=>{const f=e.offer?.fields[key];tr.append(element('td',key==='Veld'?'Offerte '+(i+1):f?String(f.correction??f.value??'Onbekend')+' · '+f.status:'Niet verwerkt'))});table.append(tr);
+   entries.forEach((e,i)=>{const f=e.offer?.fields[key];tr.append(element('td',key==='Veld'?'Offerte '+(i+1):f?(formatValue(key,effectiveValue(f))||'Onbekend')+' · '+f.status:'Niet verwerkt'))});table.append(tr);
   }wrap.append(table);report.append(wrap,element('h3','Vragen voor de aanbieder'),element('p','Welke capaciteit is bruikbaar? Is installatie inbegrepen? Welke garantievoorwaarden en terugkerende kosten gelden? Bevestig het eindtotaal inclusief of exclusief btw.'),button('Print / PDF',()=>window.print()));
  }
 }

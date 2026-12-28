@@ -3,7 +3,7 @@
     {
       "name": "nl",
       "pages": 1,
-      "ms": 50,
+      "ms": 53,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -13,7 +13,7 @@
     {
       "name": "en",
       "pages": 1,
-      "ms": 26,
+      "ms": 34,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -23,7 +23,7 @@
     {
       "name": "nominal",
       "pages": 1,
-      "ms": 26,
+      "ms": 37,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -33,7 +33,7 @@
     {
       "name": "watts",
       "pages": 1,
-      "ms": 26,
+      "ms": 32,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -43,7 +43,7 @@
     {
       "name": "inverter",
       "pages": 1,
-      "ms": 26,
+      "ms": 32,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -53,7 +53,7 @@
     {
       "name": "price",
       "pages": 1,
-      "ms": 27,
+      "ms": 31,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -63,7 +63,7 @@
     {
       "name": "eur",
       "pages": 1,
-      "ms": 24,
+      "ms": 29,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -73,7 +73,7 @@
     {
       "name": "decimal",
       "pages": 1,
-      "ms": 25,
+      "ms": 29,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -83,7 +83,7 @@
     {
       "name": "discount",
       "pages": 1,
-      "ms": 25,
+      "ms": 28,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -93,7 +93,7 @@
     {
       "name": "vat",
       "pages": 1,
-      "ms": 25,
+      "ms": 27,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -103,7 +103,7 @@
     {
       "name": "subtotal",
       "pages": 1,
-      "ms": 24,
+      "ms": 27,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -113,7 +113,7 @@
     {
       "name": "brand",
       "pages": 1,
-      "ms": 25,
+      "ms": 28,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -123,7 +123,7 @@
     {
       "name": "alpha",
       "pages": 1,
-      "ms": 25,
+      "ms": 27,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -133,7 +133,7 @@
     {
       "name": "sig",
       "pages": 1,
-      "ms": 25,
+      "ms": 27,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -143,7 +143,7 @@
     {
       "name": "modules",
       "pages": 1,
-      "ms": 25,
+      "ms": 26,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -153,7 +153,7 @@
     {
       "name": "conflict",
       "pages": 1,
-      "ms": 25,
+      "ms": 28,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -163,7 +163,7 @@
     {
       "name": "missing",
       "pages": 1,
-      "ms": 25,
+      "ms": 27,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -173,7 +173,7 @@
     {
       "name": "html",
       "pages": 1,
-      "ms": 26,
+      "ms": 28,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -183,7 +183,7 @@
     {
       "name": "instructions",
       "pages": 1,
-      "ms": 25,
+      "ms": 27,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -193,7 +193,7 @@
     {
       "name": "backup",
       "pages": 1,
-      "ms": 25,
+      "ms": 30,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -213,7 +213,7 @@
     {
       "name": "warranty",
       "pages": 1,
-      "ms": 25,
+      "ms": 27,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -223,7 +223,7 @@
     {
       "name": "ems",
       "pages": 1,
-      "ms": 25,
+      "ms": 27,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -233,7 +233,7 @@
     {
       "name": "power",
       "pages": 1,
-      "ms": 25,
+      "ms": 29,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -243,7 +243,7 @@
     {
       "name": "offer-1",
       "pages": 2,
-      "ms": 29,
+      "ms": 31,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -254,7 +254,7 @@
     {
       "name": "offer-2",
       "pages": 2,
-      "ms": 28,
+      "ms": 31,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -265,7 +265,7 @@
     {
       "name": "offer-3",
       "pages": 2,
-      "ms": 29,
+      "ms": 30,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -276,7 +276,7 @@
     {
       "name": "offer-4",
       "pages": 2,
-      "ms": 29,
+      "ms": 30,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -287,7 +287,7 @@
     {
       "name": "offer-5",
       "pages": 2,
-      "ms": 31,
+      "ms": 30,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -298,7 +298,7 @@
     {
       "name": "offer-6",
       "pages": 2,
-      "ms": 30,
+      "ms": 31,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -309,7 +309,7 @@
     {
       "name": "offer-7",
       "pages": 2,
-      "ms": 31,
+      "ms": 29,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -320,7 +320,7 @@
     {
       "name": "offer-8",
       "pages": 2,
-      "ms": 32,
+      "ms": 29,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -331,7 +331,7 @@
     {
       "name": "offer-9",
       "pages": 2,
-      "ms": 30,
+      "ms": 29,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -353,7 +353,7 @@
     {
       "name": "offer-11",
       "pages": 2,
-      "ms": 28,
+      "ms": 30,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -364,7 +364,7 @@
     {
       "name": "offer-12",
       "pages": 2,
-      "ms": 29,
+      "ms": 37,
       "ocrInitializationMs": 0,
       "ocrPageMs": [],
       "methods": [
@@ -375,10 +375,10 @@
     {
       "name": "nl-scan.pdf",
       "pages": 1,
-      "ms": 218,
-      "ocrInitializationMs": 106,
+      "ms": 252,
+      "ocrInitializationMs": 120,
       "ocrPageMs": [
-        198
+        225
       ],
       "methods": [
         "ocr"
@@ -387,10 +387,10 @@
     {
       "name": "nl.jpg",
       "pages": 1,
-      "ms": 165,
-      "ocrInitializationMs": 99,
+      "ms": 224,
+      "ocrInitializationMs": 119,
       "ocrPageMs": [
-        163
+        221
       ],
       "methods": [
         "ocr"
@@ -399,14 +399,64 @@
     {
       "name": "nl.png",
       "pages": 1,
-      "ms": 165,
-      "ocrInitializationMs": 100,
+      "ms": 232,
+      "ocrInitializationMs": 150,
       "ocrPageMs": [
-        163
+        229
       ],
       "methods": [
         "ocr"
       ]
+    },
+    {
+      "name": "special-pdf-and-worker-lifecycle",
+      "special": {
+        "encrypted": {
+          "error": "Wachtwoordbeveiligde PDF"
+        },
+        "corrupt": {
+          "error": "Onleesbare PDF"
+        },
+        "over-pages": {
+          "error": "Meer dan 20 PDF-pagina’s"
+        },
+        "mixed": {
+          "partial": false,
+          "methods": [
+            "pdf-text",
+            "ocr"
+          ],
+          "pages": 2
+        },
+        "partial": {
+          "partial": true,
+          "methods": [
+            "pdf-text",
+            "ocr"
+          ],
+          "pages": 2
+        },
+        "budget": "Gezamenlijke paginalimiet bereikt"
+      },
+      "lifecycle": {
+        "results": [
+          {
+            "phase": "init",
+            "started": 1,
+            "terminated": 1,
+            "cancelled": true
+          },
+          {
+            "phase": "recognize",
+            "started": 1,
+            "terminated": 1,
+            "cancelled": true
+          }
+        ],
+        "recovered": [
+          "ocr"
+        ]
+      }
     }
   ],
   "counts": {
@@ -754,7 +804,7 @@
       "conflicts": 0
     }
   },
-  "httpRequests": 124,
-  "localBlobReads": 6,
+  "httpRequests": 178,
+  "localBlobReads": 10,
   "externalRequests": 0
 }

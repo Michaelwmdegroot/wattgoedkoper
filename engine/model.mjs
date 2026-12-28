@@ -38,16 +38,53 @@ export const RULES={
  date:/\b(?:offertedatum|quote date)\b/i,
  validity:/\b(?:geldigheid|valid until)\b/i
 };
+const MONEY_FIELDS=['totalIncl','totalExcl','vatAmount','discount','subtotal'];
 export function money(text){
- let s=String(text).replace(/[^\d.,-]/g,'');
- if(!/^-?\d+(?:[.,]\d+)*$/.test(s))return null;
- const sign=s.startsWith('-')?-1:1;s=s.replace('-','');
- const last=Math.max(s.lastIndexOf(','),s.lastIndexOf('.'));
- let decimals='';
- if(last>=0&&s.length-last-1===2){decimals=s.slice(last+1);s=s.slice(0,last)}
- const cents=Number(s.replace(/[.,]/g,'')+decimals.padEnd(2,'0'))*sign;
- return Number.isSafeInteger(cents)?cents:null;
+ let s=String(text??'').trim().replace(/^(?:€\s*|EUR\s*)/i,'').replace(/\s*EUR$/i,'').trim();
+ let sign=1;
+ if(s.startsWith('-')){sign=-1;s=s.slice(1).trim().replace(/^(?:€\s*|EUR\s*)/i,'').trim()}
+ if(!s||!/^\d[\d., \u00a0\u202f]*$/.test(s))return null;
+ s=s.replace(/[\u00a0\u202f]/g,' ');
+ let whole=s, fraction='';
+ const last=s.match(/([.,])(\d{1,2})$/);
+ if(last){whole=s.slice(0,-last[0].length);fraction=last[2].padEnd(2,'0')}
+ const separators=[...new Set(whole.match(/[., ]/g)||[])];
+ if(separators.length>1)return null;
+ if(separators.length){
+  const groups=whole.split(separators[0]);
+  if(!/^\d{1,3}$/.test(groups[0])||groups.slice(1).some(g=>!/^\d{3}$/.test(g)))return null;
+  if(last&&separators[0]===last[1])return null;
+ }else if(!/^\d+$/.test(whole))return null;
+ const cents=Number(whole.replace(/[., ]/g,'')+(fraction||'00'))*sign;
+ return Number.isSafeInteger(cents)&&Math.abs(cents)<=10000000000?cents:null;
 }
+// Only bounded, recognized vocabulary can leave the extractor as free text.
+const SAFE_TEXT={
+ manufacturer:['AlphaESS','Sigenergy','HYXI','Demo'],
+ connection:['1-fase','3-fasen','1 phase','3 phase','single phase','three phase'],
+ backup:['ja','nee','optioneel','inbegrepen','yes','no','optional','included'],
+ ems:['ja','nee','basis','slim','inbegrepen','optioneel','yes','no','included'],
+ expansion:['ja','nee','optioneel','yes','no'],
+ installation:['inbegrepen','exclusief','optioneel','included','excluded'],
+ commissioning:['inbegrepen','exclusief','included','excluded'],
+ meter:['ja','nee','inbegrepen','optioneel','yes','no'],
+ wiring:['inbegrepen','exclusief','included','excluded'],
+ materials:['inbegrepen','exclusief','included','excluded'],
+ maintenance:['inbegrepen','exclusief','geen','included','none'],
+ subscription:['geen','ja','nee','none'],
+ payment:['Na installatie','vooraf','after installation']
+};
+function safeText(key,input){
+ const s=String(input??'').trim();
+ const known=SAFE_TEXT[key]?.find(v=>v.toLowerCase()===s.toLowerCase());
+ if(known)return known;
+ if(['warranty','performanceWarranty','installationWarranty'].includes(key)&&/^([1-9]|[1-3]\d) (jaar|years?)$/i.test(s))return s.toLowerCase();
+ if(key==='model'&&/^(?:HYXI|AlphaESS|Sigenergy|Demo) (?:AURA Q9|Q9|SMILE|SigenStor|HomeCell 9)$/i.test(s))return s;
+ if(key==='validity'&&/^([1-9]\d?|1\d\d) (dagen|days)$/i.test(s))return s.toLowerCase();
+ return null;
+}
+export function effectiveValue(field){return field?.edited?field.correction:field?.value??null}
+function safeOriginal(key,value){return value===null?null:formatValue(key,value)}
 function linesFor(page){
  const lines=page.text.split(/\n/),out=[];
  for(let i=0;i<lines.length;i++){
@@ -75,31 +112,31 @@ export function extract(pages){
    if(line.key!==key)continue;
    const raw=line.raw.replace(/^\s*[:=]?\s*/,'').trim().slice(0,160);
    if(!raw)continue;
-   if(/@|\b[A-Z]{2}\d{2}[A-Z0-9]{10,}\b|\b(?:\+31|06)[\s\d-]{8,}/i.test(raw))continue;
-   let value=raw,unit=null;
-   if(['totalIncl','totalExcl','vatAmount','discount','subtotal'].includes(key)){
-    const amounts=[...raw.replace(/(?:€|EUR)\s*/gi,'').matchAll(/-?\d[\d.,]*/g)].map(m=>money(m[0])).filter(v=>v!==null);
-    for(const amount of amounts)candidates.push({value:amount,original:raw,unit:'EUR-cent',page:page.number,method:page.method,ocrConfidence:page.confidence??null});
+   let value=null,unit=null;
+   if(MONEY_FIELDS.includes(key)){
+    const amount=money(raw);
+    candidates.push({value:amount,original:amount===null?null:raw,unit:'EUR-cent',page:page.number,method:page.method,ocrConfidence:page.confidence??null});
     continue;
    }else if(/Capacity|Power/.test(key)){
     const energy=/Capacity/.test(key);
     for(const m of raw.matchAll(/(\d+(?:[.,]\d+)?)\s*(kWh|Wh|kW|W)\b/gi)){
      if(energy!==/wh$/i.test(m[2]))continue;
      const value=Number(m[1].replace(',','.'))*(/^(Wh|W)$/i.test(m[2])?0.001:1);
-     candidates.push({value,original:raw,unit:energy?'kWh':'kW',page:page.number,method:page.method,ocrConfidence:page.confidence??null});
+     if(value<=0||value>100000)continue;
+     candidates.push({value,original:m[0],unit:energy?'kWh':'kW',page:page.number,method:page.method,ocrConfidence:page.confidence??null});
     }
     continue;
-   }
+   }else value=safeText(key,raw);
    if(['modules','vatRate','date'].includes(key)){
     try{value=normalize(key,raw)}catch{value=null}
-    if(value===null){candidates.push({value:null,original:raw,unit:null,page:page.number,method:page.method,ocrConfidence:page.confidence??null});continue}
+    if(value===null){candidates.push({value:null,original:null,unit:null,page:page.number,method:page.method,ocrConfidence:page.confidence??null});continue}
    }
-   if(value!==null)candidates.push({value,original:raw,unit,page:page.number,method:page.method,ocrConfidence:page.confidence??null});
+   if(value!==null)candidates.push({value,original:safeOriginal(key,value),unit,page:page.number,method:page.method,ocrConfidence:page.confidence??null});
   }
   const unique=[...new Set(candidates.map(c=>c.value))];
   const first=candidates[0];
   const lowOCR=candidates.some(c=>c.value===null||c.method==='ocr'&&(c.ocrConfidence===null||c.ocrConfidence<75));
-  result.fields[key]={name:key,value:unique.length===1&&!lowOCR?first.value:null,original:first?.original??null,unit:first?.unit??null,status:unique.length>1?'conflict':lowOCR?'uncertain':first?'literal':'unknown',method:first?.method??null,page:first?.page??null,candidates,version:VERSION,confirmed:false,correction:null};
+  result.fields[key]={name:key,value:unique.length===1&&!lowOCR?first.value:null,original:first?.original??null,unit:first?.unit??null,status:unique.length>1?'conflict':lowOCR?'uncertain':first?'literal':'unknown',method:first?.method??null,page:first?.page??null,candidates,version:VERSION,confirmed:false,correction:null,edited:false};
  }
  const brands=brandCandidates(pages.map(p=>p.text).join('\n'));
  if(result.fields.manufacturer.status==='unknown'&&brands.length){
@@ -113,9 +150,8 @@ export function extract(pages){
 export function normalize(key,input){
  const s=String(input??'').trim();
  if(!s)return null;
- if(['totalIncl','totalExcl','vatAmount','discount','subtotal'].includes(key)){
-  if(!/^-?(?:€\s*)?\d[\d.,\s]*(?:\s*EUR)?$/i.test(s))throw Error('Ongeldig bedrag');
-  const cents=money(s);if(cents===null||Math.abs(cents)>10000000000)throw Error('Ongeldig bedrag');return cents;
+ if(MONEY_FIELDS.includes(key)){
+  const cents=money(s);if(cents===null)throw Error('Ongeldig bedrag');return cents;
  }
  if(/Capacity|Power/.test(key)){
   const m=s.match(/^(\d+(?:[.,]\d+)?)\s*(kWh|Wh|kW|W)?$/i);
@@ -131,11 +167,11 @@ export function normalize(key,input){
   const d=s.replace(/^(\d{2})[-/](\d{2})[-/](\d{4})$/,'$3-$2-$1');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d)throw Error('Gebruik JJJJ-MM-DD');return d
  }
- return s.slice(0,160);
+ const safe=safeText(key,s);if(safe===null)throw Error('Gebruik een herkenbare technische waarde zonder persoonsgegevens');return safe;
 }
 export function correct(field,input){
  const correction=normalize(field.name,input);
- return {...field,correction,confirmed:correction!==null,status:correction===null?'unknown':field.status==='manual'?'manual':'corrected'};
+ return {...field,correction,edited:true,confirmed:correction!==null,status:correction===null?'unknown':field.method==='manual'||field.status==='manual'?'manual':'corrected'};
 }
 export function formatValue(key,value){
  if(value===null||value===undefined)return '';
@@ -161,6 +197,6 @@ export function validateOffer(o){
    return f&&f.name===k&&f.version===VERSION&&scalar(f.value)&&scalar(f.correction)&&typed(k,f.value)&&typed(k,f.correction)&&
     nullableString(f.original)&&nullableString(f.unit)&&nullableString(f.method)&&
     (f.page===null||Number.isInteger(f.page)&&f.page>0)&&Array.isArray(f.candidates)&&
-    typeof f.confirmed==='boolean'&&['literal','unknown','conflict','corrected','manual','derived','uncertain'].includes(f.status);
+    typeof f.confirmed==='boolean'&&typeof f.edited==='boolean'&&['literal','unknown','conflict','corrected','manual','derived','uncertain'].includes(f.status);
   }));
 }
