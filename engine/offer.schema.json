@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WG offer 1.0",
+  "type": "object",
+  "required": ["version", "id", "fields"],
+  "properties": {
+    "version": {"const": "wg-offer/1.0"},
+    "id": {"type": "string"},
+    "fields": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/field"}
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "required": ["name", "value", "original", "unit", "status", "method", "page", "candidates", "version", "confirmed", "correction"],
+      "properties": {
+        "name": {"type": "string"},
+        "value": {"type": ["string", "number", "null"]},
+        "original": {"type": ["string", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "status": {"enum": ["literal", "derived", "corrected", "manual", "unknown", "conflict", "uncertain"]},
+        "method": {"type": ["string", "null"]},
+        "page": {"type": ["integer", "null"]},
+        "candidates": {"type": "array"},
+        "version": {"const": "wg-offer/1.0"},
+        "confirmed": {"type": "boolean"},
+        "correction": {"type": ["string", "number", "null"]}
+      }
+    }
+  }
+}
