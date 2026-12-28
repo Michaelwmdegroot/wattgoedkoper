@@ -1,0 +1,138 @@
+[
+  {
+    "brand": "AlphaESS",
+    "series_candidate": "SMILE G3",
+    "source_url": "https://www.alphaess.nl/pages/alphaess-smile-g3-thuisbatterij-fb",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Sigenergy",
+    "series_candidate": "SigenStor",
+    "source_url": "https://www.sigenergy.com/nl/products/sigenstor",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "HYXI",
+    "series_candidate": "HYXI AURA",
+    "source_url": "https://www.hyxipower.com/nl/ProductsDetail/hyxi-aura",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Tesla",
+    "series_candidate": "Powerwall Netherlands",
+    "source_url": "https://www.tesla.com/nl_NL/powerwall/get",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "BYD",
+    "series_candidate": "Battery Box HVS HVM",
+    "source_url": "https://site.bydbatterybox.com/uploads/downloads/BCU2.0_250918_BYD_Battery-Box_Premium_HVS%26HVM_Operating_Manual_V1.2_EN-68cbb20414f24.pdf#page=14",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Huawei",
+    "series_candidate": "LUNA2000 Netherlands",
+    "source_url": "https://solar.huawei.com/nl/residential/compare-smart-string-ess/",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Enphase",
+    "series_candidate": "IQ Battery 5P Netherlands",
+    "source_url": "https://investor.enphase.com/news-releases/news-release-details/enphase-energy-launches-iq-battery-5p-and-iq-energy-management/",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "SolarEdge",
+    "series_candidate": "Home Battery 48V",
+    "source_url": "https://knowledge-center.solaredge.com/sites/kc/files/se-home-battery-48v-MSDS-eng.pdf#page=1",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Sessy",
+    "series_candidate": "thuisbatterij",
+    "source_url": "https://www.sessy.nl/prijsinformatie/",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "EcoFlow",
+    "series_candidate": "PowerOcean",
+    "source_url": "https://energy.ecoflow.com/eu/products/powerocean",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Fox ESS",
+    "series_candidate": "ECS battery",
+    "source_url": "https://en.fox-ess.com/ecs-batteries/",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Growatt",
+    "series_candidate": "ARK battery",
+    "source_url": "https://de.growatt.com/upload/file/ARK_XH-A1_Benutzerhandbuch_DE_202311.pdf#page=11",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "GoodWe",
+    "series_candidate": "Lynx F G2",
+    "source_url": "https://en.goodwe.com/lynxf-g2-series",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Sungrow",
+    "series_candidate": "SBR battery",
+    "source_url": "https://info-support.sungrowpower.com/application/pdf/2025/03/04/SBR064-256-UEN-Ver22-202502.pdf#page=65",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Deye",
+    "series_candidate": "battery compatibility",
+    "source_url": "https://www.deyeinverter.com/luo-qinxue-regional-sales-manager-ongrid-inverter-solutions/flexible-singlephase-hybrid-power-for-modern-solar-and-battery-systems.html",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "Solis",
+    "series_candidate": "battery compatibility",
+    "source_url": "https://solis-service.solisinverters.com/en/support/solutions/articles/44002547213-solis-battery-compatibility-list",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  },
+  {
+    "brand": "SolaX",
+    "series_candidate": "Triple Power battery",
+    "source_url": "https://us.solaxpower.com/energy-storage-batteries.html",
+    "review": "discovery-only",
+    "region": "NL-unconfirmed",
+    "rights": "unconfirmed"
+  }
+]

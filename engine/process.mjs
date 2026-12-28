@@ -1,3 +1,4 @@
+import {identifyPages} from '../intelligence/src/identify.mjs';
 import {extract,LIMITS,validateOffer} from './model.mjs';
 const base=new URL('./node_modules/',import.meta.url);
 const pdf=()=>import(new URL('pdfjs-dist/build/pdf.mjs',base).href);
@@ -37,7 +38,7 @@ async function recognize(canvas,signal){
  if(signal?.aborted||!worker)throw Error('Geannuleerd');
  return send('recognize',blob);
 }
-export async function processFile(file,onStatus=()=>{},signal,maxPages=LIMITS.pages){
+export async function processFile(file,onStatus=()=>{},signal,maxPages=LIMITS.pages,catalog=null){
  if(signal?.aborted)throw Error('Geannuleerd');
  let timer,abort;const local=new AbortController();
  const stop=new Promise((_,reject)=>{
@@ -45,10 +46,10 @@ export async function processFile(file,onStatus=()=>{},signal,maxPages=LIMITS.pa
   signal?.addEventListener('abort',abort,{once:true});
   timer=setTimeout(()=>{local.abort();cleanup();reject(Error('Tijdslimiet bereikt'))},LIMITS.timeout);
  });
- try{return await Promise.race([processDocument(file,onStatus,local.signal,maxPages),stop])}
+ try{return await Promise.race([processDocument(file,onStatus,local.signal,maxPages,catalog),stop])}
  finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
 }
-async function processDocument(file,onStatus,signal,maxPages){
+async function processDocument(file,onStatus,signal,maxPages,catalog){
  const start=performance.now();
  if(!file.size||file.size>LIMITS.fileBytes)throw Error('Leeg bestand of groter dan 10 MB');
  const bytes=new Uint8Array(await file.arrayBuffer());
@@ -103,6 +104,6 @@ async function processDocument(file,onStatus,signal,maxPages){
   check();onStatus('Gegevens herkennen');
   const offer=extract(pages);if(!validateOffer(offer))throw Error('Ongeldig resultaat');
   onStatus(partial?'Gedeeltelijk verwerkt':'Analyse beschikbaar');
-  return {offer,partial,metrics:{pages:pages.length,ms:Math.round(performance.now()-start),ocrInitializationMs:pages.some(p=>p.method==='ocr')?initializationMs:0,ocrPageMs:pageTimes,methods:pages.map(p=>p.method)}};
+  return {offer,partial,catalogRelease:catalog?.release_id??null,identification:catalog?identifyPages(pages,catalog.configurations):[],metrics:{pages:pages.length,ms:Math.round(performance.now()-start),ocrInitializationMs:pages.some(p=>p.method==='ocr')?initializationMs:0,ocrPageMs:pageTimes,methods:pages.map(p=>p.method)}};
  }finally{signal?.removeEventListener('abort',cancelPDF);if(task)await task.destroy().catch(()=>{});if(bytes.byteLength)bytes.fill(0)}
 }

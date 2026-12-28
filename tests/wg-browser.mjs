@@ -35,7 +35,7 @@ for(const width of [390,1440]){
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await click('reset');assert.equal(await page.locator('.file').count(),0);
  await page.goto(base+'#catalog');await shot('catalog-'+width);
- await click('detail-hyxi-q9');await shot('detail-'+width);await click('pick-hyxi-q9');await click('compare');await shot('compare-'+width);
+ await click('detail:demo-1');await shot('detail-'+width);await click('pick-demo-1');await click('compare');await shot('compare-'+width);
  await page.goto(base+'#chooser');await shot('chooser-'+width);
  for(let i=0;i<3;i++){await click('choice-Weet ik niet');await click('choice-next')}
  assert.match(await page.locator('main').innerText(),/Onvoldoende/);await shot('choice-result-'+width);

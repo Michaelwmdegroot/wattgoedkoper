@@ -23,3 +23,5 @@ wattgoedkoper-private/
 *.sql
 *.cnf
 engine/node_modules/
+
+!intelligence/migrations/*.sql

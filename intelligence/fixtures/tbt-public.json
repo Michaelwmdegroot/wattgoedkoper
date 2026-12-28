@@ -1,0 +1,8 @@
+{
+  "schema": "wi-tbt-public/1",
+  "version": "synthetic-1",
+  "rows": [
+    {"external_id":"101","sku":"DEMO-Q9-1","configuration_id":"demo-q9-one","price_minor":800000,"currency":"EUR","tax_basis":"incl","scope":"standard-installation","availability":"unknown","publication":"published","technical_review":"approved","commercial_review":"approved","release":"released","source_version":"synthetic-1","checked_at":"2026-12-28"},
+    {"external_id":"102","sku":"DEMO-Q9-2","configuration_id":"demo-q9-two","price_minor":900000,"currency":"EUR","tax_basis":"incl","scope":"standard-installation","availability":"unknown","publication":"draft","technical_review":"review","commercial_review":"review","release":"hold","source_version":"synthetic-1","checked_at":"2026-12-28"}
+  ]
+}
