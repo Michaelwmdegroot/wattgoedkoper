@@ -7,3 +7,5 @@ Documentanalyse blijft in de browser. Alleen een begrensd, gestructureerd rappor
 Deze route gebruikt geen externe analytics, OCR-diensten of productieontvangers. Browserdocumenten blijven tijdelijk in geheugen. Vernieuwen kan de analyse beëindigen. Fysieke verwijdering uit browser- of OS-geheugen wordt niet gegarandeerd.
 
 Productie vereist afzonderlijke goedkeuring van ontvangers, verwerkingsgrondslag, teksten, bewaartermijnen, autorisaties, sleutelbeheer en operationele opvolging. Bestaande productieconsentteksten zijn ongewijzigd.
+
+Optionele gebruiksmeting heeft een eigen standaard uitgeschakelde keuze. De server controleert toestemming per analysecode. Adviesconsent geeft geen toestemming voor analytics.

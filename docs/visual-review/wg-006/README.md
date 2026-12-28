@@ -12,3 +12,5 @@ Screenshots bevatten uitsluitend fictieve gegevens. De positieve vergelijking ge
 | Beheer | [1440](beheer-1440.png) | [390](beheer-390.png) |
 
 Start met `./wg006/start.sh` voor de interactieve review. Browserchecks gebruiken Playwright en lokaal geïnstalleerde browsers. Zie het QA-rapport voor opdrachten en beperkingen.
+
+WG-006.1 actualiseert de beelden met de canonieke rapportweergave en opgeslagen dossierdetails. Herstart lokaal met `./wg006/start.sh`. Zie [WG-006.1 QA](../../WG-006.1-QA-REPORT.md).

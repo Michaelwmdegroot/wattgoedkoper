@@ -23,6 +23,7 @@ function wg006_db(array $config): PDO {
   withdrawn_at VARCHAR(20), due_at VARCHAR(20) NOT NULL, FOREIGN KEY(id) REFERENCES leads(id) ON DELETE CASCADE)$suffix");
  $db->exec("CREATE TABLE IF NOT EXISTS wg006_history (id $serial,dossier_id $id NOT NULL, state VARCHAR(30) NOT NULL, at VARCHAR(20) NOT NULL, actor VARCHAR(20) NOT NULL,
   FOREIGN KEY(dossier_id) REFERENCES wg006_dossiers(id) ON DELETE CASCADE)$suffix");
+ $db->exec("CREATE TABLE IF NOT EXISTS wg006_revisions (dossier_id $id NOT NULL, revision VARCHAR(8) NOT NULL, payload $text NOT NULL, created_at VARCHAR(20) NOT NULL, PRIMARY KEY(dossier_id,revision), FOREIGN KEY(dossier_id) REFERENCES wg006_dossiers(id) ON DELETE CASCADE)$suffix");
  $db->exec("CREATE TABLE IF NOT EXISTS wg006_events (day VARCHAR(10) NOT NULL,event VARCHAR(40) NOT NULL,count INTEGER NOT NULL,PRIMARY KEY(day,event))$suffix");
  $db->exec("CREATE TABLE IF NOT EXISTS wg006_report_mocks (request_hash $hash PRIMARY KEY,created_at VARCHAR(20) NOT NULL)$suffix");
  return $db;
@@ -32,91 +33,97 @@ function wg006_event(PDO $db,string $event): void {
  $sql=wg_is_mysql($db)?'INSERT INTO wg006_events(day,event,count) VALUES(?,?,1) ON DUPLICATE KEY UPDATE count=count+1'
   :'INSERT INTO wg006_events(day,event,count) VALUES(?,?,1) ON CONFLICT(day,event) DO UPDATE SET count=count+1';
  $q=$db->prepare($sql);
- $q->execute([gmdate('Y-m-d'),$event]);
+ $q->execute([(new DateTimeImmutable('now',new DateTimeZone('Europe/Amsterdam')))->format('Y-m-d'),$event]);
 }
 function wg006_due(DateTimeImmutable $at): string {
  $local=$at->setTimezone(new DateTimeZone('Europe/Amsterdam'))->modify('+1 day');
  while((int)$local->format('N')>5)$local=$local->modify('+1 day');
  return $local->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z');
 }
+function wg006_revision(array $r): string {
+ unset($r['revision']);
+ $json=json_encode($r,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_LINE_TERMINATORS|JSON_THROW_ON_ERROR);
+ $h=2166136261;foreach(unpack('C*',$json) as $b){$h=(($h^$b)*16777619)&0xffffffff;}
+ return sprintf('%08x',$h);
+}
 function wg006_report(array $r): array {
  $fail=static fn()=>wg_fail(422,'REPORT_INVALID','Controleer de rapportgegevens.');
- if(($r['schema']??'')!=='wg-report/1'||!preg_match('/^[a-f0-9]{8}$/D',(string)($r['revision']??''))
-  ||!in_array($r['mode']??'', ['market','synthetic'],true)||($r['ruleVersion']??'')!=='wg-comparison/1.1'
+ if(($r['schema']??'')!=='wg-report/2'||($r['ruleVersion']??'')!=='wg-comparison/1.1'
+  ||!is_string($r['revision']??null)||!hash_equals(wg006_revision($r),$r['revision'])
+  ||!in_array($r['mode']??'', ['market','synthetic'],true)
   ||!is_string($r['referenceTime']??null)||!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/D',$r['referenceTime'])
   ||!is_array($r['offers']??null)||!array_is_list($r['offers'])||count($r['offers'])<1||count($r['offers'])>5)$fail();
+ $models=json_decode(file_get_contents(__DIR__.'/models.json'),true,512,JSON_THROW_ON_ERROR);
  $tech=['usable_kwh','nominal_kwh','inverter_kw','phase','ems','backup','expandable','warranty_years'];
  $statuses=['literal','derived','corrected','manual','unknown','conflict','uncertain','verified'];
+ $number=static function($v,$max=1000000)use($fail){if($v!==null&&(!(is_int($v)||is_float($v))||!is_finite((float)$v)||$v<0||$v>$max))$fail();return $v;};
+ $choice=static function($v,$list)use($fail){if($v!==null&&!in_array($v,$list,true))$fail();return $v;};
+ $integer=static function($v,$max=10000000000)use($number,$fail){$number($v,$max);if($v!==null&&!is_int($v))$fail();return $v;};
  $offers=[];
  foreach($r['offers'] as $i=>$o){
-  if(($o['id']??null)!==$i+1||!in_array($o['source']??'', ['manual','document'],true))$fail();
+  if(($o['id']??null)!==$i+1)$fail();
+  $model=$choice($o['model']??null,$models);
+  $config=$o['configuration']??null;
+  if($config!==null&&($r['mode']!=='synthetic'||!is_string($config)||!preg_match('/^(?:demo-[a-z0-9-]+|cmp-Q[1-9])$/D',$config)))$fail();
   $t=[];foreach($tech as $k){
-   $f=$o['technical'][$k]??null;$v=$f['value']??null;$s=$f['status']??'';
-   if(!in_array($s,$statuses,true)||($v!==null&&!(is_int($v)||is_float($v))&&!in_array($v,['included','supported','optional','absent'],true))
-    ||(is_numeric($v)&&(!is_finite((float)$v)||$v<0||$v>100000)))$fail();
-   $original=$f['original']??null;
-   if($original!==null&&!is_int($original)&&!is_float($original)&&!in_array($original,['included','supported','optional','absent'],true))$fail();
-   if(is_numeric($original)&&($original<0||$original>100000))$fail();
-   $page=$f['page']??null;if($page!==null&&(!is_int($page)||$page<1||$page>50))$fail();
-   $t[$k]=['value'=>$v,'status'=>$s,'original'=>$original,'page'=>$page];
+   $f=$o['technical'][$k]??null;if(!is_array($f)||!in_array($f['status']??'', $statuses,true))$fail();
+   foreach(['value','original'] as $field){$v=$f[$field]??null;if(is_numeric($v)&&!is_string($v))$number($v,100000);else $choice($v,['included','supported','optional','absent']);}
+   $page=$integer($f['page']??null,50);if($page===0)$fail();
+   $t[$k]=['value'=>$f['value']??null,'status'=>$f['status'],'original'=>$f['original']??null,'page'=>$page];
   }
-  $p=$o['price']['totalInclMinor']??null;$basis=$o['price']['basis']??'';
-  if(($p!==null&&(!is_int($p)||$p<0||$p>10000000000))||!in_array($basis,['confirmed','unknown'],true))$fail();
-  $model=$o['model']??null;
-  if($model!==null&&(!is_string($model)||!preg_match('/^(?:HYXI|AlphaESS|Sigenergy|Demo) (?:AURA Q9|Q9|SMILE|SigenStor|HomeCell 9)$/iD',$model)))$fail();
-  $observed=$o['price']['observedMinor']??null;$tax=$o['price']['taxBasis']??'unknown';
-  if(($observed!==null&&(!is_int($observed)||$observed<0||$observed>10000000000))||!in_array($tax,['incl','excl','unknown'],true))$fail();
-  $scope=$o['installation']??[];$type=$scope['type']??null;
-  if($type!==null&&!in_array($type,['material','standard-installation'],true))$fail();
-  $inc=array_values(array_intersect(['Materiaal','Plaatsing','Inbedrijfstelling','Meterkastwerk','Bekabeling'],is_array($scope['inclusions']??null)?$scope['inclusions']:[]));
-  $exc=array_values(array_intersect(['Meterkastverzwaring','Bouwkundig werk','Extra bekabeling'],is_array($scope['exclusions']??null)?$scope['exclusions']:[]));
-  $w=$o['warranty']??[];$coverage=$w['coverage']??null;
-  if($coverage!==null&&!in_array($coverage,['product','product-installation'],true))$fail();
-  $warranty=['coverage'=>$coverage,'conditions'=>in_array('standaard',is_array($w['conditions']??null)?$w['conditions']:[],true)?['standaard']:[],
-   'exclusions'=>in_array('installatiefouten',is_array($w['exclusions']??null)?$w['exclusions']:[],true)?['installatiefouten']:[]];
-  $offers[]=['id'=>$i+1,'model'=>$model,'warranty'=>$warranty,'technical'=>$t,'price'=>['totalInclMinor'=>$p,'basis'=>$basis,'observedMinor'=>$observed,'taxBasis'=>$tax],
-   'installation'=>['type'=>$type,'inclusions'=>$inc,'exclusions'=>$exc],'source'=>$o['source']];
+  $p=$o['price']??[];
+  foreach(['validUntil','checkedAt'] as $k)if(($p[$k]??null)!==null&&(!is_string($p[$k])||!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/D',$p[$k])))$fail();
+  $price=['totalInclMinor'=>$integer($p['totalInclMinor']??null),'basis'=>$choice($p['basis']??null,['confirmed','unknown']),
+   'observedMinor'=>$integer($p['observedMinor']??null),'taxBasis'=>$choice($p['taxBasis']??null,['incl','excl','unknown']),
+   'vatBps'=>$integer($p['vatBps']??null,10000),'oneOffMinor'=>$integer($p['oneOffMinor']??null),
+   'oneOffBasis'=>$choice($p['oneOffBasis']??null,['included','extra','unknown']),'recurringMinor'=>$integer($p['recurringMinor']??null),
+   'validUntil'=>$p['validUntil']??null,'checkedAt'=>$p['checkedAt']??null];
+  $scope=$o['installation']??[];$w=$o['warranty']??[];
+  $subset=static function($v,$allowed)use($fail){if(!is_array($v)||array_diff($v,$allowed))$fail();return array_values($v);};
+  $offers[]=['id'=>$i+1,'model'=>$model,'configuration'=>$config,'technical'=>$t,'price'=>$price,
+   'warranty'=>['coverage'=>$choice($w['coverage']??null,['product','product-installation']),
+   'conditions'=>$subset($w['conditions']??[],['standaard']),'exclusions'=>$subset($w['exclusions']??[],['installatiefouten'])],
+   'installation'=>['type'=>$choice($scope['type']??null,['material','standard-installation']),
+   'inclusions'=>$subset($scope['inclusions']??[],['Materiaal','Plaatsing','Inbedrijfstelling','Meterkastwerk','Bekabeling']),
+   'exclusions'=>$subset($scope['exclusions']??[],['Meterkastverzwaring','Bouwkundig werk','Extra bekabeling'])],
+   'source'=>$choice($o['source']??null,['manual','document'])];
  }
- $s=$r['situation']??[];$situation=[];
- foreach(['phase'=>['1','3'],'goal'=>['self-use','backup','dynamic'],'solar'=>['yes','no']] as $k=>$allowed){
-  $v=$s[$k]??null;if($v!==null&&!in_array($v,$allowed,true))$fail();$situation[$k]=$v;
- }
- foreach(['annual','generation','export'] as $k){
-  $v=$s[$k]??null;if($v!==null&&(!(is_int($v)||is_float($v))||$v<0||$v>1000000))$fail();$situation[$k]=$v;
- }
- $interval=$s['interval']??null;$situation['interval']=null;
- if($interval!==null){
-  if(!is_array($interval))$fail();$iv=[];
-  foreach(['available','demand','hours'] as $k){$v=$interval[$k]??null;if($v!==null&&(!(is_int($v)||is_float($v))||$v<0||$v>1000000))$fail();$iv[$k]=$v;}
-  $situation['interval']=$iv;
- }
- $results=[];$allowed=['attractive','cheaper-equivalent','cheaper-different','parity','expert','insufficient'];
- foreach(($r['results']??[]) as $i=>$v){
-  if($i>=count($offers)||($v['id']??null)!==$i+1||!in_array($v['conclusion']??'',$allowed,true)||!is_array($v['missing']??null))$fail();
-  $missing=array_values(array_intersect($tech,$v['missing']));$alts=[];
-  foreach(($v['alternatives']??[]) as $a){
-   // No market alternatives enter local dossiers while G2 is open.
-   if($r['mode']!=='synthetic'||count($alts)>=3||!preg_match('/^price-Q[1-9]$/D',(string)($a['id']??''))||!is_int($a['amountMinor']??null)||$a['amountMinor']<0)$fail();
-   $alts[]=['id'=>$a['id'],'amountMinor'=>$a['amountMinor']];
-  }
+ $s=$r['situation']??[];$situation=['phase'=>$choice($s['phase']??null,['1','3']),'goal'=>$choice($s['goal']??null,['self-use','backup','dynamic']),
+  'solar'=>$choice($s['solar']??null,['yes','no']),'annual'=>$number($s['annual']??null),'generation'=>$number($s['generation']??null),'export'=>$number($s['export']??null),'interval'=>null];
+ if(($s['interval']??null)!==null){$situation['interval']=[];foreach(['available','demand','hours'] as $k)$situation['interval'][$k]=$number($s['interval'][$k]??null);}
+ $results=[];foreach(($r['results']??[]) as $i=>$v){
+  if($i>=count($offers)||($v['id']??null)!==$i+1||!in_array($v['conclusion']??'',['attractive','cheaper-equivalent','cheaper-different','parity','expert','insufficient'],true))$fail();
   if($r['mode']==='market'&&!in_array($v['conclusion'],['expert','insufficient'],true))$fail();
-  $attention=array_values(array_intersect(['phase','backup','conflict'],is_array($v['attention']??null)?$v['attention']:[]));
-  $results[]=['id'=>$i+1,'conclusion'=>$v['conclusion'],'missing'=>$missing,'attention'=>$attention,'alternatives'=>$alts];
+  $alts=[];foreach(($v['alternatives']??[]) as $a){
+   if($r['mode']!=='synthetic'||count($alts)>=3||!preg_match('/^price-Q[1-9]$/D',(string)($a['id']??'')))$fail();
+   $alts[]=['id'=>$a['id'],'amountMinor'=>$integer($a['amountMinor']??null)];
+  }
+  $levels=$v['levels']??[];$validLevels=['identity'=>['Gevalideerd','Onbevestigd'],'technical'=>['Gevalideerd','Bronwaarden zonder volledige validatie'],
+   'price'=>['Prijsbasis bevestigd','Onvoldoende bevestigd'],'equivalence'=>['Per alternatief gecontroleerd','Onvoldoende onderbouwd'],'availability'=>['Gevalideerd','Onbevestigd']];
+  $cleanLevels=[];foreach($validLevels as $k=>$values)$cleanLevels[$k]=$choice($levels[$k]??null,$values);
+  $results[]=['id'=>$i+1,'conclusion'=>$v['conclusion'],'missing'=>$subset($v['missing']??[],$tech),
+   'attention'=>$subset($v['attention']??[],['phase','backup','conflict']),'alternatives'=>$alts,
+   'strengths'=>$subset($v['strengths']??[],$tech),'levels'=>$cleanLevels,'questions'=>$subset($v['questions']??[],['missing','expert','price'])];
  }
  if(count($results)!==count($offers))$fail();
  $pairs=[];foreach(($r['pairs']??[]) as $p){
-  if(count($pairs)>=10||!is_int($p['left']??null)||!is_int($p['right']??null)||$p['left']<1||$p['right']>count($offers)||!is_bool($p['comparable']??null)
-   ||(($p['differenceMinor']??null)!==null&&(!is_int($p['differenceMinor'])||$p['differenceMinor']<0)))$fail();
-  $pairs[]=array_intersect_key($p,array_flip(['left','right','comparable','differenceMinor']));
+  $l=$p['left']??0;$h=$p['right']??0;
+  if(!is_int($l)||!is_int($h)||$l<1||$h<=$l||$h>count($offers)||count($pairs)>=10||!is_bool($p['comparable']??null))$fail();
+  $pairs[]=['left'=>$l,'right'=>$h,'comparable'=>$p['comparable'],'differenceMinor'=>$integer($p['differenceMinor']??null)];
  }
- $capacity=[];foreach(($r['capacity']??[]) as $c){
-  if(count($capacity)>=count($offers)||!is_int($c['id']??null)||!in_array($c['status']??'',['limited','indicative'],true))$fail();
-  foreach(['usable','nominal'] as $k)if(($c[$k]??null)!==null&&(!is_numeric($c[$k])||$c[$k]<0||$c[$k]>100000))$fail();
-  $capacity[]=array_intersect_key($c,array_flip(['id','status','usable','nominal']));
+ if(count($pairs)!==count($offers)*(count($offers)-1)/2)$fail();
+ $capacity=[];foreach(($r['capacity']??[]) as $i=>$c){
+  if(($c['id']??null)!==$i+1||!in_array($c['status']??'',['limited','indicative'],true))$fail();
+  $capacity[]=['id'=>$i+1,'status'=>$c['status'],'usable'=>$number($c['usable']??null),'nominal'=>$number($c['nominal']??null),'ceiling'=>$number($c['ceiling']??null)];
  }
- return ['schema'=>$r['schema'],'ruleVersion'=>$r['ruleVersion'],'referenceTime'=>$r['referenceTime'],'mode'=>$r['mode'],
+ if(count($capacity)!==count($offers))$fail();
+ $out=['schema'=>$r['schema'],'ruleVersion'=>$r['ruleVersion'],'referenceTime'=>$r['referenceTime'],'mode'=>$r['mode'],
   'situation'=>$situation,'offers'=>$offers,'results'=>$results,'pairs'=>$pairs,'capacity'=>$capacity,
+  'guidance'=>['goal'=>$choice($r['guidance']['goal']??null,['self-use','backup','dynamic']),'needsInterval'=>(bool)($r['guidance']['needsInterval']??true)],
   'limitations'=>['Geen volledige marktvergelijking.','Controleer aansluiting, installatie en garantie met de installateur.'],'revision'=>$r['revision']];
+ // Reject extra or noncanonical fields instead of retaining arbitrary input.
+ if($out!==$r)$fail();
+ return $out;
 }
 function wg006_create(PDO $db,array $config,array $input,string $session): array {
  if(($input['consent']??null)!==true||($input['consentVersion']??'')!==WG006_CONSENT)wg_fail(422,'CONSENT_REQUIRED','Bevestig de vrijwillige adviesaanvraag.');
@@ -139,7 +146,7 @@ function wg006_create(PDO $db,array $config,array $input,string $session): array
   // Existing NIVO envelope is reused only with an injected, non-network mock.
   $lead=wg_validate_lead(['idempotencyKey'=>$key,'name'=>$name,'phone'=>$phone,'email'=>$email,'consent'=>true,
    'consentVersion'=>WG_CONSENT_VERSION,'partner'=>'nivo','interests'=>['battery'],'summary'=>['modelVersion'=>'wg-report-1']]);
-  unset($lead['idempotencyKey']);$lead['acceptedAt']=$now;
+  unset($lead['idempotencyKey']);$lead['acceptedAt']=$now;$lead['consentText']='Lokale WG-006-demo, uitsluitend fictieve adviesaanvraag.';
   $q=$db->prepare('INSERT INTO leads(id,idempotency_hash,request_hash,created_at,updated_at,status,partner,payload,consent_version) VALUES(?,?,?,?,?,?,?,?,?)');
   $q->execute([$id,$hash,$request,$now,$now,'new','nivo',wg_encrypt($lead,$config),WG_CONSENT_VERSION]);
   $payload=['contact'=>['name'=>$name,'phone'=>$phone,'email'=>$email],'report'=>$report,
@@ -147,10 +154,24 @@ function wg006_create(PDO $db,array $config,array $input,string $session): array
   $q=$db->prepare('INSERT INTO wg006_dossiers(id,report_revision,payload,owner_hash,state,consent_at,due_at) VALUES(?,?,?,?,?,?,?)');
   $q->execute([$id,$report['revision'],wg_encrypt($payload,$config),$owner,'new',$now,wg006_due(new DateTimeImmutable($now))]);
   $q=$db->prepare('INSERT INTO wg006_history(dossier_id,state,at,actor) VALUES(?,?,?,?)');$q->execute([$id,'new',$now,'consumer']);
-  wg_delivery_enqueue($db,$id,$now);wg006_event($db,'advice_requested');$db->commit();
+  $db->prepare('INSERT INTO wg006_revisions(dossier_id,revision,payload,created_at) VALUES(?,?,?,?)')->execute([$id,$report['revision'],wg_encrypt($report,$config),$now]);
+  wg_delivery_enqueue($db,$id,$now);$db->commit();
   return ['id'=>$id,'replayed'=>false];
  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
 }
+function wg006_revisions(PDO $db,array $config,string $id): array {
+ $q=$db->prepare('SELECT revision,payload,created_at FROM wg006_revisions WHERE dossier_id=? ORDER BY created_at,revision');$q->execute([$id]);
+ return array_map(static fn($r)=>['revision'=>$r['revision'],'createdAt'=>$r['created_at'],'report'=>wg_decrypt($r['payload'],$config)],$q->fetchAll());
+}
 function wg006_mock(PDO $db,array $config): array {
- return wg_delivery_process($db,$config,10,static fn(array $envelope)=>['kind'=>'ack','reference'=>'MOCK-'.$envelope['requestId']]);
+ return wg_delivery_process($db,$config,10,static function(array $envelope)use($db,$config){
+  $id=$envelope['requestId'];
+  $q=$db->prepare("SELECT d.payload,d.report_revision FROM wg006_dossiers d JOIN leads l ON l.id=d.id WHERE d.id=? AND d.withdrawn_at IS NULL AND l.status NOT IN ('closed','sold','unqualified')");
+  $q->execute([$id]);$row=$q->fetch();
+  if(!$row)return ['kind'=>'fail','error'=>'INVALID_CONSENT'];
+  $payload=wg_decrypt($row['payload'],$config);
+  if(($payload['consent']['version']??'')!==WG006_CONSENT||($payload['report']['revision']??'')!==$row['report_revision'])return ['kind'=>'fail','error'=>'INVALID_CONSENT'];
+  // Reference and revision only. The authorized local advisor opens the protected dossier.
+  return ['kind'=>'ack','reference'=>'MOCK-'.$id.'-'.$row['report_revision']];
+ });
 }

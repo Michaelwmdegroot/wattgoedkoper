@@ -1,0 +1,757 @@
+{
+  "schema": "wg-report/2",
+  "ruleVersion": "wg-comparison/1.1",
+  "referenceTime": "2026-12-28T12:00:00.000Z",
+  "mode": "synthetic",
+  "situation": {
+    "phase": "1",
+    "goal": "self-use",
+    "solar": "yes",
+    "annual": 3500,
+    "generation": null,
+    "export": 1200,
+    "interval": null
+  },
+  "offers": [
+    {
+      "id": 1,
+      "model": null,
+      "configuration": null,
+      "technical": {
+        "usable_kwh": {
+          "value": 8.6,
+          "status": "verified",
+          "original": 8.6,
+          "page": null
+        },
+        "nominal_kwh": {
+          "value": 9.04,
+          "status": "verified",
+          "original": 9.04,
+          "page": null
+        },
+        "inverter_kw": {
+          "value": 5,
+          "status": "verified",
+          "original": 5,
+          "page": null
+        },
+        "phase": {
+          "value": 1,
+          "status": "verified",
+          "original": 1,
+          "page": null
+        },
+        "ems": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "backup": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "expandable": {
+          "value": "absent",
+          "status": "verified",
+          "original": "absent",
+          "page": null
+        },
+        "warranty_years": {
+          "value": 10,
+          "status": "verified",
+          "original": 10,
+          "page": null
+        }
+      },
+      "price": {
+        "totalInclMinor": 800000,
+        "basis": "confirmed",
+        "observedMinor": 800000,
+        "taxBasis": "incl",
+        "vatBps": null,
+        "oneOffMinor": 0,
+        "oneOffBasis": "included",
+        "recurringMinor": 0,
+        "validUntil": null,
+        "checkedAt": "2026-12-28T12:00:00.000Z"
+      },
+      "warranty": {
+        "coverage": "product",
+        "conditions": [
+          "standaard"
+        ],
+        "exclusions": [
+          "installatiefouten"
+        ]
+      },
+      "installation": {
+        "type": "standard-installation",
+        "inclusions": [
+          "Materiaal",
+          "Plaatsing",
+          "Inbedrijfstelling"
+        ],
+        "exclusions": [
+          "Meterkastverzwaring"
+        ]
+      },
+      "source": "document"
+    },
+    {
+      "id": 2,
+      "model": null,
+      "configuration": null,
+      "technical": {
+        "usable_kwh": {
+          "value": 8.6,
+          "status": "verified",
+          "original": 8.6,
+          "page": null
+        },
+        "nominal_kwh": {
+          "value": 9.04,
+          "status": "verified",
+          "original": 9.04,
+          "page": null
+        },
+        "inverter_kw": {
+          "value": 5,
+          "status": "verified",
+          "original": 5,
+          "page": null
+        },
+        "phase": {
+          "value": 1,
+          "status": "verified",
+          "original": 1,
+          "page": null
+        },
+        "ems": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "backup": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "expandable": {
+          "value": "absent",
+          "status": "verified",
+          "original": "absent",
+          "page": null
+        },
+        "warranty_years": {
+          "value": 10,
+          "status": "verified",
+          "original": 10,
+          "page": null
+        }
+      },
+      "price": {
+        "totalInclMinor": 825000,
+        "basis": "confirmed",
+        "observedMinor": 825000,
+        "taxBasis": "incl",
+        "vatBps": null,
+        "oneOffMinor": 0,
+        "oneOffBasis": "included",
+        "recurringMinor": 0,
+        "validUntil": null,
+        "checkedAt": "2026-12-28T12:00:00.000Z"
+      },
+      "warranty": {
+        "coverage": "product",
+        "conditions": [
+          "standaard"
+        ],
+        "exclusions": [
+          "installatiefouten"
+        ]
+      },
+      "installation": {
+        "type": "standard-installation",
+        "inclusions": [
+          "Materiaal",
+          "Plaatsing",
+          "Inbedrijfstelling"
+        ],
+        "exclusions": [
+          "Meterkastverzwaring"
+        ]
+      },
+      "source": "document"
+    },
+    {
+      "id": 3,
+      "model": null,
+      "configuration": null,
+      "technical": {
+        "usable_kwh": {
+          "value": 8.6,
+          "status": "verified",
+          "original": 8.6,
+          "page": null
+        },
+        "nominal_kwh": {
+          "value": 9.04,
+          "status": "verified",
+          "original": 9.04,
+          "page": null
+        },
+        "inverter_kw": {
+          "value": 5,
+          "status": "verified",
+          "original": 5,
+          "page": null
+        },
+        "phase": {
+          "value": 1,
+          "status": "verified",
+          "original": 1,
+          "page": null
+        },
+        "ems": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "backup": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "expandable": {
+          "value": "absent",
+          "status": "verified",
+          "original": "absent",
+          "page": null
+        },
+        "warranty_years": {
+          "value": 10,
+          "status": "verified",
+          "original": 10,
+          "page": null
+        }
+      },
+      "price": {
+        "totalInclMinor": 850000,
+        "basis": "confirmed",
+        "observedMinor": 850000,
+        "taxBasis": "incl",
+        "vatBps": null,
+        "oneOffMinor": 0,
+        "oneOffBasis": "included",
+        "recurringMinor": 0,
+        "validUntil": null,
+        "checkedAt": "2026-12-28T12:00:00.000Z"
+      },
+      "warranty": {
+        "coverage": "product",
+        "conditions": [
+          "standaard"
+        ],
+        "exclusions": [
+          "installatiefouten"
+        ]
+      },
+      "installation": {
+        "type": "standard-installation",
+        "inclusions": [
+          "Materiaal",
+          "Plaatsing",
+          "Inbedrijfstelling"
+        ],
+        "exclusions": [
+          "Meterkastverzwaring"
+        ]
+      },
+      "source": "document"
+    },
+    {
+      "id": 4,
+      "model": null,
+      "configuration": null,
+      "technical": {
+        "usable_kwh": {
+          "value": 8.6,
+          "status": "verified",
+          "original": 8.6,
+          "page": null
+        },
+        "nominal_kwh": {
+          "value": 9.04,
+          "status": "verified",
+          "original": 9.04,
+          "page": null
+        },
+        "inverter_kw": {
+          "value": 5,
+          "status": "verified",
+          "original": 5,
+          "page": null
+        },
+        "phase": {
+          "value": 1,
+          "status": "verified",
+          "original": 1,
+          "page": null
+        },
+        "ems": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "backup": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "expandable": {
+          "value": "absent",
+          "status": "verified",
+          "original": "absent",
+          "page": null
+        },
+        "warranty_years": {
+          "value": 10,
+          "status": "verified",
+          "original": 10,
+          "page": null
+        }
+      },
+      "price": {
+        "totalInclMinor": 875000,
+        "basis": "confirmed",
+        "observedMinor": 875000,
+        "taxBasis": "incl",
+        "vatBps": null,
+        "oneOffMinor": 0,
+        "oneOffBasis": "included",
+        "recurringMinor": 0,
+        "validUntil": null,
+        "checkedAt": "2026-12-28T12:00:00.000Z"
+      },
+      "warranty": {
+        "coverage": "product",
+        "conditions": [
+          "standaard"
+        ],
+        "exclusions": [
+          "installatiefouten"
+        ]
+      },
+      "installation": {
+        "type": "standard-installation",
+        "inclusions": [
+          "Materiaal",
+          "Plaatsing",
+          "Inbedrijfstelling"
+        ],
+        "exclusions": [
+          "Meterkastverzwaring"
+        ]
+      },
+      "source": "document"
+    },
+    {
+      "id": 5,
+      "model": null,
+      "configuration": null,
+      "technical": {
+        "usable_kwh": {
+          "value": 8.6,
+          "status": "verified",
+          "original": 8.6,
+          "page": null
+        },
+        "nominal_kwh": {
+          "value": 9.04,
+          "status": "verified",
+          "original": 9.04,
+          "page": null
+        },
+        "inverter_kw": {
+          "value": 5,
+          "status": "verified",
+          "original": 5,
+          "page": null
+        },
+        "phase": {
+          "value": 1,
+          "status": "verified",
+          "original": 1,
+          "page": null
+        },
+        "ems": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "backup": {
+          "value": "included",
+          "status": "verified",
+          "original": "included",
+          "page": null
+        },
+        "expandable": {
+          "value": "absent",
+          "status": "verified",
+          "original": "absent",
+          "page": null
+        },
+        "warranty_years": {
+          "value": 10,
+          "status": "verified",
+          "original": 10,
+          "page": null
+        }
+      },
+      "price": {
+        "totalInclMinor": 900000,
+        "basis": "confirmed",
+        "observedMinor": 900000,
+        "taxBasis": "incl",
+        "vatBps": null,
+        "oneOffMinor": 0,
+        "oneOffBasis": "included",
+        "recurringMinor": 0,
+        "validUntil": null,
+        "checkedAt": "2026-12-28T12:00:00.000Z"
+      },
+      "warranty": {
+        "coverage": "product",
+        "conditions": [
+          "standaard"
+        ],
+        "exclusions": [
+          "installatiefouten"
+        ]
+      },
+      "installation": {
+        "type": "standard-installation",
+        "inclusions": [
+          "Materiaal",
+          "Plaatsing",
+          "Inbedrijfstelling"
+        ],
+        "exclusions": [
+          "Meterkastverzwaring"
+        ]
+      },
+      "source": "document"
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "conclusion": "cheaper-equivalent",
+      "missing": [],
+      "attention": [],
+      "alternatives": [
+        {
+          "id": "price-Q1",
+          "amountMinor": 700000
+        },
+        {
+          "id": "price-Q2",
+          "amountMinor": 950000
+        },
+        {
+          "id": "price-Q3",
+          "amountMinor": 980000
+        }
+      ],
+      "strengths": [
+        "usable_kwh",
+        "nominal_kwh",
+        "inverter_kw",
+        "phase",
+        "ems",
+        "backup",
+        "expandable",
+        "warranty_years"
+      ],
+      "levels": {
+        "identity": "Gevalideerd",
+        "technical": "Gevalideerd",
+        "price": "Prijsbasis bevestigd",
+        "equivalence": "Per alternatief gecontroleerd",
+        "availability": "Gevalideerd"
+      },
+      "questions": []
+    },
+    {
+      "id": 2,
+      "conclusion": "cheaper-equivalent",
+      "missing": [],
+      "attention": [],
+      "alternatives": [
+        {
+          "id": "price-Q1",
+          "amountMinor": 700000
+        },
+        {
+          "id": "price-Q2",
+          "amountMinor": 950000
+        },
+        {
+          "id": "price-Q3",
+          "amountMinor": 980000
+        }
+      ],
+      "strengths": [
+        "usable_kwh",
+        "nominal_kwh",
+        "inverter_kw",
+        "phase",
+        "ems",
+        "backup",
+        "expandable",
+        "warranty_years"
+      ],
+      "levels": {
+        "identity": "Gevalideerd",
+        "technical": "Gevalideerd",
+        "price": "Prijsbasis bevestigd",
+        "equivalence": "Per alternatief gecontroleerd",
+        "availability": "Gevalideerd"
+      },
+      "questions": []
+    },
+    {
+      "id": 3,
+      "conclusion": "cheaper-equivalent",
+      "missing": [],
+      "attention": [],
+      "alternatives": [
+        {
+          "id": "price-Q1",
+          "amountMinor": 700000
+        },
+        {
+          "id": "price-Q2",
+          "amountMinor": 950000
+        },
+        {
+          "id": "price-Q3",
+          "amountMinor": 980000
+        }
+      ],
+      "strengths": [
+        "usable_kwh",
+        "nominal_kwh",
+        "inverter_kw",
+        "phase",
+        "ems",
+        "backup",
+        "expandable",
+        "warranty_years"
+      ],
+      "levels": {
+        "identity": "Gevalideerd",
+        "technical": "Gevalideerd",
+        "price": "Prijsbasis bevestigd",
+        "equivalence": "Per alternatief gecontroleerd",
+        "availability": "Gevalideerd"
+      },
+      "questions": []
+    },
+    {
+      "id": 4,
+      "conclusion": "cheaper-equivalent",
+      "missing": [],
+      "attention": [],
+      "alternatives": [
+        {
+          "id": "price-Q1",
+          "amountMinor": 700000
+        },
+        {
+          "id": "price-Q2",
+          "amountMinor": 950000
+        },
+        {
+          "id": "price-Q3",
+          "amountMinor": 980000
+        }
+      ],
+      "strengths": [
+        "usable_kwh",
+        "nominal_kwh",
+        "inverter_kw",
+        "phase",
+        "ems",
+        "backup",
+        "expandable",
+        "warranty_years"
+      ],
+      "levels": {
+        "identity": "Gevalideerd",
+        "technical": "Gevalideerd",
+        "price": "Prijsbasis bevestigd",
+        "equivalence": "Per alternatief gecontroleerd",
+        "availability": "Gevalideerd"
+      },
+      "questions": []
+    },
+    {
+      "id": 5,
+      "conclusion": "cheaper-equivalent",
+      "missing": [],
+      "attention": [],
+      "alternatives": [
+        {
+          "id": "price-Q1",
+          "amountMinor": 700000
+        },
+        {
+          "id": "price-Q2",
+          "amountMinor": 950000
+        },
+        {
+          "id": "price-Q3",
+          "amountMinor": 980000
+        }
+      ],
+      "strengths": [
+        "usable_kwh",
+        "nominal_kwh",
+        "inverter_kw",
+        "phase",
+        "ems",
+        "backup",
+        "expandable",
+        "warranty_years"
+      ],
+      "levels": {
+        "identity": "Gevalideerd",
+        "technical": "Gevalideerd",
+        "price": "Prijsbasis bevestigd",
+        "equivalence": "Per alternatief gecontroleerd",
+        "availability": "Gevalideerd"
+      },
+      "questions": []
+    }
+  ],
+  "pairs": [
+    {
+      "left": 1,
+      "right": 2,
+      "comparable": true,
+      "differenceMinor": 25000
+    },
+    {
+      "left": 1,
+      "right": 3,
+      "comparable": true,
+      "differenceMinor": 50000
+    },
+    {
+      "left": 1,
+      "right": 4,
+      "comparable": true,
+      "differenceMinor": 75000
+    },
+    {
+      "left": 1,
+      "right": 5,
+      "comparable": true,
+      "differenceMinor": 100000
+    },
+    {
+      "left": 2,
+      "right": 3,
+      "comparable": true,
+      "differenceMinor": 25000
+    },
+    {
+      "left": 2,
+      "right": 4,
+      "comparable": true,
+      "differenceMinor": 50000
+    },
+    {
+      "left": 2,
+      "right": 5,
+      "comparable": true,
+      "differenceMinor": 75000
+    },
+    {
+      "left": 3,
+      "right": 4,
+      "comparable": true,
+      "differenceMinor": 25000
+    },
+    {
+      "left": 3,
+      "right": 5,
+      "comparable": true,
+      "differenceMinor": 50000
+    },
+    {
+      "left": 4,
+      "right": 5,
+      "comparable": true,
+      "differenceMinor": 25000
+    }
+  ],
+  "capacity": [
+    {
+      "id": 1,
+      "status": "limited",
+      "usable": 8.6,
+      "nominal": 9.04,
+      "ceiling": null
+    },
+    {
+      "id": 2,
+      "status": "limited",
+      "usable": 8.6,
+      "nominal": 9.04,
+      "ceiling": null
+    },
+    {
+      "id": 3,
+      "status": "limited",
+      "usable": 8.6,
+      "nominal": 9.04,
+      "ceiling": null
+    },
+    {
+      "id": 4,
+      "status": "limited",
+      "usable": 8.6,
+      "nominal": 9.04,
+      "ceiling": null
+    },
+    {
+      "id": 5,
+      "status": "limited",
+      "usable": 8.6,
+      "nominal": 9.04,
+      "ceiling": null
+    }
+  ],
+  "guidance": {
+    "goal": "self-use",
+    "needsInterval": true
+  },
+  "limitations": [
+    "Geen volledige marktvergelijking.",
+    "Controleer aansluiting, installatie en garantie met de installateur."
+  ],
+  "revision": "b235a66d"
+}

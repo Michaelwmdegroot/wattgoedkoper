@@ -8,16 +8,20 @@ try{
  if(getenv('WG006_TEST_MYSQL_SOCKET')){
  $c['database']=['driver'=>'mysql','host'=>'localhost','name'=>'wattgoedkoper_ci','user'=>'wattgoedkoper_ci','password'=>'ci-password-not-a-secret'];
  }
- $db=wg006_db($c);$tech=[];foreach(['usable_kwh','nominal_kwh','inverter_kw','phase','ems','backup','expandable','warranty_years'] as $k)$tech[$k]=['value'=>null,'status'=>'unknown','original'=>null,'page'=>null];
- $r=['schema'=>'wg-report/1','ruleVersion'=>'wg-comparison/1.1','referenceTime'=>'2026-12-28T12:00:00.000Z','revision'=>'1234abcd','mode'=>'market','situation'=>[],
- 'offers'=>[['id'=>1,'source'=>'manual','model'=>null,'technical'=>$tech,'price'=>['totalInclMinor'=>null,'basis'=>'unknown']]],
- 'results'=>[['id'=>1,'conclusion'=>'insufficient','missing'=>array_keys($tech),'alternatives'=>[]]],'pairs'=>[],'capacity'=>[['id'=>1,'status'=>'limited','usable'=>null,'nominal'=>null]]];
+ $db=wg006_db($c);
+ $r=json_decode(file_get_contents(__DIR__.'/report-fixture.json'),true,512,JSON_THROW_ON_ERROR);
  $input=['key'=>'12345678-1234-1234-1234-123456789abc','consent'=>true,'consentVersion'=>WG006_CONSENT,'name'=>'Demo Consument','phone'=>'+31000000000','email'=>'','report'=>$r];
+ check6(wg006_report($r)===$r,'canonical round trip');
+ $tamper=$r;$tamper['offers'][0]['model']='private@example.test';$tamper['revision']=wg006_revision($tamper);
+ try{wg006_report($tamper);throw new RuntimeException('uncontrolled model accepted');}catch(WgHttpError $e){check6($e->status===422,'model rejection');}
+ $tamper=$r;$tamper['offers'][0]['price']['observedMinor']++;
+ try{wg006_report($tamper);throw new RuntimeException('invalid revision accepted');}catch(WgHttpError $e){check6($e->status===422,'revision rejection');}
  $a=wg006_create($db,$c,$input,'session-a');$b=wg006_create($db,$c,$input,'session-a');
+ check6(count(wg006_revisions($db,$c,$a['id']))===1,'stored revision');
  check6($a['id']===$b['id']&&$b['replayed'],'idempotency');
  check6((int)$db->query('SELECT COUNT(*) FROM wg006_dossiers')->fetchColumn()===1,'single dossier');
  check6(!str_contains($db->query('SELECT payload FROM wg006_dossiers')->fetchColumn(),'Demo Consument'),'encrypted');
- $input['report']['revision']='abcdef12';
+ $input['report']['offers'][0]['price']['observedMinor']++;$input['report']['revision']=wg006_revision($input['report']);
  try{wg006_create($db,$c,$input,'session-a');throw new RuntimeException('conflict accepted');}catch(WgHttpError $e){check6($e->status===409,'conflict');}
  $m=wg006_mock($db,$c);check6($m['acknowledged']===1,'mock outbox');
  check6(wg006_mock($db,$c)['attempted']===0,'no duplicate delivery');

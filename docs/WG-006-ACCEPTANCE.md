@@ -1,9 +1,7 @@
-# WG-006 — Acceptatie
+# WG-006.1 — Acceptatie
 
-Beoogde status: WG-006 — READY FOR EXPERT DOSSIER & COMMERCIAL FLOW ACCEPTANCE, uitsluitend voor lokale technische beoordeling. Eigenaaracceptatie en commerciële datavrijgave G2 blijven OPEN.
+**READY FOR FINAL TECHNICAL ACCEPTANCE** voor de lokale, synthetische omgeving. Eigenaaracceptatie en G2 commerciële datavrijgave blijven OPEN.
 
-Start `./wg006/start.sh`. Gebruik de consument- en beheer-URL uit de terminal. Kies één tot vijf synthetische PDF's uit `engine/fixtures` of handmatige invoer. De technische testmodus met `comparison-test=1` toont positieve synthetische vergelijkingen. Zonder deze parameter geldt de markt-HOLD.
+Start `./wg006/start.sh`. Open de consument-URL uit de terminal en doorloop de offertecheck. Beheer is bereikbaar via http://127.0.0.1:8083/wg006/admin met het tijdelijke demoaccount uit het startscript. Zoek op de bevestigde dossierreferentie. Controleer rapportrevisies, historie, mockontvangst en intrekking.
 
-Controleer rapport zonder contact, adviesbevestiging, intrekking en beheerstatus. De afzonderlijke lokale rapportmail is een mock. Visueel bewijs staat in [reviewpakket](visual-review/wg-006/README.md).
-
-Voor productie ontbreken afzonderlijke besluiten over commerciële marktdata, privacy en consent, autorisatie, bewaartermijnen, SLA, beveiliging, transport en operationele acceptatie. Fysieke mobiele hardware en langdurige maximale belasting blijven OPEN. Geen deployment of start van WG-007.
+Zie [herstelpunten](WG-006.1-PRODUCTLEAD-REMEDIATION.md), [QA](WG-006.1-QA-REPORT.md) en [screenshots](visual-review/wg-006/README.md). De bestaande toestemmingsteksten en productieontvangers zijn ongewijzigd. Geen merge, deployment of start van WG-007.

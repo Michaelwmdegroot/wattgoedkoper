@@ -26,6 +26,7 @@ async function dashboard(p,n,positive=false){
  if(positive)for(let i=0;i<n;i++)await confirm(p,i);
  await click(p,'next');await p.getByRole('heading',{name:'Jouw dashboard'}).waitFor();
 }
+let correctedId,correctedRevision;
 try{
  for(const width of [320,375,390,768,1024,1440,1920]){
   const context=await browser.newContext({viewport:{width,height:900}}),p=await context.newPage(),errors=[],remote=[],posts=[];
@@ -35,7 +36,7 @@ try{
   await dashboard(p,1,width===390||width===1440);
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'dashboard overflow '+width);
   if([390,1440].includes(width)){
-   assert.match(await p.locator('main').innerText(),/goedkoper technisch gelijkwaardig/);
+   assert.match(await p.locator('main').innerText(),/Goedkoper gelijkwaardig/);
    if(process.env.WG006_SHOTS){await mkdir('docs/visual-review/wg-006',{recursive:true});await p.screenshot({path:'docs/visual-review/wg-006/dashboard-'+width+'.png',fullPage:true})}
    await p.locator('#expert-consent').check();await p.locator('#contact-name').fill('Demo Consument');await p.locator('#contact-phone').fill('+31000000000');
    if(process.env.WG006_SHOTS)await p.screenshot({path:'docs/visual-review/wg-006/advies-'+width+'.png',fullPage:true});
@@ -43,7 +44,8 @@ try{
    const checks=await p.evaluate(async body=>{
     const s=await (await fetch('/wg006/api?action=session')).json();
     const post=async (action,data,token=s.csrf)=>{const r=await fetch('/wg006/api?action='+action,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':token},body:JSON.stringify(data)});return [r.status,await r.json()]};
-    const replay=await post('create',body),conflict=await post('create',{...body,report:{...body.report,revision:'abcdef12'}});
+    const altered=structuredClone(body.report);altered.offers[0].price.observedMinor++;const {reportRevision}=await import('/wg006/report.mjs');const {revision,...content}=altered;altered.revision=reportRevision(content);
+    const replay=await post('create',body),conflict=await post('create',{...body,report:altered});
     return [replay,conflict,await post('create',{...body,consent:false}),await post('create',body,'invalid'),await post('admin',{})];
    },createBody);
    assert.equal(checks[0][0],200);assert.equal(checks[0][1].replayed,true);assert.equal(checks[1][0],409);
@@ -65,7 +67,42 @@ try{
   assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
   assert.ok(posts.every(x=>!x.includes('synthetic-quote.pdf')&&!x.includes('OCR')));await context.close();
  }
- for(const n of [2,5]){const p=await browser.newPage();await dashboard(p,n,true);assert.equal(await p.locator('.wg-report table').first().locator('thead th').count(),n+1);await p.close()}
+ for(const n of [2,3,4,5]){
+  const p=await browser.newPage();await dashboard(p,n,true);
+  assert.equal(await p.locator('.wg-report table').first().locator('thead th').count(),n+1);
+  await p.locator('#expert-consent').check();await p.locator('#contact-name').fill('Demo Consument');await p.locator('#contact-phone').fill('+31000000000');
+  const sent=p.waitForResponse(r=>r.url().includes('action=create')&&r.request().method()==='POST');
+  await click(p,'submit-expert');const response=await sent;assert.equal(response.status(),201);
+  const id=(await response.json()).id;const payload=response.request().postDataJSON();assert.equal(payload.report.offers.length,n);
+  // Return to the advice step and decline the optional choice. The receipt must survive.
+  for(let i=0;i<3;i++)await click(p,'back');
+  await p.getByText('Bevestigd dossier '+id,{exact:false}).waitFor();await click(p,'out');
+  for(let i=0;i<2;i++)await click(p,'next');
+  await p.getByText('Fictief dossier '+id,{exact:false}).first().waitFor();
+  if(n===2){
+   await click(p,'next');await click(p,'reset');await p.getByText('Eerdere aanvragen in deze sessie').waitFor();
+   await click(p,'withdraw-prior:'+id);await p.getByText('Eerdere aanvraag ingetrokken.').waitFor();await p.close();continue;
+  }
+  await click(p,'withdraw-expert');await p.getByText('Toestemming ingetrokken.',{exact:false}).waitFor();
+  const result=await p.evaluate(async id=>{
+   const s=await (await fetch('/wg006/api?action=session')).json();
+   const r=await fetch('/wg006/api?action=withdraw',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':s.csrf},body:JSON.stringify({id})});return r.status;
+  },id);assert.equal(result,200);await click(p,'next');await click(p,'reset');
+  await p.getByRole('heading',{name:'Jouw offertes'}).waitFor();await p.close();
+ }
+ // Analytics is separately opt-in and enforced by the server.
+ const an=await browser.newPage();await an.goto(base+'/prototype/?expert=1#offer');
+ let analyticsKey='00000000-0000-0000-0000-000000000000';
+ const event=()=>an.evaluate(async key=>{const s=await (await fetch('/wg006/api?action=session')).json();return (await fetch('/wg006/api?action=event',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':s.csrf},body:JSON.stringify({event:'analysis_started',key})})).status},analyticsKey);
+ assert.equal(await event(),403);
+ const enabled=an.waitForResponse(r=>r.url().includes('action=analytics'));await an.locator('#analytics-consent').check();const enabledResponse=await enabled;assert.equal(enabledResponse.status(),200);analyticsKey=enabledResponse.request().postDataJSON().key;
+ assert.equal(await event(),200);assert.equal(await event(),200);
+ // Repeating a terminal outcome is idempotent and a conflicting outcome is refused.
+ const outcome=kind=>an.evaluate(async ({key,kind})=>{const s=await (await fetch('/wg006/api?action=session')).json();
+  return (await fetch('/wg006/api?action=event',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':s.csrf},body:JSON.stringify({event:kind,key})})).status},{key:analyticsKey,kind});
+ assert.equal(await outcome('analysis_partial'),200);assert.equal(await outcome('analysis_partial'),200);assert.equal(await outcome('analysis_failed'),409);
+
+ const disabled=an.waitForResponse(r=>r.url().includes('action=analytics'));await an.locator('#analytics-consent').uncheck();await disabled;assert.equal(await event(),403);await an.close();
  // A damaged document does not prevent a limited report or advice choice.
  const p=await browser.newPage();await p.goto(base+'/prototype/?expert=1#offer');
  await p.locator('#local-files').setInputFiles('engine/fixtures/corrupt.pdf');
@@ -78,8 +115,8 @@ try{
  await lost.locator('#expert-consent').check();await lost.locator('#contact-name').fill('Demo Consument');await lost.locator('#contact-phone').fill('+31000000000');
  await lost.route('**/wg006/api?action=create',async route=>{const response=await route.fetch();assert.equal(response.status(),201);await route.abort('failed')},{times:1});
  await click(lost,'submit-expert');await lost.locator('[role=status].notice').waitFor();
- const replay=lost.waitForResponse(r=>r.url().includes('action=create')&&r.request().method()==='POST');
- await click(lost,'submit-expert');assert.equal((await (await replay).json()).replayed,true);
+ const replay=lost.waitForResponse(r=>r.url().includes('action=recover')&&r.request().method()==='POST');
+ await click(lost,'recover-expert');assert.ok((await (await replay).json()).id);
  await lost.getByText('Fictief dossier',{exact:false}).first().waitFor();await lost.close();
  // Corrections create a new report revision and remain visible in both views.
  const cp=await browser.newPage();await cp.goto(base+'/prototype/?expert=1&comparison-test=1&run=correct#offer');
@@ -89,12 +126,27 @@ try{
  await click(cp,'next');assert.match(await cp.locator('.wg-report').innerText(),/7/);
  const rev=await cp.locator('.wg-report .eyebrow').innerText();await click(cp,'next');
  assert.equal(await cp.locator('.wg-report .eyebrow').innerText(),rev);
+ await click(cp,'open-expert');await cp.locator('#expert-consent').check();await cp.locator('#contact-name').fill('Demo Consument');await cp.locator('#contact-phone').fill('+31000000000');
+ await click(cp,'submit-expert');await cp.getByText('Fictief dossier',{exact:false}).first().waitFor();
+ correctedId=(await cp.locator('[role=status]').allTextContents()).join(' ').match(/WG-[A-F0-9]{12}/)[0];
+ await click(cp,'back');
+ const corrected=cp.locator('[data-doc="0"][data-field-key="usableCapacity"]');await corrected.fill('6 kWh');await corrected.blur();await click(cp,'next');
+ const updated=cp.waitForResponse(r=>r.url().includes('action=update'));await click(cp,'submit-expert');assert.equal((await updated).status(),200);
+ assert.match(await cp.locator('.wg-report').innerText(),/6/);correctedRevision=(await cp.locator('.wg-report .eyebrow').innerText()).match(/[a-f0-9]{8}/i)[0].toLowerCase();
+ await click(cp,'next');await click(cp,'reset');await cp.getByText('Eerdere aanvragen in deze sessie').waitFor();
+ assert.ok(await cp.locator('[data-do="withdraw-prior:'+correctedId+'"]').count());
+
  await cp.close();
  if(process.env.WG006_TEST_LOGIN_FILE){
   const password=(await readFile(process.env.WG006_TEST_LOGIN_FILE,'utf8')).trim();
   const ap=await browser.newPage({viewport:{width:1440,height:900}});await ap.goto(base+'/wg006/admin');
   await ap.locator('[name=password]').fill(password);await ap.getByRole('button',{name:'Inloggen'}).click();
-  await ap.locator('#workspace').waitFor();await ap.locator('#list button').filter({hasText:'Nieuw'}).first().click();
+  await ap.locator('#workspace').waitFor();
+  await ap.locator('#search').fill(correctedId);await ap.locator('#list button').first().click();
+  assert.ok(await ap.locator('[aria-label="Opgeslagen rapportrevisie"] option').count()>=2);
+  assert.equal(await ap.locator('[aria-label="Opgeslagen rapportrevisie"]').inputValue(),correctedRevision);
+  assert.match(await ap.locator('#detail .wg-report').innerText(),/6/);
+  await ap.locator('#search').fill('');await ap.locator('#list button').filter({hasText:'Nieuw'}).first().click();
   await ap.getByText('Historie',{exact:true}).waitFor();
   if(process.env.WG006_SHOTS)await ap.screenshot({path:'docs/visual-review/wg-006/beheer-1440.png',fullPage:true});
   // Select an active dossier and make a permitted transition.

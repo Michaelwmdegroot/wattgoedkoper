@@ -1,3 +1,4 @@
+import {PRODUCT_MODELS} from './product-models.mjs';
 export const VERSION='wg-offer/1.0';
 export const LIMITS=Object.freeze({fileBytes:10*1024**2,totalBytes:50*1024**2,pages:20,totalPages:50,pixels:2500000,timeout:120000});
 export const ALIASES={AlphaESS:['alphaess','alpha ess'],Sigenergy:['sigenergy','sigen'],HYXI:['hyxi']};
@@ -79,7 +80,7 @@ function safeText(key,input){
  const known=SAFE_TEXT[key]?.find(v=>v.toLowerCase()===s.toLowerCase());
  if(known)return known;
  if(['warranty','performanceWarranty','installationWarranty'].includes(key)&&/^([1-9]|[1-3]\d) (jaar|years?)$/i.test(s))return s.toLowerCase();
- if(key==='model'&&/^(?:HYXI|AlphaESS|Sigenergy|Demo) (?:AURA Q9|Q9|SMILE|SigenStor|HomeCell 9)$/i.test(s))return s;
+ if(key==='model'){const model=PRODUCT_MODELS.find(m=>m.toLowerCase()===s.toLowerCase());if(model)return model;}
  if(key==='validity'&&/^([1-9]\d?|1\d\d) (dagen|days)$/i.test(s))return s.toLowerCase();
  return null;
 }

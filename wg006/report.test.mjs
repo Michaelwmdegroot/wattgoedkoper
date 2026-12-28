@@ -20,3 +20,16 @@ test('market hold, unknowns and arbitrary document text stay out of recommendati
  assert.equal(r.offers[0].model,null);assert.equal(r.results[0].alternatives.length,0);
  assert.ok(!JSON.stringify(r).includes('private@example.test'));
 });
+import {readFileSync} from 'node:fs';
+import {correct,extract} from '../engine/model.mjs';
+test('controlled market identities survive extraction and report without free text',()=>{
+ const models=JSON.parse(readFileSync(new URL('./models.json',import.meta.url)));
+ const model='Battery-Box Premium HVS 5.1';
+ const field=extract([]).fields.model;
+ assert.equal(correct(field,model).correction,model);
+ assert.throws(()=>correct(field,'private@example.test'));
+ const f=fixture('equivalent',now,1);f.offers[0].identity={value:model};
+ const report=buildReport(f.offers,{now,models});
+ assert.equal(report.offers[0].model,model);
+ assert.match(reportMarkup(report),/Battery-Box Premium HVS 5.1/);
+});
