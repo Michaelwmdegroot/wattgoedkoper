@@ -298,6 +298,10 @@ function wg_delivery_process(PDO $db,array $config,int $limit=10,?callable $synt
             if(!$row){$outcome=['kind'=>'fail','error'=>'INVALID_CONSENT'];}
             else{
                 $data=wg_decrypt($row['payload'],$config);
+                if (($data['summary']['modelVersion']??'')==='wg-offer/1') {
+                    require_once __DIR__.'/offer-dossiers.php';
+                    if (!wg_offer_delivery_allowed($db,$claim['id'],$config)) { throw new RuntimeException('Consent withdrawn'); }
+                }
                 $envelope=wg_delivery_envelope($claim['id'],$row,$data);
             }
         }catch(Throwable){$outcome=['kind'=>'fail','error'=>'INVALID_CONSENT'];}

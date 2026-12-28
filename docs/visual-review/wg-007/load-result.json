@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "browser": "chromium",
+  "viewport": 390,
+  "documents": 5,
+  "pages": 50,
+  "elapsedMs": 209,
+  "heapBefore": {
+    "usedSize": 2804300,
+    "totalSize": 5324800,
+    "embedderHeapUsedSize": 2095304,
+    "backingStorageSize": 184834
+  },
+  "heapAfter": {
+    "usedSize": 3938640,
+    "totalSize": 7946240,
+    "embedderHeapUsedSize": 11228440,
+    "backingStorageSize": 1502647
+  },
+  "note": "One bounded desktop emulation run; no physical mobile or sustained load proof."
+}

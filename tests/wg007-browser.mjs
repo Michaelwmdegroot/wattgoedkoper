@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+const origin='http://127.0.0.1:18707';
+const output='docs/visual-review/wg-007';
+await mkdir(output,{recursive:true});
+const results=[];
+for(const [name,type] of [['chromium',chromium],['webkit',webkit]]){
+ let browser;
+ try{browser=await type.launch();}catch(e){results.push({browser:name,status:'BLOCKED',reason:e.message});continue;}
+ try{
+  for(const width of [320,375,390,768,1024,1440]){
+   const page=await browser.newPage({viewport:{width,height:900}});
+   const errors=[],external=[],posts=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   page.on('request',r=>{if(!r.url().startsWith(origin+'/')&&!r.url().startsWith('blob:'))external.push(r.url());if(r.method()==='POST')posts.push(r.postData()||'');});
+   await page.goto(origin+'/');
+   await page.getByRole('button',{name:'Check gratis mijn offerte'}).waitFor();
+   const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'page overflow '+width);
+   await noOverflow();
+   if([390,1440].includes(width))await page.screenshot({path:output+'/'+name+'-'+width+'-home.png',fullPage:true});
+   await page.getByRole('button',{name:'Check gratis mijn offerte'}).click();
+   await page.getByRole('button',{name:'Handmatige offerte toevoegen'}).click();
+   await page.locator('[data-edit$=":usableCapacity"]').fill('8,6 kWh');
+   await page.locator('[data-edit$=":usableCapacity"]').blur();
+   await page.locator('[data-edit$=":totalIncl"]').fill('€ 7.999,00');
+   await page.locator('[data-edit$=":totalIncl"]').blur();
+   await page.getByRole('button',{name:'Verder',exact:true}).click();
+   if([390,1440].includes(width))await page.screenshot({path:output+'/'+name+'-'+width+'-situation.png',fullPage:true});
+   await page.getByRole('button',{name:'Verder',exact:true}).click();
+   if([390,1440].includes(width))await page.screenshot({path:output+'/'+name+'-'+width+'-advice.png',fullPage:true});
+   await page.getByRole('button',{name:'Verder zonder persoonlijk advies'}).click();
+   await page.getByRole('heading',{name:'5. Controleer je gegevens'}).waitFor();
+   if([390,1440].includes(width))await page.screenshot({path:output+'/'+name+'-'+width+'-review.png',fullPage:true});
+   await page.getByRole('button',{name:'Verder',exact:true}).click();
+   await page.getByRole('heading',{name:'Jouw resultaten'}).waitFor();
+   assert.match(await page.locator('.wg-report').innerText(),/7\.999,00/);
+   await noOverflow();
+   if([390,1440].includes(width))await page.screenshot({path:output+'/'+name+'-'+width+'-dashboard.png',fullPage:true});
+   await page.getByRole('button',{name:'Bekijk rapport'}).click();
+   assert.match(await page.locator('.wg-report').innerText(),/8,6/);
+   await noOverflow();
+   if([390,1440].includes(width))await page.screenshot({path:output+'/'+name+'-'+width+'-report.png',fullPage:true});
+   if(name==='chromium'&&width===1440){await page.emulateMedia({media:'print'});assert.ok(await page.locator('.wg-report').isVisible());const pdf=await page.pdf();assert.ok(pdf.length>1000);await page.emulateMedia({media:'screen'});}
+   await page.getByRole('button',{name:'Nieuwe analyse'}).click();
+   assert.equal(await page.locator('.file').count(),0);
+   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(posts,[]);
+   results.push({browser:name,width,status:'PASS',scenario:'manual, opt-out, report, reset, no external traffic/overflow'});
+   await page.close();
+  }
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(origin+'/offertecheck/');
+  await page.getByRole('button',{name:'Check gratis mijn offerte'}).click();
+  await page.locator('#picker').setInputFiles(['engine/fixtures/nl.pdf','engine/fixtures/en.png']);
+  assert.equal(await page.locator('.file').count(),2);
+  await page.getByRole('button',{name:'Verder naar situatie'}).click();
+  await page.getByRole('button',{name:'Verder',exact:true}).click();
+  await page.getByRole('button',{name:'Verder zonder persoonlijk advies'}).click();
+  await page.getByRole('heading',{name:'5. Controleer je gegevens'}).waitFor({timeout:180000});
+  assert.equal(await page.locator('[data-edit$=":usableCapacity"]').count(),2);
+  await page.getByRole('button',{name:'Verder',exact:true}).click();
+  assert.equal(await page.locator('.wg-report article').count(),2);
+  assert.deepEqual(errors,[]);
+  results.push({browser:name,status:'PASS',scenario:'real PDF and PNG OCR through local workers'});
+  await page.close();
+  const advice=await browser.newPage();
+  await advice.goto(origin+'/offertecheck/#offerte');
+  await advice.getByRole('button',{name:'Handmatige offerte toevoegen'}).click();
+  await advice.getByRole('button',{name:'Verder',exact:true}).click();
+  await advice.getByRole('button',{name:'Verder',exact:true}).click();
+  await advice.getByText('Ik wil telefonisch advies aanvragen').click();
+  await advice.locator('[data-contact=name]').fill('Test Consument');
+  await advice.locator('[data-contact=phone]').fill('+31000000000');
+  await advice.getByRole('button',{name:'Bevestig adviesaanvraag'}).click();
+  await advice.getByText(/Je adviesaanvraag is opgeslagen/).waitFor();
+  const adminContext=await browser.newContext();
+  const session=await (await adminContext.request.get(origin+'/api/?action=session')).json();
+  const login=await adminContext.request.post(origin+'/api/?action=admin_login',{headers:{Origin:origin,'X-CSRF-Token':session.csrf},data:{username:'test-admin',password:'synthetic-test-password'}});
+  assert.equal(login.status(),200);
+  const admin=await adminContext.newPage();await admin.goto(origin+'/admin/offerte.html');
+  await admin.locator('#query').fill('does-not-exist');
+  assert.equal(await admin.locator('details:visible').count(),0);
+  await admin.locator('#query').fill('Test Consument');
+  await admin.locator('#state').selectOption('new');
+  assert.equal(await admin.locator('details:visible').count(),1);
+  await admin.locator('details summary').first().click();
+  await admin.locator('details[open]').getByText(/Test Consument/).waitFor();
+  await admin.screenshot({path:output+'/'+name+'-admin.png',fullPage:true});
+  await advice.getByRole('button',{name:'Toestemming intrekken'}).click();
+  await advice.getByText(/Toestemming ingetrokken/).waitFor();
+  results.push({browser:name,status:'PASS',scenario:'isolated synthetic consent and withdrawal'});
+  await adminContext.close();await advice.close();
+ }finally{await browser.close();}
+}
+await writeFile(output+'/results.json',JSON.stringify(results,null,2)+'\n');
+console.log(JSON.stringify(results,null,2));
+assert.ok(results.some(r=>r.status==='PASS'),'No browser available');

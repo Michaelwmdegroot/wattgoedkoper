@@ -11,8 +11,9 @@ RewriteCond %{HTTP_HOST} ^www\.wattgoedkoper\.nl$ [NC]
 RewriteRule ^ https://wattgoedkoper.nl%{REQUEST_URI} [R=301,L,NE]
 # Private sources and repository metadata must never be served.
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
-RewriteRule ^(lib|scripts|tests|docs|preview)(/|$) - [F,L]
+RewriteRule ^(lib|scripts|tests|docs|preview|release|engine|comparison|wg006|prototype|intelligence|dist-wg007)(/|$) - [F,L]
 RewriteRule ^(AGENTS\.md|README\.md|package(-lock)?\.json|LICENSE|composer\.(json|lock)|config\.php~?)$ - [F,L,NC]
+RewriteCond %{REQUEST_URI} !^/offertecheck/runtime/engine/lang/(eng|nld)\.traineddata\.gz$
 RewriteRule \.(sqlite|sqlite3|db|log|bak|sql|wgbk|cnf|env|ya?ml|zip|tar|gz|old|orig)$ - [F,L,NC]
 # Route only explicit API paths; missing pages should remain real 404s.
 RewriteRule ^api/?$ api/index.php [L,QSA]
