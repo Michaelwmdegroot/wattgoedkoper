@@ -2,6 +2,7 @@ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.
 const money=n=>n==null?'Onbekend':new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(n/100);
 const $=id=>document.getElementById(id);
 let proposals=new Map();
+let sourceReview={};
 function details(r,expanded=false){
  const box=el(expanded?'article':'details');
  box.append(el(expanded?'h3':'summary',r.brand+' · '+r.id+' · '+(r.sku||'SKU onbekend')));
@@ -23,6 +24,15 @@ function details(r,expanded=false){
    el('p','Modelreferentie: '+proposal.model_reference+' · '+proposal.module_model+' × '+proposal.modules),
    el('p','Nominaal '+(proposal.nominal_kwh??'onbekend')+' kWh · bruikbaar '+(proposal.usable_kwh??'onbekend')+' kWh · '+proposal.inverter_kw+' kW · '+proposal.phase+' fase(n)'),
    el('p','Conceptprijs '+money(proposal.price_minor)+' incl. btw · scope '+proposal.scope_type+' · commerciële leverbaarheid onbevestigd'));
+  if(proposal.manufacturer_crosscheck)box.append(el('p','Fabrikantvergelijking: '+proposal.manufacturer_crosscheck.status+' · '+(proposal.manufacturer_crosscheck.note||'')));
+ }
+ if(expanded&&sourceReview[r.id]){
+  const evidence=sourceReview[r.id];box.append(el('h4','Aanvullende broncontrole'),el('p',evidence.summary));
+  for(const s of evidence.sources){
+   const line=el('p');const link=el('a',s.label);
+   if(s.url.startsWith('https://')){link.href=s.url;link.target='_blank';link.rel='noopener noreferrer'}
+   line.append(link,document.createTextNode(' · '+s.finding));box.append(line);
+  }
  }
  const list=el('ul');for(const a of (proposal?proposal.blockers:r.actions)){
   const li=el('li');
@@ -30,7 +40,15 @@ function details(r,expanded=false){
   else li.textContent=a;
   list.append(li);
  }box.append(list);
- if(expanded)box.append(el('small','Vinkjes zijn alleen een tijdelijke controlelijst en geven niets vrij.'));
+ if(expanded){
+  box.append(el('small','Vinkjes zijn alleen een tijdelijke controlelijst en geven niets vrij.'));
+  box.dataset.candidateId=r.id;
+  const label=el('label','Reviewbesluit');const select=el('select');select.dataset.decision='true';
+  for(const [value,name] of [['','Nog niet beoordeeld'],['needs-evidence','Aanvullend bewijs nodig'],['propose-acceptance','Voorleggen voor G2-acceptatie'],['reject','Afwijzen']]){
+   const o=el('option',name);o.value=value;if(value==='propose-acceptance'&&!proposal)o.disabled=true;select.append(o);
+  }
+  label.append(select);box.append(label);
+ }
  return box;
 }
 try{
@@ -38,7 +56,33 @@ try{
  const data=await res.json();$('status').textContent='Gecontroleerd '+data.checked_at+' · '+data.rows.length+' bronwaarnemingen · 0 vrijgegeven';
  const manifest=await fetch('/intelligence/private-tbt-manifest.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
  if(manifest){proposals=new Map(manifest.entries.map(e=>[e.woo_id,e]));$('status').textContent+=' · '+proposals.size+' gestructureerde concepten';}
+ const evidence=await fetch('/intelligence/targeted-source-review.json').then(r=>r.ok?r.json():null).catch(()=>null);
+ sourceReview=evidence?.candidates||{};
  for(const id of data.candidates){const r=data.rows.find(x=>x.id===id);if(r)$('candidates').append(details(r,true))}
+ const candidates=()=>[...$('candidates').querySelectorAll('[data-candidate-id]')];
+ const update=()=>{
+  let count=0;
+  for(const card of candidates()){
+   const select=card.querySelector('select'),checks=[...card.querySelectorAll('input[type=checkbox]')];
+   const ready=proposals.has(card.dataset.candidateId)&&checks.length>0&&checks.every(c=>c.checked);
+   const option=select.querySelector('[value="propose-acceptance"]');option.disabled=!ready;
+   if(!ready&&select.value==='propose-acceptance')select.value='';
+   if(select.value)count++;
+  }
+  $('export-review').disabled=count===0;
+ };
+ $('candidates').addEventListener('change',update);update();
+ $('export-review').addEventListener('click',()=>{
+  const decisions=candidates().flatMap(card=>{
+   const decision=card.querySelector('select').value,id=card.dataset.candidateId,p=proposals.get(id);
+   return decision?[{woo_id:id,configuration_id:p?.configuration_id||null,price_ids:p?.price_ids||[],
+    decision,checked_items:[...card.querySelectorAll('input[type=checkbox]')].map(c=>c.checked)}]:[];
+  });
+  if(!decisions.length)return;
+  const blob=new Blob([JSON.stringify({schema:'wg-owner-review-proposal/1',status:'proposal-only',source_version:manifest?.source_revision||null,created_at:new Date().toISOString(),decisions},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='wg-g2-reviewvoorstel.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('export-status').textContent='Reviewvoorstel lokaal gedownload. Er is niets vrijgegeven of verzonden.';
+ });
  for(const b of Object.keys(data.summary)){const o=el('option',b);o.value=b;$('brand').append(o)}
  const render=()=>{const q=$('query').value.toLowerCase(),b=$('brand').value;
  const rows=data.rows.filter(r=>(!b||r.brand===b)&&[r.id,r.sku,r.title].join(' ').toLowerCase().includes(q));
