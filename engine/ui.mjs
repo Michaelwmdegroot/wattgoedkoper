@@ -19,12 +19,15 @@ function render(){
    label.append(inp,element('small',f.original?'Bron: '+f.original+' · pagina '+f.page:'Geen bronwaarde'));panel.append(label);
   }review.append(panel);
  });
- if(entries.length){report.append(element('h2','Basisrapport'));
+ if(entries.length){report.append(element('h2','Basisrapport'),element('p',entries.length+' offerte(s) in deze analyse.'));
+  const missing=entries.reduce((n,e)=>n+Object.values(e.offer?.fields||{}).filter(f=>f.status==='unknown'&&!f.confirmed).length,0);
+  const conflicts=entries.reduce((n,e)=>n+Object.values(e.offer?.fields||{}).filter(f=>f.status==='conflict'||f.status==='uncertain').length,0);
+  report.append(element('p','Onbekende velden: '+missing+' · Conflicten of onzekere waarden: '+conflicts));
   const wrap=element('div');wrap.className='compare';const table=element('table');
   for(const key of ['Veld',...Object.keys(RULES)]){
    const tr=element('tr');tr.append(element('th',key));
    entries.forEach((e,i)=>{const f=e.offer?.fields[key];tr.append(element('td',key==='Veld'?'Offerte '+(i+1):f?String(f.correction??f.value??'Onbekend')+' · '+f.status:'Niet verwerkt'))});table.append(tr);
-  }wrap.append(table);report.append(wrap,button('Print / PDF',()=>window.print()));
+  }wrap.append(table);report.append(wrap,element('h3','Vragen voor de aanbieder'),element('p','Welke capaciteit is bruikbaar? Is installatie inbegrepen? Welke garantievoorwaarden en terugkerende kosten gelden? Bevestig het eindtotaal inclusief of exclusief btw.'),button('Print / PDF',()=>window.print()));
  }
 }
 async function intake(files){
