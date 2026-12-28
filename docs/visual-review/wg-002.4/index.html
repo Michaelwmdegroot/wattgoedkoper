@@ -1,0 +1,6 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WG-002.4 visuele review</title>
+<style>body{font:16px system-ui;margin:24px;color:#163300}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}img{width:100%;border:1px solid #ddd}a{color:#315b1d}</style>
+<h1>WattGoedkoper visuele review</h1><p><a href="../../../prototype/">Open interactief prototype</a></p>
+<h2>Referentie en homepage</h2><section><figure><img src="masterplan-page17.png"><figcaption>Masterplan bijlage A</figcaption></figure><figure><img src="home-1440.png"><figcaption>Prototype desktop</figcaption></figure><figure><img src="home-390.png"><figcaption>Prototype mobiel</figcaption></figure></section>
+<h2>Schermen</h2><section id="screens"></section>
+<script>for(const name of ['upload','five','situation','optin','analysis','control','dashboard','report','catalog','detail','compare','chooser','choice-result','admin'])for(const width of [1440,390]){const f=document.createElement('figure');f.innerHTML='<a href="'+name+'-'+width+'.png"><img src="'+name+'-'+width+'.png"></a><figcaption>'+name+' · '+width+'</figcaption>';document.querySelector('#screens').append(f)}</script></html>
