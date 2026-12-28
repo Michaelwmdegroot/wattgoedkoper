@@ -1,0 +1,106 @@
+{
+  "schema": "wg-targeted-source-review/1",
+  "checked_at": "2026-12-28",
+  "candidates": {
+    "93": {
+      "summary": "TBT beschrijft twee modulaire units. Een exact fabrikantmodel en modulemodel zijn niet vastgesteld.",
+      "sources": [
+        {
+          "label": "TBT-productpagina",
+          "url": "https://thuisbatterijteam.nl/product/alphaess-18-6-kwh-thuisbatterij-met-10-kw-omvormer-3-fase/",
+          "finding": "18,6 kWh, 10 kW, drie fasen en twee modulaire units volgens aanbieder. Capaciteitsbasis en modulemodel ontbreken."
+        },
+        {
+          "label": "AlphaESS SMILE-G3 T4–T10 EU",
+          "url": "https://www.alphaess.com/Public/Uploads/uploadfile/files/20250617/Datasheet_EU_SMILE-G3-T4%26T5%26T6%26T8%26T10_20250415.pdf",
+          "finding": "Document noemt T10 en een driefaseconfiguratie. De TBT-SKU koppelt niet aantoonbaar aan dit exacte model; geen specificaties overgenomen."
+        }
+      ]
+    },
+    "3320": {
+      "summary": "TBT noemt NEO 8.0 met twee modules. De fabrikant specificeert 7,52 kWh per Neo BAT 8.0. Twee modules geven nominaal 15,04 kWh.",
+      "sources": [
+        {
+          "label": "TBT-productpagina",
+          "url": "https://thuisbatterijteam.nl/product/sigenergy-sigenstor-neo8-16-kwh-8-kw-3-fase/",
+          "finding": "Commerciële pakketnaam 16 kWh, twee modules en 8 kW drie fasen. Exacte controlleridentiteit blijft te bevestigen."
+        },
+        {
+          "label": "Sigenergy Neo BAT 6.0/8.0 datasheet, 12-10-2026",
+          "url": "https://wwwstatic.sigenergy.com/upload/2026-10-12/1791797632897_28434cd6-862c-4c2b-affe-be9cebfc97c1.pdf",
+          "finding": "Neo BAT 8.0 vermeldt 7,52 kWh en compatibiliteit met de Neo-serie. Dit is geen bevestiging van een specifieke Nederlandse controller-SKU of installatie."
+        }
+      ]
+    },
+    "3287": {
+      "summary": "TBT noemt HYX-H5K-HTA2 en twee BAT-Q9-modules. De EU-handleiding noemt beide modellen; de voorlopige datasheet ondersteunt de opgegeven modulewaarden.",
+      "sources": [
+        {
+          "label": "TBT-productpagina",
+          "url": "https://thuisbatterijteam.nl/product/hyxi-aura-18-kwh-5-kw-3-fase/",
+          "finding": "TBT noemt twee BAT-Q9, 18,08 kWh nominaal, 17,2 kWh bruikbaar en HYX-H5K-HTA2."
+        },
+        {
+          "label": "HYXI EU-handleiding V1.4, 15-12-2026",
+          "url": "https://webfile.hyxipower.com/soft/20261216/UM_HYX-H%285-30%29K-HTA2_User-Manual_V1.4-20261215_EU.pdf",
+          "finding": "Noemt HYX-H5K-HTA2 en BAT-Q9 binnen de driefaseserie. Installatievoorwaarden blijven afzonderlijk te beoordelen."
+        },
+        {
+          "label": "HYXI HTA2 datasheet V2.1, voorlopig",
+          "url": "https://webfile.hyxipower.com/soft/20261123/HYX-H%285-30%29K-HTA2_Datasheet_V2.1-20261123_EN-%28Preliminary%29.pdf",
+          "finding": "BAT-Q9 vermeldt 9,04 kWh totaal en 8,6 kWh bruikbaar per module. Twee modules komen rekenkundig overeen met TBT; het document bevat voorlopige modelmislabels."
+        },
+        {
+          "label": "HYXI globale garantievoorwaarden, 19-11-2026",
+          "url": "https://webfile.hyxipower.com/soft/20261126/HYXiPOWER-Products-Warranty-Terms--Conditions-Global_EN-20261119.pdf",
+          "finding": "BAT-Q9 staat in de globale tabel met voorwaarden. Nederlandse toepasselijkheid en exacte garantiedekking moeten afzonderlijk worden bevestigd."
+        }
+      ]
+    }
+  },
+  "technical_rules": {
+    "HYXI": {
+      "source": "https://webfile.hyxipower.com/soft/20261216/UM_HYX-H%285-30%29K-HTA2_User-Manual_V1.4-20261215_EU.pdf",
+      "datasheet": "https://webfile.hyxipower.com/soft/20261123/HYX-H%285-30%29K-HTA2_Datasheet_V2.1-20261123_EN-%28Preliminary%29.pdf",
+      "modules": {
+        "BAT-Q9": {
+          "nominal_kwh": 9.04,
+          "usable_kwh": 8.6
+        }
+      },
+      "inverters": [
+        "HYX-H5K-HTA2",
+        "HYX-H6K-HTA2",
+        "HYX-H8K-HTA2",
+        "HYX-H9K9-HTA2",
+        "HYX-H10K-HTA2",
+        "HYX-H12K-HTA2",
+        "HYX-H15K-HTA2",
+        "HYX-H20K-HTA2",
+        "HYX-H25K-HTA2",
+        "HYX-H30K-HTA2"
+      ],
+      "module_range": [
+        1,
+        6
+      ],
+      "status": "Preliminaire capaciteit; model- en familiekoppeling uit EU-handleiding. Geen locatiegoedkeuring."
+    },
+    "Sigenergy": {
+      "source": "https://wwwstatic.sigenergy.com/upload/2026-10-12/1791797632897_28434cd6-862c-4c2b-affe-be9cebfc97c1.pdf",
+      "modules": {
+        "SigenStor Neo BAT 6.0": {
+          "nominal_kwh": 6.02
+        },
+        "SigenStor Neo BAT 8.0": {
+          "nominal_kwh": 7.52
+        }
+      },
+      "module_range": [
+        1,
+        6
+      ],
+      "status": "Neo-module en familiecompatibiliteit; exacte controller en marktregio niet bevestigd."
+    }
+  }
+}

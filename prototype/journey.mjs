@@ -1,3 +1,10 @@
+import {loadMarketReview,marketReview,setMarketQuery,testMarketDocument,marketAction} from '../intelligence/src/market-review.mjs';
+import {loadCatalog} from '../intelligence/src/catalog-loader.mjs';
+import {catalogView,detailView,compareView,brandsView} from '../intelligence/src/catalog-view.mjs';
+const catalogSnapshot=await loadCatalog().catch(()=>({release_id:null,configurations:[]}));
+const catalogItems=catalogSnapshot.configurations;
+let catalogFilters={};
+if(location.hash==='#market-review')await loadMarketReview();
 const PRODUCTS=[
  {id:'hyxi-q9',brand:'HYXI',model:'AURA Q9 demo',capacity:'8,6 kWh',power:'5 kW',backup:'ATS demo',ems:'Onbekend',basis:'Geen prijsbasis',source:'Fictieve fixture'},
  {id:'alpha-demo',brand:'AlphaESS',model:'SMILE demo',capacity:'Onbekend',power:'Onbekend',backup:'Onbekend',ems:'Onbekend',basis:'Geen prijsbasis',source:'Broncontrole nodig'},
@@ -36,12 +43,23 @@ function home(){return `<main><section class="hero shell"><div><h1>BETAAL NIET T
 function table(){return `<div class="compare"><table><thead><tr><th>Kenmerk</th>${offers.map((_,i)=>`<th>Offerte ${i+1}</th>`).join('')}</tr></thead><tbody>${fields.map(f=>`<tr><th>${f}</th>${offers.map(o=>`<td>${esc(o.values[f]||'Onbekend')}<small>${o.status==='manual'?'Handmatig opgegeven':o.edited[f]?'Gecorrigeerd':o.values[f]==='Onbekend'?'Onbekend':'Demo-herkend'}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function alternatives(){return scenario>=3||!offers.length||offers.some(o=>['unreadable','partial','manual'].includes(o.status)||!o.values['Totaalprijs']||o.values['Totaalprijs']==='Onbekend')?[]:PRODUCTS.slice(1,4)}
 function report(){return `<div class="report"><span class="tag">Synthetisch rapport</span><h2>Beoordelingsscenario</h2><p>${esc(scenarios[scenario])}</p><h2>Jouw situatie</h2><p>${Object.entries(situation).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ')||'Niet ingevuld'}</p><h2>Alle offertes en vergelijking</h2>${table()}<h2>Sterke punten</h2><p>${offers.some(o=>o.values['Capaciteit']!=='Onbekend')?'Capaciteit is voor ten minste één offerte beschikbaar.':'Er zijn nog onvoldoende gegevens om sterke punten vast te stellen.'}</p><h2>Aandachtspunten</h2><p>Controleer ontbrekende waarden, installatievoorwaarden en prijsbasis met de aanbieder.</p><h2>Indicatief advies</h2><p>${alternatives().length?'Vergelijk de technische voorwaarden van de demo-alternatieven.':'Onvoldoende informatie voor een verantwoord alternatief.'}</p>${alternatives().map(p=>`<p>${p.model} · ${p.source}</p>`).join('')}</div>`}
+function identificationView(o,i){
+ const candidates=o.document?.identification||[];
+ const chosen=catalogItems.find(c=>c.identity.id===o.productId);
+ const fieldsToCompare=[['usableCapacity','usable_kwh'],['inverterPower','inverter_kw']];
+ const differences=chosen?fieldsToCompare.flatMap(([field,key])=>{
+  const actual=o.document.offer.fields[field];const known=chosen.facts[key];
+  const value=effectiveValue(actual);
+  return value!==null&&known?.quality==='verified'&&value!==known.value?[`Afwijking ${labels[field]} · offerte ${value} · catalogus ${known.value}`]:[];
+ }):[];
+ return `<p>Catalogusversie: ${esc(o.document?.catalogRelease||catalogSnapshot.release_id||'Onbekend')}</p><label>Productidentificatie <select data-identify="${i}"><option value="">Niet bevestigd</option>${[...candidates,...catalogItems.filter(x=>!candidates.some(c=>c.id===x.identity.id)).map(x=>({id:x.identity.id,match:'Handmatige keuze'}))].map(c=>{const item=catalogItems.find(x=>x.identity.id===c.id);return item?`<option value="${esc(c.id)}" ${o.productId===c.id?'selected':''}>${esc(item.identity.brand)} · ${esc(item.identity.model_number)} · ${esc(c.match)}</option>`:''}).join('')}</select></label>${differences.map(d=>`<p role="status">${esc(d)}</p>`).join('')}`;
+}
 function documentReview(){
- return offers.map((o,i)=>o.document?`<section class="panel"><h2>Broncontrole offerte ${i+1}</h2>${Object.entries(o.document.offer.fields).map(([k,f])=>`<div class="field"><label>${esc(labels[k]||k)} · ${esc(f.status)} <input data-doc="${i}" data-field-key="${k}" value="${esc(formatValue(k,effectiveValue(f)))}" placeholder="Onbekend"></label><small>Pagina ${f.page??'–'} · ${esc(f.original??'Geen bronwaarde')}</small>${f.candidates.length>1?`<small>Kandidaten: ${f.candidates.map(c=>esc(formatValue(k,c.value))).join(' / ')}</small>`:''}${effectiveValue(f)!==null?btn(f.confirmed?'Bevestigd':'Bevestig waarde','confirm-doc:'+i+':'+k,'ghost'):''}</div>`).join('')}</section>`:'').join('');
+ return offers.map((o,i)=>o.document?`<section class="panel"><h2>Broncontrole offerte ${i+1}</h2>${identificationView(o,i)}${Object.entries(o.document.offer.fields).map(([k,f])=>`<div class="field"><label>${esc(labels[k]||k)} · ${esc(f.status)} <input data-doc="${i}" data-field-key="${k}" value="${esc(formatValue(k,effectiveValue(f)))}" placeholder="Onbekend"></label><small>Pagina ${f.page??'–'} · ${esc(f.original??'Geen bronwaarde')}</small>${f.candidates.length>1?`<small>Kandidaten: ${f.candidates.map(c=>esc(formatValue(k,c.value))).join(' / ')}</small>`:''}${effectiveValue(f)!==null?btn(f.confirmed?'Bevestigd':'Bevestig waarde','confirm-doc:'+i+':'+k,'ghost'):''}</div>`).join('')}</section>`:'').join('');
 }
 function documentSummary(){
  if(!offers.some(o=>o.document))return '';
- return `<section class="compare"><h2>Gecontroleerde documentgegevens</h2><table><thead><tr><th>Veld</th>${offers.map((_,i)=>`<th>Offerte ${i+1}</th>`).join('')}</tr></thead><tbody>${Object.keys(RULES).map(k=>`<tr><th>${esc(labels[k]||k)}</th>${offers.map(o=>{const f=o.document?.offer.fields[k],manual=o.values[fields[fieldMap.indexOf(k)]];return `<td>${esc(f?formatValue(k,effectiveValue(f))||'Onbekend':manual||'Onbekend')}<small>${esc(f?({manual:'Handmatig opgegeven',corrected:'Gecorrigeerd',unknown:'Onbekend',literal:'Herkend',conflict:'Conflicterend',uncertain:'Onzeker'}[f.status]||f.status):(o.status==='manual'?'Handmatig opgegeven':'Demo'))}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></section>`;
+ return `<section class="panel"><h2>Productidentificatie</h2>${offers.map((o,i)=>{const c=catalogItems.find(x=>x.identity.id===o.productId);return `<p>Offerte ${i+1} · ${c?esc(c.identity.brand)+' · '+esc(c.identity.model_number):'Niet bevestigd'} · catalogus ${esc(o.document?.catalogRelease||'onbekend')}</p>`}).join('')}</section><section class="compare"><h2>Gecontroleerde documentgegevens</h2><table><thead><tr><th>Veld</th>${offers.map((_,i)=>`<th>Offerte ${i+1}</th>`).join('')}</tr></thead><tbody>${Object.keys(RULES).map(k=>`<tr><th>${esc(labels[k]||k)}</th>${offers.map(o=>{const f=o.document?.offer.fields[k],manual=o.values[fields[fieldMap.indexOf(k)]];return `<td>${esc(f?formatValue(k,effectiveValue(f))||'Onbekend':manual||'Onbekend')}<small>${esc(f?({manual:'Handmatig opgegeven',corrected:'Gecorrigeerd',unknown:'Onbekend',literal:'Herkend',conflict:'Conflicterend',uncertain:'Onzeker'}[f.status]||f.status):(o.status==='manual'?'Handmatig opgegeven':'Demo'))}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></section>`;
 }
 function offer(){let body='';
 if(step===1)body=`<h1>Jouw offertes</h1><div class="drop" data-drop>⇧ <p>Alleen synthetische voorbeelden</p>${btn('Voeg demo toe','add','ghost')}${btn('Gedeeltelijk','partial','ghost')}${btn('Onleesbaar','unreadable','ghost')}${btn('Handmatig','manual','ghost')}</div>${offers.map((o,i)=>`<div class="file">Offerte ${i+1} · ${o.status} ${btn('Verwijder','remove-'+i,'ghost')}</div>`).join('')}`;
@@ -54,13 +72,32 @@ if(step===7)body=report()+btn('Print / PDF','print','primary')+btn('Nieuwe analy
 if(step===5&&offers.some(o=>o.document))body='<h1>Gegevens controleren</h1>'+documentReview();
 if((step===6||step===7)&&offers.some(o=>o.document))body=(step===7?`<h1>Basisrapport</h1><h2>Jouw situatie</h2><p>${Object.entries(situation).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ')||'Niet ingevuld'}</p>`:'<h1>Jouw dashboard</h1>')+documentSummary()+(step===7?btn('Print / PDF','print','primary')+btn('Nieuwe analyse','reset','ghost'): '<p>Controleer de bronwaarden en ontbrekende gegevens. Er wordt geen marktoordeel gegeven.</p>');
 return `<main class="shell route"><div class="eyebrow">Offertecheck · stap ${step} van 7</div><div class="panel journey-panel">${step===1?filePicker():''}${dossier&&step>=4?`<p role="status" class="notice success">Fictieve adviesaanvraag bevestigd · ${esc(dossier)} · Analyse in voorbereiding</p>`:''}${body}${message?`<p role="status" class="notice">${esc(message)}</p>`:''}<div class="actions">${step>1&&step<7?btn('Terug','back','ghost'):''}${step<7?btn('Verder','next','primary'):''}</div></div></main>`}
-function render(){const route=location.hash.slice(1)||'home';let content=route==='home'?home():route==='offer'?offer():route==='catalog'?catalog():route==='compare'?comparison():route==='chooser'?chooser():route.startsWith('detail:')?detail(route.slice(7)):route==='admin'?'<main class="shell route"><h1>Beheerpreview</h1><p>Synthetische werkvoorraad · 128 analyses</p></main>':'<main class="shell route"><h1>Hoe het werkt</h1><p>Voeg toe, controleer en vergelijk.</p></main>';root.innerHTML=nav()+content+'<footer class="footer"><div class="shell">WattGoedkoper · initiatief van NIVO Groep Holland B.V. · lokale demo</div></footer>';if(route==='home')root.querySelector('.upload')?.insertAdjacentHTML('beforeend',filePicker());document.querySelectorAll('[data-do="menu"]').forEach(x=>x.classList.add('menu'))}
+function currentRoute(){
+ if(location.hash)return location.hash.slice(1);
+ const parts=location.pathname.split('/').filter(Boolean).slice(1);
+ if(parts[0]==='offertecheck')return 'offer';
+ if(parts[0]!=='thuisbatterijen')return 'home';
+ if(parts[1]==='merken')return 'brands';
+ if(parts[1]==='vergelijken')return 'compare';
+ if(parts[1]==='keuzehulp')return 'chooser';
+ if(parts[1]&&parts[2]){
+  const item=catalogItems.find(c=>c.identity.brand.toLowerCase().replace(/[^a-z0-9]+/g,'-')===parts[1]&&c.identity.model_number.toLowerCase().replace(/[^a-z0-9]+/g,'-')===parts[2]);
+  return 'detail:'+(item?.identity.id||'unknown');
+ }
+ return 'catalog';
+}
+function render(){const referenceTime=new Date().toISOString();const route=currentRoute();let content=route==='market-review'?marketReview():route==='home'?home():route==='offer'?offer():route==='catalog'?catalogView(catalogItems,catalogFilters,referenceTime,catalogSnapshot.data_mode):route==='brands'?brandsView(catalogItems,catalogSnapshot.data_mode):route==='compare'?compareView(catalogItems,selected,referenceTime,catalogSnapshot.data_mode):route==='chooser'?chooser():route.startsWith('detail:')?detailView(catalogItems.find(c=>c.identity.id===route.slice(7)),catalogItems,referenceTime,catalogSnapshot.data_mode):route==='admin'?'<main class="shell route"><h1>Beheerpreview</h1><p>Synthetische werkvoorraad · 128 analyses</p></main>':'<main class="shell route"><h1>Hoe het werkt</h1><p>Voeg toe, controleer en vergelijk.</p></main>';root.innerHTML=nav()+content+'<footer class="footer"><div class="shell">WattGoedkoper · initiatief van NIVO Groep Holland B.V. · lokale demo</div></footer>';if(route==='home')root.querySelector('.upload')?.insertAdjacentHTML('beforeend',filePicker());document.querySelectorAll('[data-do="menu"]').forEach(x=>x.classList.add('menu'))}
 function catalog(){return `<main class="shell route"><h1>Thuisbatterijen</h1><div class="catalog-controls"><input aria-label="Zoeken" data-search value="${esc(query)}"><select aria-label="Merk" id="brand"><option value="">Alle merken</option>${PRODUCTS.map(p=>`<option ${brand===p.id?'selected':''} value="${p.id}">${p.brand}</option>`).join('')}</select>${btn('Vergelijk selectie','compare','ghost')}</div><div class="productgrid">${PRODUCTS.filter(p=>(!brand||p.id===brand)&&(`${p.brand} ${p.model}`).toLowerCase().includes(query.toLowerCase())).map(p=>`<article class="product"><div class="visual">⌁</div><h2>${p.model}</h2><p>${p.capacity}</p>${btn('Details','detail-'+p.id,'ghost')}${btn(selected.includes(p.id)?'Verwijder':'+ Vergelijk','pick-'+p.id,'primary')}</article>`).join('')||'<p>Geen resultaten</p>'}</div></main>`}
 function comparison(){return `<main class="shell route"><h1>Productvergelijking</h1><div class="compare"><table><thead><tr><th>Kenmerk</th>${PRODUCTS.filter(p=>selected.includes(p.id)).map(p=>`<th>${p.model}${btn('Verwijder','pick-'+p.id,'ghost')}</th>`).join('')}</tr></thead><tbody>${['capacity','power','backup','ems','basis','source'].map(k=>`<tr><th>${k}</th>${PRODUCTS.filter(p=>selected.includes(p.id)).map(p=>`<td>${p[k]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${btn('Catalogus','catalog','ghost')}</main>`}
 function detail(id){const p=PRODUCTS.find(x=>x.id===id);return p?`<main class="shell route"><h1>${p.model}</h1><div class="panel">${['capacity','power','backup','ems','basis','source'].map(k=>`<p>${k} · ${p[k]}</p>`).join('')}${btn('Vergelijk','pick-'+id,'primary')}${btn('Vergelijk selectie','compare','ghost')}</div></main>`:catalog()}
 const questions=['Aansluiting','Zonnepanelen','Doel'];
 const answers=[['Weet ik niet','1-fase','3-fasen'],['Weet ik niet','Ja','Nee'],['Weet ik niet','Eigen verbruik','Back-up','Oriënteren']];
-function chooser(){return `<main class="shell route"><div class="panel narrow"><h1>${chooserStep<3?questions[chooserStep]:'Keuzehulp resultaat'}</h1>${chooserStep<3?answers[chooserStep].map(v=>btn(v,'choice-'+v,choices[chooserStep]===v?'primary':'ghost')).join('')+btn('Verder','choice-next','primary'):`<p>${Object.values(choices).includes('Weet ik niet')||Object.keys(choices).length<3?'Onvoldoende informatie voor capaciteitsadvies.':'Vergelijk aansluiting, capaciteit en installatievoorwaarden.'}</p>`+btn('Catalogus','catalog','primary')}</div></main>`}
+function chooser(){
+ const unknown=Object.values(choices).includes('Weet ik niet')||Object.keys(choices).length<3;
+ const phase=choices[0]==='1-fase'?1:choices[0]==='3-fasen'?3:null;
+ const matches=!unknown&&phase?catalogItems.filter(c=>c.facts.phase?.quality==='verified'&&c.facts.phase.value===phase):[];
+ return `<main class="shell route"><div class="panel narrow"><h1>${chooserStep<3?questions[chooserStep]:'Keuzehulp resultaat'}</h1>${chooserStep<3?answers[chooserStep].map(v=>btn(v,'choice-'+v,choices[chooserStep]===v?'primary':'ghost')).join('')+btn('Verder','choice-next','primary'):`<p>${unknown?'Onvoldoende informatie voor capaciteitsadvies.':'Bekijk de technische kenmerken bij de gekozen aansluiting. Dit is een synthetische selectie.'}</p>${matches.map(c=>btn(esc(c.identity.model_number)+' · '+esc(c.identity.id),'detail:'+c.identity.id,'ghost')).join('')}`+btn('Catalogus','catalog','primary')+btn('Opnieuw','choice-reset','ghost')}</div></main>`;
+}
 function routeTo(r){if(location.hash==='#'+r)render();else location.hash=r}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-do]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();const a=el.dataset.do;message='';
 if(a.startsWith('confirm-doc:')){const [,i,k]=a.split(':');const f=offers[+i]?.document?.offer.fields[k];if(f&&effectiveValue(f)!==null){f.confirmed=true;render()}return}
@@ -88,13 +125,16 @@ else if(a.startsWith('scenario-')){scenario=+a.slice(9);render()}
 else if(a==='reset'){reset();routeTo('offer')}
 else if(a==='print'){window.print()}
 else if(a==='menu'){document.querySelector('.navlinks').classList.toggle('open')}
+else if(a==='clear-filters'){catalogFilters={};render()}
+else if(a.startsWith('brand:')){catalogFilters={brand:a.slice(6)};routeTo('catalog')}
 else if(a.startsWith('pick-')){const id=a.slice(5);selected=selected.includes(id)?selected.filter(x=>x!==id):[...selected,id];render()}
 else if(a.startsWith('detail-'))routeTo('detail:'+a.slice(7));
 else if(a==='compare')routeTo('compare');
+else if(a==='choice-reset'){chooserStep=0;choices={};render()}
 else if(a.startsWith('choice-')){if(a==='choice-next')chooserStep=Math.min(3,chooserStep+1);else choices[chooserStep]=a.slice(7);render()}
 else routeTo(a);
 },true);
-document.addEventListener('input',e=>{const el=e.target;if(el.dataset.group==='edit'&&offers[active]){offers[active].values[el.dataset.key]=el.value;offers[active].edited[el.dataset.key]=true}if(el.dataset.group==='situation')situation[el.dataset.key]=el.value;if(el.dataset.group==='contact')contact[el.dataset.key]=el.value;if(el.hasAttribute('data-search')){query=el.value;const pos=el.selectionStart;render();const next=document.querySelector('[data-search]');next.focus();next.setSelectionRange(pos,pos)}});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.group==='edit'&&offers[active]){offers[active].values[el.dataset.key]=el.value;offers[active].edited[el.dataset.key]=true}if(el.dataset.group==='situation')situation[el.dataset.key]=el.value;if(el.dataset.group==='contact')contact[el.dataset.key]=el.value;if(el.hasAttribute('data-search')){catalogFilters.query=el.value;query=el.value;const pos=el.selectionStart;render();const next=document.querySelector('[data-search]');next.focus();next.setSelectionRange(pos,pos)}});
 document.addEventListener('change',e=>{
  const el=e.target;
  if(el.id==='local-files'){const files=[...el.files];if(!location.hash||location.hash==='#home'){reset();routeTo('offer')}ingest(files);return}
@@ -104,8 +144,10 @@ document.addEventListener('change',e=>{
   catch(error){el.setCustomValidity(error.message);el.reportValidity();el.addEventListener('input',()=>el.setCustomValidity(''),{once:true})}
   return;
  }
+ if(el.hasAttribute('data-identify')){const o=offers[+el.dataset.identify];if(o)o.productId=el.value;render();return}
  if(el.id==='consent'){consent=el.checked;if(!consent){dossier=null;contact={name:'',email:'',phone:''}}render()}
  if(el.id==='brand'){brand=el.value;render()}
+ if(el.dataset.filter){catalogFilters[el.dataset.filter]=el.value;render()}
 });
 document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop]'))e.preventDefault()});
 document.addEventListener('drop',e=>{if(!e.target.closest('[data-drop]'))return;e.preventDefault();const files=[...e.dataTransfer.files];if(!location.hash||location.hash==='#home'){reset();routeTo('offer')}ingest(files)});
@@ -126,7 +168,7 @@ async function ingest(files){
   offers.push(entry);render();
   try{
    const used=offers.reduce((n,o)=>n+(o.document?.metrics.pages||0),0);
-   const result=await processFile(file,t=>{if(current===revision){processingStatus=t;render()}},signal,LIMITS.totalPages-used);
+   const result=await processFile(file,t=>{if(current===revision){processingStatus=t;render()}},signal,LIMITS.totalPages-used,catalogSnapshot);
    if(current!==revision)break;
    entry.document=result;entry.status=result.partial?'Gedeeltelijk verwerkt':'Analyse beschikbaar';
    fieldMap.forEach((k,i)=>{const f=result.offer.fields[k];entry.values[fields[i]]=formatValue(k,f?.value)||'Onbekend'});
@@ -135,3 +177,10 @@ async function ingest(files){
  }}finally{if(current===revision){await cleanup();processing=null;processingStatus=signal.aborted?'Geannuleerd':'Verwerking afgerond';render()}}
 }
 render();
+
+window.addEventListener('hashchange',async()=>{if(currentRoute()==='market-review'){await loadMarketReview();render()}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-market-search]')){setMarketQuery(e.target.value);const pos=e.target.selectionStart;render();const el=document.querySelector('[data-market-search]');el?.focus();el?.setSelectionRange(pos,pos)}});
+
+document.addEventListener('change',async e=>{if(e.target.matches('[data-market-file]')){await testMarketDocument(e.target.files[0]);render()}});
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-market-action]');if(el){e.preventDefault();marketAction(el.dataset.marketAction,el.dataset.id);render();window.scrollTo(0,0)}});

@@ -18,3 +18,14 @@ h1,h2,h3,.brand{font-family:Manrope,Arial,sans-serif;font-weight:800}
 @font-face{font-family:Inter;src:url('./inter-400.woff2') format('woff2');font-weight:400;font-display:swap}
 body{font-family:Inter,Manrope,Arial,sans-serif}
 html body{font-family:Inter,Manrope,Arial,sans-serif}
+/* Catalogusfilters blijven op kleine schermen leesbaar en bedienbaar. */
+.catalog-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));align-items:end;gap:12px;padding:18px;border:1px solid #dfe6dc;border-radius:20px;background:#fff;margin:20px 0}
+.catalog-controls label{display:grid;gap:5px;font-size:13px;font-weight:600;min-width:0}
+.catalog-controls input,.catalog-controls select{width:100%;min-width:0;max-width:100%;padding:10px;border:1px solid #cbd6c7;border-radius:10px;background:white}
+.battery-symbol{display:grid;place-items:center;width:34px;height:53px;border:2px solid #45653b;border-radius:7px;position:relative;font-size:30px;color:#45653b}
+.battery-symbol:before{content:"";position:absolute;top:-6px;width:13px;height:4px;background:#45653b;border-radius:2px}
+@media(max-width:600px){.catalog-controls{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}.catalog-controls label:first-child{grid-column:1/-1}.catalog-controls .btn{width:100%;white-space:normal}}
+/* Local market review accepts native file controls at narrow widths. */
+.route .panel label:has([data-market-file]), .route label:has([data-market-search]){display:block;min-width:0;max-width:100%}
+.route [data-market-file],.route [data-market-search]{display:block;max-width:100%;min-width:0;box-sizing:border-box}
+.route .panel:has([data-market-file]){overflow-wrap:anywhere;min-width:0}

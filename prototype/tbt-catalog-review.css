@@ -1,0 +1,9 @@
+body{overflow-wrap:anywhere}
+.shell,.route,.panel,.product,.catalog-controls,.compare{min-width:0}
+.compare{margin:0;max-width:100%;overflow-x:auto}
+.compare table{width:max-content;min-width:100%}
+.catalog-controls>*{min-width:0;max-width:100%}
+.catalog-controls input,.catalog-controls select{max-width:100%}
+.nav{height:auto;min-height:74px;gap:12px;flex-wrap:wrap}
+.productgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.product .btn{max-width:100%;white-space:normal;margin:3px}

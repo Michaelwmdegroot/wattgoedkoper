@@ -1,0 +1,3405 @@
+{
+  "schema": "wi-editorial-import/1",
+  "version": "market-review-20261228-v1",
+  "records": [
+    {
+      "type": "category",
+      "record": {
+        "id": "battery-market",
+        "label": "Thuisbatterij"
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-a39dcb654a54a43b713f",
+        "name": "AlphaESS"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-5a5533d51b7335936fd1",
+        "brand_id": "brand-a39dcb654a54a43b713f",
+        "category_id": "battery-market",
+        "name": "SMILE-G3"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-8ab1d2cce34bb7662e2d",
+        "source_type": "manufacturer",
+        "locator": "https://docs.alphaess.com/nl/products/residential/smile-g3-t/installation-manual/technical-data.html",
+        "document_version": "webpage-unversioned",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-682c545fe1424e1bbff7",
+        "source_id": "source-8ab1d2cce34bb7662e2d",
+        "location_ref": "Datasheet van batterij SMILE-G3-BAT-3.8S",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-882900e6862c6011e5be",
+        "family_id": "family-5a5533d51b7335936fd1",
+        "model_number": "SMILE-G3-BAT-3.8S",
+        "generation": "SMILE-G3",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-43a0e36cdaa25981062e",
+        "subject_type": "model",
+        "subject_id": "model-882900e6862c6011e5be",
+        "field_name": "nominal_kwh",
+        "value_json": "3.84",
+        "quality": "verified",
+        "evidence_id": "evidence-682c545fe1424e1bbff7",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-2e0b161913ced1c1c312",
+        "subject_type": "model",
+        "subject_id": "model-882900e6862c6011e5be",
+        "field_name": "usable_kwh",
+        "value_json": "3.65",
+        "quality": "verified",
+        "evidence_id": "evidence-682c545fe1424e1bbff7",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-7f086d6373b82a15989c",
+        "subject_type": "model",
+        "subject_id": "model-882900e6862c6011e5be",
+        "field_name": "chemistry",
+        "value_json": "\"LiFePO4\"",
+        "quality": "verified",
+        "evidence_id": "evidence-682c545fe1424e1bbff7",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-ec88cf6a1463b593a722",
+        "source_id": "source-8ab1d2cce34bb7662e2d",
+        "location_ref": "Datasheet van batterij SMILE-G3-BAT-4.5S",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-7ad84832523280048fa1",
+        "family_id": "family-5a5533d51b7335936fd1",
+        "model_number": "SMILE-G3-BAT-4.5S",
+        "generation": "SMILE-G3",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-860ce8a57305df691c0c",
+        "subject_type": "model",
+        "subject_id": "model-7ad84832523280048fa1",
+        "field_name": "nominal_kwh",
+        "value_json": "4.8",
+        "quality": "verified",
+        "evidence_id": "evidence-ec88cf6a1463b593a722",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-4229674289828ed363d5",
+        "subject_type": "model",
+        "subject_id": "model-7ad84832523280048fa1",
+        "field_name": "usable_kwh",
+        "value_json": "4.56",
+        "quality": "verified",
+        "evidence_id": "evidence-ec88cf6a1463b593a722",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-86d31bbb22508b02ceeb",
+        "subject_type": "model",
+        "subject_id": "model-7ad84832523280048fa1",
+        "field_name": "chemistry",
+        "value_json": "\"LiFePO4\"",
+        "quality": "verified",
+        "evidence_id": "evidence-ec88cf6a1463b593a722",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-d66c4c3ac401ef144907",
+        "source_id": "source-8ab1d2cce34bb7662e2d",
+        "location_ref": "Datasheet van batterij SMILE-G3-BAT-9.3S",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-78dba1b9170b95cce355",
+        "family_id": "family-5a5533d51b7335936fd1",
+        "model_number": "SMILE-G3-BAT-9.3S",
+        "generation": "SMILE-G3",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-2eb366c9b1bebc4ef141",
+        "subject_type": "model",
+        "subject_id": "model-78dba1b9170b95cce355",
+        "field_name": "nominal_kwh",
+        "value_json": "9.6",
+        "quality": "verified",
+        "evidence_id": "evidence-d66c4c3ac401ef144907",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-3b6fd114c9eea434faac",
+        "subject_type": "model",
+        "subject_id": "model-78dba1b9170b95cce355",
+        "field_name": "usable_kwh",
+        "value_json": "9.3",
+        "quality": "verified",
+        "evidence_id": "evidence-d66c4c3ac401ef144907",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-4825c3ffacf2c326e370",
+        "subject_type": "model",
+        "subject_id": "model-78dba1b9170b95cce355",
+        "field_name": "chemistry",
+        "value_json": "\"LiFePO4\"",
+        "quality": "verified",
+        "evidence_id": "evidence-d66c4c3ac401ef144907",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-79253c0edc74117c410c",
+        "name": "Sigenergy"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-78ac55ce48deea111c0f",
+        "brand_id": "brand-79253c0edc74117c410c",
+        "category_id": "battery-market",
+        "name": "BAT 5.0/8.0"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-3c391d70035839933a53",
+        "source_type": "manufacturer",
+        "locator": "https://www.sigenergy.com/uploads/en_download/1746004536456799.pdf",
+        "document_version": "PDF 1746004536456799",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-44e07e17949d5b8ff2b1",
+        "source_id": "source-3c391d70035839933a53",
+        "location_ref": "p. 2, Product Specifications",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-c5aef8f7234af3e90cf1",
+        "family_id": "family-78ac55ce48deea111c0f",
+        "model_number": "SigenStor BAT 5.0",
+        "generation": "BAT 5.0/8.0",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-a08e6843da8f1a247afe",
+        "subject_type": "model",
+        "subject_id": "model-c5aef8f7234af3e90cf1",
+        "field_name": "nominal_kwh",
+        "value_json": "5.38",
+        "quality": "verified",
+        "evidence_id": "evidence-44e07e17949d5b8ff2b1",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-26459abb9826506ee2e9",
+        "subject_type": "model",
+        "subject_id": "model-c5aef8f7234af3e90cf1",
+        "field_name": "usable_kwh",
+        "value_json": "5.2",
+        "quality": "verified",
+        "evidence_id": "evidence-44e07e17949d5b8ff2b1",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-29b8c3a508358929549c",
+        "subject_type": "model",
+        "subject_id": "model-c5aef8f7234af3e90cf1",
+        "field_name": "charge_kw",
+        "value_json": "2.5",
+        "quality": "verified",
+        "evidence_id": "evidence-44e07e17949d5b8ff2b1",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-79e311a581c3c888f41d",
+        "subject_type": "model",
+        "subject_id": "model-c5aef8f7234af3e90cf1",
+        "field_name": "chemistry",
+        "value_json": "\"LiFePO4\"",
+        "quality": "verified",
+        "evidence_id": "evidence-44e07e17949d5b8ff2b1",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-415add6844dfe4dbb266",
+        "family_id": "family-78ac55ce48deea111c0f",
+        "model_number": "SigenStor BAT 8.0",
+        "generation": "BAT 5.0/8.0",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-c637b564f8968f5dfa04",
+        "subject_type": "model",
+        "subject_id": "model-415add6844dfe4dbb266",
+        "field_name": "nominal_kwh",
+        "value_json": "8.06",
+        "quality": "verified",
+        "evidence_id": "evidence-44e07e17949d5b8ff2b1",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-9890ace4b0571746dc8a",
+        "subject_type": "model",
+        "subject_id": "model-415add6844dfe4dbb266",
+        "field_name": "usable_kwh",
+        "value_json": "7.8",
+        "quality": "verified",
+        "evidence_id": "evidence-44e07e17949d5b8ff2b1",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-73605d1e489475a1e6e5",
+        "subject_type": "model",
+        "subject_id": "model-415add6844dfe4dbb266",
+        "field_name": "charge_kw",
+        "value_json": "4",
+        "quality": "verified",
+        "evidence_id": "evidence-44e07e17949d5b8ff2b1",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-342060c0c63f008bbe9f",
+        "subject_type": "model",
+        "subject_id": "model-415add6844dfe4dbb266",
+        "field_name": "chemistry",
+        "value_json": "\"LiFePO4\"",
+        "quality": "verified",
+        "evidence_id": "evidence-44e07e17949d5b8ff2b1",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-9d28d3134e5a65730277",
+        "name": "HYXI"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-b70d3feb193a0fc70be9",
+        "brand_id": "brand-9d28d3134e5a65730277",
+        "category_id": "battery-market",
+        "name": "AURA"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-8ffd8a60bc0d8c327131",
+        "source_type": "manufacturer",
+        "locator": "https://webfile.hyxipower.com/soft/20260916/UM_HYX-H%283-12%29K-HSA2_User-Manual_V1.2-20260904_EN.pdf",
+        "document_version": "V1.2 2026-09-04",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-7ac243153a9f925bcd46",
+        "source_id": "source-8ffd8a60bc0d8c327131",
+        "location_ref": "p. 86, 10.2 Battery Technical Parameters",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-349e9f2d7698b52ea6a1",
+        "family_id": "family-b70d3feb193a0fc70be9",
+        "model_number": "BAT-Q7",
+        "generation": "AURA",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-9168ee7807624629a915",
+        "subject_type": "model",
+        "subject_id": "model-349e9f2d7698b52ea6a1",
+        "field_name": "nominal_kwh",
+        "value_json": "7.03",
+        "quality": "verified",
+        "evidence_id": "evidence-7ac243153a9f925bcd46",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-cde8215def2e7a3d301e",
+        "subject_type": "model",
+        "subject_id": "model-349e9f2d7698b52ea6a1",
+        "field_name": "usable_kwh",
+        "value_json": "6.7",
+        "quality": "verified",
+        "evidence_id": "evidence-7ac243153a9f925bcd46",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-16df90612c23a8fd5b5f",
+        "subject_type": "model",
+        "subject_id": "model-349e9f2d7698b52ea6a1",
+        "field_name": "chemistry",
+        "value_json": "\"LiFePO4\"",
+        "quality": "verified",
+        "evidence_id": "evidence-7ac243153a9f925bcd46",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-746f534369a09d8c2b1a",
+        "family_id": "family-b70d3feb193a0fc70be9",
+        "model_number": "BAT-Q9",
+        "generation": "AURA",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-5e8137a91cfc281aacca",
+        "subject_type": "model",
+        "subject_id": "model-746f534369a09d8c2b1a",
+        "field_name": "nominal_kwh",
+        "value_json": "9.04",
+        "quality": "verified",
+        "evidence_id": "evidence-7ac243153a9f925bcd46",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-dbb8e41af88cf11e2b73",
+        "subject_type": "model",
+        "subject_id": "model-746f534369a09d8c2b1a",
+        "field_name": "usable_kwh",
+        "value_json": "8.6",
+        "quality": "verified",
+        "evidence_id": "evidence-7ac243153a9f925bcd46",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-4e9b5de99c6cc4f329b4",
+        "subject_type": "model",
+        "subject_id": "model-746f534369a09d8c2b1a",
+        "field_name": "chemistry",
+        "value_json": "\"LiFePO4\"",
+        "quality": "verified",
+        "evidence_id": "evidence-7ac243153a9f925bcd46",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-df853f864c74fa85acd3",
+        "name": "Huawei"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-8362497621426436425e",
+        "brand_id": "brand-df853f864c74fa85acd3",
+        "category_id": "battery-market",
+        "name": "S1"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-27a3aac37f43c8175099",
+        "source_type": "manufacturer",
+        "locator": "https://solar.huawei.com/nl/products/LUNA2000-7-14-21-S1/specs/",
+        "document_version": "webpage-unversioned",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-3cb60637cb22ba493e39",
+        "source_id": "source-27a3aac37f43c8175099",
+        "location_ref": "Bruikbare energie; productassortiment",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-b7caf0e67c65238360cc",
+        "family_id": "family-8362497621426436425e",
+        "model_number": "LUNA2000-7-S1",
+        "generation": "S1",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-b7caf0e67c65238360cc",
+        "model_id": "model-b7caf0e67c65238360cc",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-24dec15cd5b72920d72e",
+        "subject_type": "configuration",
+        "subject_id": "config-b7caf0e67c65238360cc",
+        "field_name": "usable_kwh",
+        "value_json": "6.9",
+        "quality": "verified",
+        "evidence_id": "evidence-3cb60637cb22ba493e39",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-0d6feddf02ec975ff19b",
+        "family_id": "family-8362497621426436425e",
+        "model_number": "LUNA2000-14-S1",
+        "generation": "S1",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-0d6feddf02ec975ff19b",
+        "model_id": "model-0d6feddf02ec975ff19b",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-6b09174bd5611e009ede",
+        "subject_type": "configuration",
+        "subject_id": "config-0d6feddf02ec975ff19b",
+        "field_name": "usable_kwh",
+        "value_json": "13.8",
+        "quality": "verified",
+        "evidence_id": "evidence-3cb60637cb22ba493e39",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-fda66e8289d6bd34b635",
+        "family_id": "family-8362497621426436425e",
+        "model_number": "LUNA2000-21-S1",
+        "generation": "S1",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-fda66e8289d6bd34b635",
+        "model_id": "model-fda66e8289d6bd34b635",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-f31be59bb21e5ef05d2e",
+        "subject_type": "configuration",
+        "subject_id": "config-fda66e8289d6bd34b635",
+        "field_name": "usable_kwh",
+        "value_json": "20.7",
+        "quality": "verified",
+        "evidence_id": "evidence-3cb60637cb22ba493e39",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-3ee20217a3dd3d7fa643",
+        "brand_id": "brand-df853f864c74fa85acd3",
+        "category_id": "battery-market",
+        "name": "S0"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-72771284f0d11f50309a",
+        "source_type": "manufacturer",
+        "locator": "https://solar.huawei.com/download?p=%2F-%2Fmedia%2FSolar%2Fattachment%2Fpdf%2Feu%2Fdatasheet%2FLUNA2000-5_10_15-S0.pdf",
+        "document_version": "PDF S0",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-07d439dd7fd51a9642ce",
+        "source_id": "source-72771284f0d11f50309a",
+        "location_ref": "p. 2, model table",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-911a0844b4a1b913964c",
+        "family_id": "family-3ee20217a3dd3d7fa643",
+        "model_number": "LUNA2000-5-S0",
+        "generation": "S0",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-911a0844b4a1b913964c",
+        "model_id": "model-911a0844b4a1b913964c",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-93bb687c7fdd2e63c3f6",
+        "subject_type": "configuration",
+        "subject_id": "config-911a0844b4a1b913964c",
+        "field_name": "module_kwh",
+        "value_json": "5",
+        "quality": "verified",
+        "evidence_id": "evidence-07d439dd7fd51a9642ce",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-f89f85382f9c9bd30a09",
+        "name": "Tesla"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-4661b0fd24483307d16f",
+        "brand_id": "brand-f89f85382f9c9bd30a09",
+        "category_id": "battery-market",
+        "name": "3"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-80a8031c3492c35a2d1e",
+        "source_type": "manufacturer",
+        "locator": "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/Datasheet/nl-nl/Powerwall-3-Datasheet-NL.pdf",
+        "document_version": "NL datasheet",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-a680deaa5cfa2166c544",
+        "source_id": "source-80a8031c3492c35a2d1e",
+        "location_ref": "Specificaties Powerwall 3",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-6f229161047b08359e4e",
+        "family_id": "family-4661b0fd24483307d16f",
+        "model_number": "Powerwall 3",
+        "generation": "3",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-6f229161047b08359e4e",
+        "model_id": "model-6f229161047b08359e4e",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-b56d5d95bdfe0c17fc85",
+        "subject_type": "configuration",
+        "subject_id": "config-6f229161047b08359e4e",
+        "field_name": "usable_kwh",
+        "value_json": "13.5",
+        "quality": "verified",
+        "evidence_id": "evidence-a680deaa5cfa2166c544",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-82b371b70280e3888b9f",
+        "subject_type": "configuration",
+        "subject_id": "config-6f229161047b08359e4e",
+        "field_name": "phase",
+        "value_json": "1",
+        "quality": "verified",
+        "evidence_id": "evidence-a680deaa5cfa2166c544",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-f8f364a95b59e52a7374",
+        "name": "Enphase"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-3b86f28865033a6ad277",
+        "brand_id": "brand-f8f364a95b59e52a7374",
+        "category_id": "battery-market",
+        "name": "5P FlexPhase"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-75ecfb0058e74f912a3d",
+        "source_type": "manufacturer",
+        "locator": "https://enphase.com/nl-nl/media/22099",
+        "document_version": "EMEA datasheet",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-168937aa83d2bc77209e",
+        "source_id": "source-75ecfb0058e74f912a3d",
+        "location_ref": "Key specifications",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-3fc0c13e1c5079f3d902",
+        "family_id": "family-3b86f28865033a6ad277",
+        "model_number": "IQ Battery 5P with FlexPhase",
+        "generation": "5P FlexPhase",
+        "region": "EMEA"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-3fc0c13e1c5079f3d902",
+        "model_id": "model-3fc0c13e1c5079f3d902",
+        "region": "EMEA"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-d90c1d639b903658090b",
+        "subject_type": "configuration",
+        "subject_id": "config-3fc0c13e1c5079f3d902",
+        "field_name": "usable_kwh",
+        "value_json": "5",
+        "quality": "verified",
+        "evidence_id": "evidence-168937aa83d2bc77209e",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-bc6eaa2bd192a5214390",
+        "subject_type": "configuration",
+        "subject_id": "config-3fc0c13e1c5079f3d902",
+        "field_name": "chemistry",
+        "value_json": "\"Li-ion\"",
+        "quality": "verified",
+        "evidence_id": "evidence-168937aa83d2bc77209e",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-2efb8f0e325168629985",
+        "name": "Sungrow"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-118af489ab66bf398dd9",
+        "brand_id": "brand-2efb8f0e325168629985",
+        "category_id": "battery-market",
+        "name": "SBR"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-61e3bf9af296cd77eb49",
+        "source_type": "manufacturer",
+        "locator": "https://info-support.sungrowpower.com/application/pdf/2024/09/13/DS_20240907_SBR064_096_128_160_192_224_256_Datasheet_V5_EN.pdf",
+        "document_version": "V5 2024-09-07",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-bb34622542eabe79d786",
+        "source_id": "source-61e3bf9af296cd77eb49",
+        "location_ref": "System data",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-f73725b4a40ef5cfdb31",
+        "family_id": "family-118af489ab66bf398dd9",
+        "model_number": "SBR096",
+        "generation": "SBR",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-f73725b4a40ef5cfdb31",
+        "model_id": "model-f73725b4a40ef5cfdb31",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-f443a852a2a8c2d32b6f",
+        "subject_type": "configuration",
+        "subject_id": "config-f73725b4a40ef5cfdb31",
+        "field_name": "usable_kwh",
+        "value_json": "9.6",
+        "quality": "verified",
+        "evidence_id": "evidence-bb34622542eabe79d786",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-b7d26cf259eaad08ad09",
+        "subject_type": "configuration",
+        "subject_id": "config-f73725b4a40ef5cfdb31",
+        "field_name": "module_kwh",
+        "value_json": "3.2",
+        "quality": "verified",
+        "evidence_id": "evidence-bb34622542eabe79d786",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-790dbde9db7eac376b35",
+        "subject_type": "configuration",
+        "subject_id": "config-f73725b4a40ef5cfdb31",
+        "field_name": "modules",
+        "value_json": "3",
+        "quality": "verified",
+        "evidence_id": "evidence-bb34622542eabe79d786",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-38eb323200f8d0852ddf",
+        "family_id": "family-118af489ab66bf398dd9",
+        "model_number": "SBR128",
+        "generation": "SBR",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-38eb323200f8d0852ddf",
+        "model_id": "model-38eb323200f8d0852ddf",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-12e32ac1517654664062",
+        "subject_type": "configuration",
+        "subject_id": "config-38eb323200f8d0852ddf",
+        "field_name": "usable_kwh",
+        "value_json": "12.8",
+        "quality": "verified",
+        "evidence_id": "evidence-bb34622542eabe79d786",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-f8b7886cd5d2d92ed340",
+        "subject_type": "configuration",
+        "subject_id": "config-38eb323200f8d0852ddf",
+        "field_name": "module_kwh",
+        "value_json": "3.2",
+        "quality": "verified",
+        "evidence_id": "evidence-bb34622542eabe79d786",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-85202656280a4752dadb",
+        "subject_type": "configuration",
+        "subject_id": "config-38eb323200f8d0852ddf",
+        "field_name": "modules",
+        "value_json": "4",
+        "quality": "verified",
+        "evidence_id": "evidence-bb34622542eabe79d786",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-521d76eaac510e88bc27",
+        "name": "Sessy"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-67d1ee97550edb3291fd",
+        "brand_id": "brand-521d76eaac510e88bc27",
+        "category_id": "battery-market",
+        "name": "versie afhankelijk"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-ca988f32884493349ee8",
+        "source_type": "manufacturer",
+        "locator": "https://www.sessy.nl/specificaties/",
+        "document_version": "webpage-unversioned",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-b2af874cda60a25c9761",
+        "source_id": "source-ca988f32884493349ee8",
+        "location_ref": "Batterij / Vermogen",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-e4adab03d23b757af59f",
+        "family_id": "family-67d1ee97550edb3291fd",
+        "model_number": "Sessy 5 kWh",
+        "generation": "versie afhankelijk",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-e4adab03d23b757af59f",
+        "model_id": "model-e4adab03d23b757af59f",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-f7254ff01bbf2ce762ac",
+        "subject_type": "configuration",
+        "subject_id": "config-e4adab03d23b757af59f",
+        "field_name": "usable_kwh",
+        "value_json": "5",
+        "quality": "verified",
+        "evidence_id": "evidence-b2af874cda60a25c9761",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-3573bf808fba82e6489b",
+        "subject_type": "configuration",
+        "subject_id": "config-e4adab03d23b757af59f",
+        "field_name": "chemistry",
+        "value_json": "\"LFP\"",
+        "quality": "verified",
+        "evidence_id": "evidence-b2af874cda60a25c9761",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-7bff8a63c8e007fcf634",
+        "subject_type": "configuration",
+        "subject_id": "config-e4adab03d23b757af59f",
+        "field_name": "charge_kw",
+        "value_json": "2.2",
+        "quality": "verified",
+        "evidence_id": "evidence-b2af874cda60a25c9761",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-69a8988ba2a6f45dc00b",
+        "subject_type": "configuration",
+        "subject_id": "config-e4adab03d23b757af59f",
+        "field_name": "discharge_kw",
+        "value_json": "1.7",
+        "quality": "verified",
+        "evidence_id": "evidence-b2af874cda60a25c9761",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-5698e3d63aa46c5df9aa",
+        "family_id": "family-67d1ee97550edb3291fd",
+        "model_number": "Sessy 10 kWh",
+        "generation": "versie afhankelijk",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-5698e3d63aa46c5df9aa",
+        "model_id": "model-5698e3d63aa46c5df9aa",
+        "region": "NL"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-de13ad7f1f5e66ddce37",
+        "subject_type": "configuration",
+        "subject_id": "config-5698e3d63aa46c5df9aa",
+        "field_name": "usable_kwh",
+        "value_json": "10",
+        "quality": "verified",
+        "evidence_id": "evidence-b2af874cda60a25c9761",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-4ea2365fb5cc17f851ee",
+        "subject_type": "configuration",
+        "subject_id": "config-5698e3d63aa46c5df9aa",
+        "field_name": "chemistry",
+        "value_json": "\"LFP\"",
+        "quality": "verified",
+        "evidence_id": "evidence-b2af874cda60a25c9761",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-d79d96f2fde13fd5f686",
+        "subject_type": "configuration",
+        "subject_id": "config-5698e3d63aa46c5df9aa",
+        "field_name": "charge_kw",
+        "value_json": "2.2",
+        "quality": "verified",
+        "evidence_id": "evidence-b2af874cda60a25c9761",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-03bacc60fd5521bf0739",
+        "subject_type": "configuration",
+        "subject_id": "config-5698e3d63aa46c5df9aa",
+        "field_name": "discharge_kw",
+        "value_json": "1.7",
+        "quality": "verified",
+        "evidence_id": "evidence-b2af874cda60a25c9761",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-de6fbe859c30beaca390",
+        "name": "BYD"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-642214e6a21ad35ec2fa",
+        "brand_id": "brand-de6fbe859c30beaca390",
+        "category_id": "battery-market",
+        "name": "HVS"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-9944615636b34b357b6c",
+        "source_type": "manufacturer",
+        "locator": "https://site.bydbatterybox.com/uploads/downloads/BCU2.0_250918_BYD_Battery-Box_Premium_HVS%26HVM_Quick_Start_Guide_V1.0_Multi-Language-68cbb4afe5ca5.pdf",
+        "document_version": "V1.0 BCU2.0",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-d7cb0315a1e803f57978",
+        "source_id": "source-9944615636b34b357b6c",
+        "location_ref": "Model overview",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-a5309020da8d46b80c61",
+        "family_id": "family-642214e6a21ad35ec2fa",
+        "model_number": "Battery-Box Premium HVS 5.1",
+        "generation": "HVS",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "configuration",
+      "record": {
+        "id": "config-a5309020da8d46b80c61",
+        "model_id": "model-a5309020da8d46b80c61",
+        "region": "EU-document"
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-7f0955835a4f6fa83cd9",
+        "name": "GoodWe"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-9b8d46d2f03c9d95840e",
+        "brand_id": "brand-7f0955835a4f6fa83cd9",
+        "category_id": "battery-market",
+        "name": "Lynx Home F G2"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-611e094e626e72d2e88d",
+        "source_type": "manufacturer",
+        "locator": "https://www.goodwe.com/Ftp/datesheet/Lynx-Home-F-G2.pdf",
+        "document_version": "unversioned",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-3723c16e2c7f561eb877",
+        "source_id": "source-611e094e626e72d2e88d",
+        "location_ref": "p2, batterijmodule",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-3d8e8a864cb1455a906a",
+        "family_id": "family-9b8d46d2f03c9d95840e",
+        "model_number": "LX F3.2-20",
+        "generation": "Lynx Home F G2",
+        "region": "CN-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-06edfdecae284f80d756",
+        "subject_type": "model",
+        "subject_id": "model-3d8e8a864cb1455a906a",
+        "field_name": "module_kwh",
+        "value_json": "3.2",
+        "quality": "verified",
+        "evidence_id": "evidence-3723c16e2c7f561eb877",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-e47ae0635b7498144cb5",
+        "name": "SolaX"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-7b74f51c3c31ab2950c6",
+        "brand_id": "brand-e47ae0635b7498144cb5",
+        "category_id": "battery-market",
+        "name": "T-BAT H"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-e874903595936fb1d0d2",
+        "source_type": "manufacturer",
+        "locator": "https://uk.solaxpower.com/products/t-bat-sys-hv-5-8.html",
+        "document_version": "unversioned",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-d993d1faeee12eb25adf",
+        "source_id": "source-e874903595936fb1d0d2",
+        "location_ref": "Product technical specifications",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-9cf13530f17c5b8ade9e",
+        "family_id": "family-7b74f51c3c31ab2950c6",
+        "model_number": "T-BAT H 5.8",
+        "generation": "T-BAT H",
+        "region": "UK-page"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-3f18dfbc4f37b3e62ead",
+        "subject_type": "model",
+        "subject_id": "model-9cf13530f17c5b8ade9e",
+        "field_name": "module_kwh",
+        "value_json": "5.8",
+        "quality": "verified",
+        "evidence_id": "evidence-d993d1faeee12eb25adf",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "brand",
+      "record": {
+        "id": "brand-9c7222c6fc00126a6d35",
+        "name": "Growatt"
+      }
+    },
+    {
+      "type": "family",
+      "record": {
+        "id": "family-e9533a5419afbdb94472",
+        "brand_id": "brand-9c7222c6fc00126a6d35",
+        "category_id": "battery-market",
+        "name": "ARK XH"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-8af2a9aeb4e0539fcbda",
+        "source_type": "manufacturer",
+        "locator": "https://au.growatt.com/upload/file/20220829/b765faabaa3db69f873b67879d307f2b.pdf",
+        "document_version": "unversioned",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "evidence",
+      "record": {
+        "id": "evidence-fd9d0016dbda455514fb",
+        "source_id": "source-8af2a9aeb4e0539fcbda",
+        "location_ref": "p2, battery module",
+        "checked_at": "2026-12-28"
+      }
+    },
+    {
+      "type": "model",
+      "record": {
+        "id": "model-13000e40e44cade56864",
+        "family_id": "family-e9533a5419afbdb94472",
+        "model_number": "ARK 2.5H-A1",
+        "generation": "ARK XH",
+        "region": "AU-document"
+      }
+    },
+    {
+      "type": "fact",
+      "record": {
+        "id": "fact-f550b0d1483abaf0c938",
+        "subject_type": "model",
+        "subject_id": "model-13000e40e44cade56864",
+        "field_name": "module_kwh",
+        "value_json": "2.56",
+        "quality": "verified",
+        "evidence_id": "evidence-fd9d0016dbda455514fb",
+        "derivation_json": null,
+        "supersedes_id": null
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-tbt-public-27d289ffa58f",
+        "source_type": "public-feed",
+        "locator": "https://www.thuisbatterijteam.nl/openai-product-feed.csv",
+        "document_version": "27d289ffa58fc65e",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-f10e36ee51e27a2ba049",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-15",
+        "title": "AlphaESS 3.8 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 410795,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-011163180ec5695d9e4a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-16",
+        "title": "AlphaESS 7.7 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 598345,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-66ddc585acd43c5c5047",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-17",
+        "title": "AlphaESS 7.7 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 531795,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c3dbb5f1147bd390f099",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-18",
+        "title": "AlphaESS 10.1 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 664895,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-7292e3d5a00f5a8158ef",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-19",
+        "title": "AlphaESS 11.55 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 676995,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-e95f651f83e95d6ce66a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-20",
+        "title": "AlphaESS 11.55 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 713295,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-74eac4126a24ec1e6d24",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-21",
+        "title": "AlphaESS 15.4 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 834295,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-11e4e00090c2fb33b11d",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-22",
+        "title": "AlphaESS 15.4 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 797995,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-8f72b6bbb4c51ce6536b",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-23",
+        "title": "AlphaESS 19.25 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 955295,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-19eb5ef15e87f1bf6a03",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-24",
+        "title": "AlphaESS 20.2 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 1015795,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-544ba5e3be06e8762351",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-25",
+        "title": "AlphaESS 23.1 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1088395,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-057247d0c2bfe549a5ed",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-26",
+        "title": "AlphaESS 30.8 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1318295,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-f9a078232c3f29e7bff3",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-27",
+        "title": "AlphaESS 38.5 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1560295,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c19b4d52eeead7c8dc79",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-28",
+        "title": "AlphaESS 46.2 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1802295,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-69b0a42b5eeb8a0032e9",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-29",
+        "title": "Sigenergy 6 kWh Thuisbatterij met 4 kW Omvormer (1-fase)",
+        "amount_minor": 593626,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-e51df6bc74ebacfcc60d",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-30",
+        "title": "Sigenergy 6 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 599797,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c38e0029c5767a2ff4fb",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-31",
+        "title": "Sigenergy 9 kWh Thuisbatterij met 8 kW Omvormer (3-fase)",
+        "amount_minor": 812878,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-211fdd01293f591cda79",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-32",
+        "title": "Sigenergy 12 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 842160,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-a7f28bb0635342f35990",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-33",
+        "title": "Sigenergy 18 kWh Thuisbatterij met 8 kW Omvormer (3-fase)",
+        "amount_minor": 1209395,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c8cbafa3325a627ba6ee",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-34",
+        "title": "Sigenergy 18 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1216897,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-9fbcee72eadab7dfb13a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-35",
+        "title": "Sigenergy 18 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+        "amount_minor": 1253802,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-94f419bc3b69818b30ef",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-36",
+        "title": "Sigenergy 27 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1565740,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-aab2bfcdf186ff37eab2",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-37",
+        "title": "Sigenergy 27 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+        "amount_minor": 1602645,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-204e974903097928d23a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-38",
+        "title": "Sigenergy 36 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+        "amount_minor": 2044053,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c28cd386a3314dc9cf5b",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-39",
+        "title": "Sigenergy 45 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+        "amount_minor": 2437182,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-8fc905cfa73219f486d1",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-40",
+        "title": "Sigenergy 54 kWh Thuisbatterij met 12 kW Omvormer (3-fase)",
+        "amount_minor": 2721290,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-da9a83a519c78d8c24db",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-88",
+        "title": "AlphaESS 9.3 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 526955,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-0fc78297e053ea9f519c",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-89",
+        "title": "AlphaESS 27.9 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 962555,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-3298b25f09d04a6ec3b9",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-90",
+        "title": "AlphaESS 18.6 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 738705,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-f7a73ba81af5132c9555",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-91",
+        "title": "AlphaESS 37.2 kWh Thuisbatterij met 5 kW Omvormer (1-fase)",
+        "amount_minor": 1185800,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-fe65fbd8e8de8010afbd",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-92",
+        "title": "AlphaESS 9.3 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 593505,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-32fcaf725c864326855c",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-93",
+        "title": "AlphaESS 18.6 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 805255,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-857a335c8f700d04e7cd",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-94",
+        "title": "AlphaESS 27.9 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1017005,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-b8865fff4c5a3ff4ba75",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-95",
+        "title": "AlphaESS 37.2 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1240250,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-323eb65d104115b2e701",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-96",
+        "title": "AlphaESS 46.5 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1488300,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-f13519ab73183bdb255a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-97",
+        "title": "AlphaESS 55.8 kWh Thuisbatterij met 10 kW Omvormer (3-fase)",
+        "amount_minor": 1748450,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-50328e1bc262defa43d2",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3186",
+        "title": "AlphaESS 18.6 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+        "amount_minor": 926255,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-7ccd1694b71b195be87a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3188",
+        "title": "AlphaESS 27.9 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+        "amount_minor": 1136795,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-3aecfe5a9dd7ab9cea3c",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3189",
+        "title": "AlphaESS 37.2 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+        "amount_minor": 1360040,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-d20071a431dc86d554f9",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3190",
+        "title": "AlphaESS 37.2 kWh Thuisbatterij met 20 kW Omvormer (3-fase)",
+        "amount_minor": 1420540,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-f37536ca5709be12a636",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3191",
+        "title": "AlphaESS 46.5 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+        "amount_minor": 1608090,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-d41c92cf701fb03b8141",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3192",
+        "title": "AlphaESS 46.5 kWh Thuisbatterij met 20 kW Omvormer (3-fase)",
+        "amount_minor": 1668590,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-627c3c6eade86f1d4721",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3194",
+        "title": "AlphaESS 55.8 kWh Thuisbatterij met 15 kW Omvormer (3-fase)",
+        "amount_minor": 1868240,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-7165d43740cb9f753dba",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3195",
+        "title": "AlphaESS 55.8 kWh Thuisbatterij met 20 kW Omvormer (3-fase)",
+        "amount_minor": 1928740,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-240068b4c63e61651b5a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3252",
+        "title": "AlphaESS SMILE-G3-EVCT11 laadpaal 11 kW",
+        "amount_minor": 177870,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"AlphaESS\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-a6510531dd8de275e8a9",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3314",
+        "title": "Sigenergy SigenStor NEO 6.0 – 6 kWh – 4,6 kW omvormer (1-fase)",
+        "amount_minor": 615769,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-3304b925750e8de4ba79",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3315",
+        "title": "Sigenergy SigenStor NEO 8.0 – 8 kWh – 6 kW omvormer (3-fase)",
+        "amount_minor": 713779,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-a68b1e613847fc27f0e5",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3316",
+        "title": "Sigenergy SigenStor NEO 6.0 – 12 kWh – 6 kW omvormer (3-fase)",
+        "amount_minor": 871079,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c20d7eaaf8d0044d7e44",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3317",
+        "title": "Sigenergy SigenStor NEO 6.0 – 12 kWh – 8 kW omvormer (3-fase)",
+        "amount_minor": 895279,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-882c35bcc207ce279a66",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3318",
+        "title": "Sigenergy SigenStor NEO 8.0 – 16 kWh – 10 kW omvormer (3-fase)",
+        "amount_minor": 955779,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c582ec14e9be1b227507",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3319",
+        "title": "Sigenergy SigenStor NEO 8.0 – 16 kWh – 12 kW omvormer (3-fase)",
+        "amount_minor": 967879,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-85d3396157fdf583c869",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3320",
+        "title": "Sigenergy SigenStor NEO 8.0 – 16 kWh – 8 kW omvormer (3-fase)",
+        "amount_minor": 943679,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-d41f686624e2fdc96c24",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3321",
+        "title": "Sigenergy SigenStor NEO 6.0 – 18 kWh – 10 kW omvormer (3-fase)",
+        "amount_minor": 1100979,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-ec6440a9c03c26708c6c",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3322",
+        "title": "Sigenergy SigenStor NEO 6.0 – 18 kWh – 12 kW omvormer (3-fase)",
+        "amount_minor": 1125179,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-8046057c1e47723225c6",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3323",
+        "title": "Sigenergy SigenStor NEO 6.0 – 18 kWh – 8 kW omvormer (3-fase)",
+        "amount_minor": 1088879,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-fb1f9121ef3f9cfa0f99",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3324",
+        "title": "Sigenergy SigenStor NEO 8.0 – 24 kWh – 10 kW omvormer (3-fase)",
+        "amount_minor": 1294579,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-3c21109e707502f8f907",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3325",
+        "title": "Sigenergy SigenStor NEO 8.0 – 24 kWh – 12 kW omvormer (3-fase)",
+        "amount_minor": 1306679,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-4369fdec00eeef6c1634",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3326",
+        "title": "Sigenergy SigenStor NEO 8.0 – 24 kWh – 8 kW omvormer (3-fase)",
+        "amount_minor": 1282479,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-9f1f618bcd72bde83c30",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3327",
+        "title": "Sigenergy SigenStor NEO 6.0 – 24 kWh – 10 kW omvormer (3-fase)",
+        "amount_minor": 1294579,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-8e4d5bec2ff9c43221fc",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3328",
+        "title": "Sigenergy SigenStor NEO 6.0 – 24 kWh – 12 kW omvormer (3-fase)",
+        "amount_minor": 1306679,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-6642e96bea9bb68265cd",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3329",
+        "title": "Sigenergy SigenStor NEO 6.0 – 30 kWh – 10 kW omvormer (3-fase)",
+        "amount_minor": 1476079,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-8a84613c3c049a4f42fb",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3330",
+        "title": "Sigenergy SigenStor NEO 6.0 – 30 kWh – 12 kW omvormer (3-fase)",
+        "amount_minor": 1500279,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-aa3d38567f2b074bd496",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3331",
+        "title": "Sigenergy SigenStor NEO 8.0 – 32 kWh – 10 kW omvormer (3-fase)",
+        "amount_minor": 1379279,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c1358fbd131d6aba9396",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3332",
+        "title": "Sigenergy SigenStor NEO 8.0 – 32 kWh – 12 kW omvormer (3-fase)",
+        "amount_minor": 1403479,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-fb223c1bed8013d9cf9a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3333",
+        "title": "Sigenergy SigenStor NEO 6.0 – 36 kWh – 10 kW omvormer (3-fase)",
+        "amount_minor": 1681779,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-e21a6b794aec1712cd0e",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3334",
+        "title": "Sigenergy SigenStor NEO 6.0 – 36 kWh – 12 kW omvormer (3-fase)",
+        "amount_minor": 1693879,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-7b05b7ca62ad6d8f4bd7",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3335",
+        "title": "Sigenergy SigenStor NEO 8.0 – 40 kWh – 10 kW omvormer (3-fase)",
+        "amount_minor": 1597079,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-d94856003cc002f1f8aa",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3336",
+        "title": "Sigenergy SigenStor NEO 8.0 – 40 kWh – 12 kW omvormer (3-fase)",
+        "amount_minor": 1621279,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-adc5ad8fc7f5db2d2371",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3337",
+        "title": "Sigenergy SigenStor NEO 8.0 – 48 kWh – 10 kW omvormer (3-fase)",
+        "amount_minor": 1814879,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-471100f12c8adf696b64",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3338",
+        "title": "Sigenergy SigenStor NEO 8.0 – 48 kWh – 12 kW omvormer (3-fase)",
+        "amount_minor": 1826979,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-59aad1082eb03e4f8067",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3339",
+        "title": "Sigenergy SigenStor NEO 6.0 – 6 kWh – 6 kW omvormer (3-fase)",
+        "amount_minor": 681230,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "available",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sigenergy\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-0d87624593b539c82ff5",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3260",
+        "title": "HYXI AURA 9 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+        "amount_minor": 782421,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c7a23c65491e122e9f03",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3261",
+        "title": "HYXI AURA 18 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+        "amount_minor": 972573,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-0ca8774fc5066dcc128a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3262",
+        "title": "HYXI AURA 27 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+        "amount_minor": 1196281,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c3f5610662171d344bc7",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3263",
+        "title": "HYXI AURA 36 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+        "amount_minor": 1453546,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-1c450f6dbd4ae3e7b9c8",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3264",
+        "title": "HYXI AURA 45 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+        "amount_minor": 1710811,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-c1a55318b33d2e88dc0f",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3265",
+        "title": "HYXI AURA 54 kWh Thuisbatterij met 5 kW omvormer (1-fase)",
+        "amount_minor": 1968076,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-9926dc844384b6b7bf45",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3272",
+        "title": "HYXI AURA 9 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+        "amount_minor": 804792,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-f5205c055437cdd8af81",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3287",
+        "title": "HYXI AURA 18 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+        "amount_minor": 994944,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-2acb21e3b0c630d0f387",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3288",
+        "title": "HYXI AURA 27 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+        "amount_minor": 1229838,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-346f5429dc3e006b3a2e",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3289",
+        "title": "HYXI AURA 36 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+        "amount_minor": 1475917,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-1fd99becbd44038c1ba0",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3290",
+        "title": "HYXI AURA 45 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+        "amount_minor": 1733182,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-37a564f03198f01286aa",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3291",
+        "title": "HYXI AURA 54 kWh Thuisbatterij met 5 kW omvormer (3-fase)",
+        "amount_minor": 1990446,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-25646bb37a1fb9f9bc64",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3292",
+        "title": "HYXI AURA 9 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+        "amount_minor": 827162,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-b07f5195a3078b643a33",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3273",
+        "title": "HYXI AURA 18 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+        "amount_minor": 1017315,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-d3ecfb727b056d9bd152",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3293",
+        "title": "HYXI AURA 27 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+        "amount_minor": 1252208,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-ba9dc0d3512eed257a47",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3294",
+        "title": "HYXI AURA 36 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+        "amount_minor": 1498287,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-fc182bc8022d5dc28a13",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3295",
+        "title": "HYXI AURA 45 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+        "amount_minor": 1755553,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-aae98fa5d739e28f5abd",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3296",
+        "title": "HYXI AURA 54 kWh Thuisbatterij met 8 kW omvormer (3-fase)",
+        "amount_minor": 2012818,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-9a4fb88bedd1c5ec6bd9",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3266",
+        "title": "HYXI AURA 9 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+        "amount_minor": 838347,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-1db25b02eec444e42e8e",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3267",
+        "title": "HYXI AURA 18 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+        "amount_minor": 1028500,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-51db3170672f9848afbe",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3268",
+        "title": "HYXI AURA 27 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+        "amount_minor": 1274579,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-dc3b010089df61624d64",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3269",
+        "title": "HYXI AURA 36 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+        "amount_minor": 1531844,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-adc3ff354df73e265c62",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3270",
+        "title": "HYXI AURA 45 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+        "amount_minor": 1789110,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-d062c52b8143e1a341a4",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3271",
+        "title": "HYXI AURA 54 kWh Thuisbatterij met 10 kW omvormer (3-fase)",
+        "amount_minor": 2035189,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-9d7b6f97270505b0e94c",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3297",
+        "title": "HYXI AURA 9 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+        "amount_minor": 871904,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-8469e64d93c67634f62a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3298",
+        "title": "HYXI AURA 18 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+        "amount_minor": 1062056,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-037d8f7e8d0caf2b526b",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3274",
+        "title": "HYXI AURA 27 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+        "amount_minor": 1296951,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-a8f3a1c889ff546182c2",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3275",
+        "title": "HYXI AURA 36 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+        "amount_minor": 1554215,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-71cef432a16624afae3a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3299",
+        "title": "HYXI AURA 45 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+        "amount_minor": 1811480,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-b4811aa910a9d7a863e1",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3300",
+        "title": "HYXI AURA 54 kWh Thuisbatterij met 12 kW omvormer (3-fase)",
+        "amount_minor": 2068744,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-5af253b4621eda929ff5",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3276",
+        "title": "HYXI AURA 36 kWh Thuisbatterij met 15 kW omvormer (3-fase)",
+        "amount_minor": 1598957,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-0440245592b178e6f82a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3277",
+        "title": "HYXI AURA 45 kWh Thuisbatterij met 15 kW omvormer (3-fase)",
+        "amount_minor": 1845036,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-97c0df5daec1529829a4",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3278",
+        "title": "HYXI AURA 45 kWh Thuisbatterij met 20 kW omvormer (3-fase)",
+        "amount_minor": 1878593,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-597eeb9b3eda61d9f7bc",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3279",
+        "title": "HYXI AURA 54 kWh Thuisbatterij met 20 kW omvormer (3-fase)",
+        "amount_minor": 2124672,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-b77f021e16fabca83284",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3309",
+        "title": "HYXI AURA 9 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+        "amount_minor": 1006130,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-59f3afdd31b0acc52b7a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3310",
+        "title": "HYXI AURA 18 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+        "amount_minor": 1196281,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-6c1dd76285a25c5fdc0a",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3311",
+        "title": "HYXI AURA 27 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+        "amount_minor": 1442361,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-8f27105bcb9474103f16",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3312",
+        "title": "HYXI AURA 36 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+        "amount_minor": 1699625,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-bbfdd459bdea6825bb3e",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3313",
+        "title": "HYXI AURA 45 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+        "amount_minor": 1956891,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-84d358d66fc18a6142a0",
+        "source_id": "source-tbt-public-27d289ffa58f",
+        "external_id": "tbt-wc-3280",
+        "title": "HYXI AURA 54 kWh Thuisbatterij met 30 kW omvormer (3-fase)",
+        "amount_minor": 2214155,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "scope_type": "unknown",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"HYXI\",\"source_version\":\"27d289ffa58fc65e\",\"release_status\":\"unconfirmed\",\"scope_note\":\"SKU, btw en installatie niet bewezen\"}"
+      }
+    },
+    {
+      "type": "source",
+      "record": {
+        "id": "source-sessy-public-20261228",
+        "source_type": "public-page",
+        "locator": "https://www.sessy.nl/bestellen/",
+        "document_version": "webpage-20261228",
+        "rights_status": "unknown",
+        "document_status": "unknown"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-6fd945b4eaa6ca9d8da3",
+        "source_id": "source-sessy-public-20261228",
+        "external_id": "Sessy slimme thuisbatterij 5 kWh",
+        "title": "Sessy slimme thuisbatterij 5 kWh",
+        "amount_minor": 355000,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "incl",
+        "scope_type": "material",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sessy\",\"source_version\":\"webpage-20261228\",\"release_status\":\"unconfirmed\",\"scope_note\":\"Installatieoptie afzonderlijk te kiezen\"}"
+      }
+    },
+    {
+      "type": "observation",
+      "record": {
+        "id": "obs-5a382263fa45089b8c1a",
+        "source_id": "source-sessy-public-20261228",
+        "external_id": "Sessy slimme thuisbatterij 10 kWh",
+        "title": "Sessy slimme thuisbatterij 10 kWh",
+        "amount_minor": 550000,
+        "sale_minor": null,
+        "currency": "EUR",
+        "tax_basis": "incl",
+        "scope_type": "material",
+        "availability": "unknown",
+        "observed_at": "2026-12-28",
+        "payload_json": "{\"brand\":\"Sessy\",\"source_version\":\"webpage-20261228\",\"release_status\":\"unconfirmed\",\"scope_note\":\"Installatieoptie afzonderlijk te kiezen\"}"
+      }
+    }
+  ]
+}

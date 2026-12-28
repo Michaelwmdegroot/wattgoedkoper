@@ -1,0 +1,13 @@
+{
+  "schema": "wi-research/1",
+  "status": "draft-needs-human-review",
+  "checked_at": "2026-12-28",
+  "notes": "Bronobservaties op serieniveau. Geen goedgekeurde SKU, configuratie of prijs.",
+  "records": [
+    {"brand":"AlphaESS","series":"SMILE-G3","source":"https://www.alphaess.nl/pages/alphaess-smile-g3-thuisbatterij-fb","location":"H2: AlphaESS SMILE-G3 Hybride thuisbatterij-opslag","region":"NL","document_status":"webpage","rights":"unknown"},
+    {"brand":"Sigenergy","series":"SigenStor","source":"https://www.sigenergy.com/nl/products/sigenstor","location":"Productpagina SigenStor","region":"NL","document_status":"webpage","rights":"unknown"},
+    {"brand":"Huawei","series":"LUNA2000 S1 / S0","source":"https://solar.huawei.com/nl/residential/compare-smart-string-ess/","location":"Modelvergelijking LUNA2000","region":"NL","document_status":"webpage","rights":"unknown"},
+    {"brand":"Tesla","series":"Powerwall 3P","source":"https://www.tesla.com/nl_NL/powerwall","location":"Powerwall 3P productpagina","region":"NL","document_status":"webpage","rights":"unknown"},
+    {"brand":"HYXI","series":"AURA","source":"https://www.hyxipower.com/nl/ProductsDetail/hyxi-aura","location":"Fabrikantpagina en voorlopige datasheets","region":"NL","document_status":"preliminary","rights":"unknown"}
+  ]
+}

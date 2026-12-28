@@ -1,0 +1,12 @@
+{
+  "measured_at": "2026-12-28T09:23:22.826Z",
+  "snapshot_bytes": 8921,
+  "configurations": 4,
+  "filter_10000_ms": 10,
+  "page_ready_ms": 69,
+  "pdf_analysis_ms_without_and_with_catalog": [
+    47,
+    31
+  ],
+  "limits": "Een lokale Chromium-run, geen mobiele hardwaremeting."
+}

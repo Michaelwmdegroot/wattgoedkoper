@@ -1,0 +1,14 @@
+{
+  "schema":"wi-fields/1",
+  "fields":{
+    "nominal_kwh":"positive-number","usable_kwh":"positive-number","module_kwh":"positive-number",
+    "modules":"positive-integer","charge_kw":"positive-number","discharge_kw":"positive-number",
+    "inverter_kw":"positive-number","phase":"phase","chemistry":"text","module_type":"text",
+    "coupling":"text","bms":"text","ems":"text","dynamic_control":"boolean","backup":"boolean",
+    "backup_conditions":"text","gateway":"text","expandable":"boolean","min_kwh":"positive-number",
+    "max_kwh":"positive-number","weight_kg":"positive-number","dimensions_mm":"dimensions",
+    "placement":"text","ip_rating":"text","warranty_years":"positive-integer","warranty_terms":"text",
+    "cycles":"positive-integer","throughput_kwh":"positive-number","remaining_percent":"percent",
+    "subscription":"text","product_status":"text","availability":"text"
+  }
+}

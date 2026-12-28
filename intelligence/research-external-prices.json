@@ -1,0 +1,12 @@
+{
+  "schema": "wi-external-observations/1",
+  "status": "review-only",
+  "source": "https://www.sessy.nl/bestellen/",
+  "checked_at": "2026-12-28",
+  "region": "NL",
+  "notes": "Webwinkel toont prijzen incl. btw. Installatieoptie wordt afzonderlijk gekozen; uiteindelijke installatiekosten, beschikbaarheid en geldigheid zijn niet bevestigd.",
+  "observations": [
+    {"model":"Sessy slimme thuisbatterij 5 kWh","amount_minor":355000,"currency":"EUR","tax_basis":"incl","scope":"material","availability":"unknown"},
+    {"model":"Sessy slimme thuisbatterij 10 kWh","amount_minor":550000,"currency":"EUR","tax_basis":"incl","scope":"material","availability":"unknown"}
+  ]
+}
